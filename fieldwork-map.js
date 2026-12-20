@@ -102,7 +102,7 @@ drawLabels();updateScale();
   pins.append(b);
  }
 }
-function row(p,cb){const b=button('','fw-result',cb);const a=document.createElement('strong'),sub=document.createElement('span');a.textContent=p.name;sub.textContent=loc(p)+'｜'+p.category+(p.planned?'｜計畫中'+(!hasPoint(p)?'・座標待核':''):'');if(p.planned)b.classList.add('fw-plan-result');b.append(a,sub);return b}
+function row(p,cb){const b=button('','fw-result',cb);const a=document.createElement('strong'),sub=document.createElement('span');a.textContent=p.name;sub.textContent=loc(p)+'｜'+p.category+(p.planned?'｜2027 年 4–5 月暫定'+(!hasPoint(p)?'・座標待核':''):'');if(p.planned)b.classList.add('fw-plan-result');b.append(a,sub);return b}
 function showDetail(rows){
  detail.replaceChildren();
  const title=document.createElement('strong');title.textContent=rows.length===1?'已選地點':'此範圍 '+rows.length+' 處地點';detail.append(title);
@@ -110,10 +110,10 @@ function showDetail(rows){
 }
 function focusSite(p){selected=p.id;if(hasPoint(p)){center=[p.lon,p.lat];scale=Math.max(scale,180);}showDetail([p]);render();map.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function updateList(){
- list.replaceChildren();const regionOrder=['台灣','中國大陸','日本','泰國'];
+ list.replaceChildren();const regionOrder=['中國大陸','台灣','日本','泰國'];
  const sorting=(a,b)=>a.localeCompare(b,'zh-Hant-TW',{numeric:true});
  const regionGroups=new Map();
- for(const p of filtered){const key=p.planned?'新疆佛教田野計畫（計畫中）':p.region;if(!regionGroups.has(key))regionGroups.set(key,[]);regionGroups.get(key).push(p)}
+ for(const p of filtered){const key=p.planned?'新疆佛教田野計畫（2027 年春季・4–5 月暫定）':p.region;if(!regionGroups.has(key))regionGroups.set(key,[]);regionGroups.get(key).push(p)}
  const keys=[...regionGroups.keys()].sort((a,b)=>{const ai=regionOrder.includes(a)?regionOrder.indexOf(a):99,bi=regionOrder.includes(b)?regionOrder.indexOf(b):99;return ai-bi||sorting(a,b)});
  const autoOpen=!!search.value.trim()||region.value!=='all'||mode()==='planned';
  for(const [idx,key] of keys.entries()){
