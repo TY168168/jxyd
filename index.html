@@ -279,6 +279,19 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
  .fw-pin{width:22px;height:22px}
  .fw-pin.fw-cluster{width:40px;height:40px}
 }
+
+/* Planned fieldwork remains distinct from completed visits. */
+.fw-plan-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 15px;margin:0 0 15px;background:#e9eff2;border:1px solid #bdcbd3;border-left:3px solid #426d91;color:#2c4d67}
+.fw-plan-banner strong{display:block;font-size:15px;font-weight:600;line-height:1.6}
+.fw-plan-banner p{font-size:12px;line-height:1.7}
+#fw-plan-button{padding:10px 14px;min-height:44px;background:#426d91;color:#fff;border:0;border-radius:3px;font:500 13px var(--sans);cursor:pointer;white-space:nowrap}
+.fw-controls{grid-template-columns:minmax(0,1fr) minmax(112px,.32fr) minmax(145px,.42fr) minmax(130px,.38fr)}
+.fw-pin.fw-planned{border:2px dashed #fff;background:#426d91}
+.fw-plan-result{border-left:3px solid #426d91}
+.fw-plan-result span{color:#385b75}
+.fw-plan-source{display:inline-block;margin:5px 0 8px;font-size:12px;color:#265674}
+@media(max-width:768px){.fw-plan-banner{flex-direction:column;align-items:stretch;gap:8px}.fw-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.fw-controls label:last-child{grid-column:1/-1}#fw-plan-button{width:100%}}
+
 </style>
 </head>
 <body>
@@ -370,7 +383,7 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
 
 
 <section id="fieldwork">
-  <div class="sec-hdr"><h2 class="sec-title" data-i18n="nav-fieldwork">佛教田野地圖</h2><span class="sec-count">2014–2026 · 329 處</span></div>
+  <div class="sec-hdr"><h2 class="sec-title" data-i18n="nav-fieldwork">佛教田野地圖</h2><span class="sec-count">2014–2026 · 已到訪 329 處</span></div>
   <p class="fw-intro" data-i18n="fw-intro">從佛教寺院、石窟石刻到博物館與文化遺址，探索歷年田野考察的地理分布。點選地區、拖曳地圖、使用＋／−縮放或搜尋地名，即可查看個別地點。</p>
   <div class="fw-regions" aria-label="按地區瀏覽">
     <button type="button" data-fw-region="中國大陸"><strong>278</strong><span>中國大陸</span></button>
@@ -378,21 +391,23 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
     <button type="button" data-fw-region="台灣"><strong>7</strong><span>台灣</span></button>
     <button type="button" data-fw-region="泰國"><strong>6</strong><span>泰國</span></button>
   </div>
+  <div class="fw-plan-banner"><div><strong>新疆佛教田野計畫 · 尚未到訪</strong><p>23 組研究地點（22 組已標示約略位置，1 組座標待核）。不計入已到訪統計。</p></div><button id="fw-plan-button" type="button">查看新疆田野計畫 →</button></div>
   <div class="fw-controls">
     <label><span data-i18n="fw-search">搜尋寺院或地名</span><input id="fw-search" type="search" placeholder="例：京都、五臺山、靈隱寺"></label>
     <label><span data-i18n="fw-region">地區</span><select id="fw-region"><option value="all">全部地區</option><option>中國大陸</option><option>日本</option><option>台灣</option><option>泰國</option></select></label>
     <label><span data-i18n="fw-category">分類</span><select id="fw-category"><option value="core">寺院與石窟石刻</option><option value="all">全部地點</option><option>寺院</option><option>石窟石刻</option><option>博物館</option><option value="other">其他文化遺址</option></select></label>
+    <label><span>考察狀態</span><select id="fw-status"><option value="visited">已到訪</option><option value="planned">計畫中</option><option value="all">全部狀態</option></select></label>
   </div>
   <div id="fw-map" class="fw-map" tabindex="0" role="region" aria-label="佛教田野互動地圖，可使用方向鍵、加號及減號操作">
     <canvas id="fw-canvas" aria-hidden="true"></canvas><div id="fw-pins" class="fw-pins"></div>
     <div class="fw-zoom"><button id="fw-plus" type="button" aria-label="放大">＋</button><button id="fw-minus" type="button" aria-label="縮小">−</button><button id="fw-reset" type="button" aria-label="重設視野">全覽</button></div>
   </div>
-  <div class="fw-legend"><span><i style="--c:#987720"></i>寺院</span><span><i style="--c:#8b4513"></i>石窟石刻</span><span><i style="--c:#47745d"></i>博物館</span><span><i style="--c:#778180"></i>其他</span><span class="fw-credit">底圖：<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>（1:50m）</span></div>
+  <div class="fw-legend"><span><i style="--c:#987720"></i>寺院</span><span><i style="--c:#8b4513"></i>石窟石刻</span><span><i style="--c:#47745d"></i>博物館</span><span><i style="--c:#778180"></i>其他</span><span><i style="--c:#426d91"></i>計畫中（藍色）</span><span class="fw-credit">底圖：<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>（1:50m）</span></div>
   <div id="fw-detail" aria-live="polite">地圖載入中；若無法顯示，請重新整理頁面。</div>
   <div class="fw-index-head"><h3 data-i18n="fw-index">田野地點索引</h3><span id="fw-count" aria-live="polite"></span></div>
   <div id="fw-list" class="fw-list"></div>
   <button id="fw-more" type="button" hidden>顯示更多</button>
-  <p class="fw-note">資料：TY 田野考察紀錄（截至 2026 年 11 月，339 筆到訪紀錄整合為 329 處地點）；地圖為研究概覽，座標為約略位置，不作導航用途。</p>
+  <p class="fw-note">資料：TY 田野考察紀錄（截至 2026 年 11 月，339 筆到訪紀錄整合為 329 處地點）；新疆研究地點另列為計畫中，不列入考察成果；座標來源包括公開地理資料及文化遺產資料，為約略位置，不作導航用途。</p>
   <noscript><p>請開啟 JavaScript 以使用田野地圖及索引。</p></noscript>
 </section>
 
@@ -703,6 +718,6 @@ function loadContent(){
 }
 loadContent();
 </script>
-<script src="fieldwork-map.js?v=2" defer></script>
+<script src="fieldwork-map.js?v=3" defer></script>
 </body>
 </html>
