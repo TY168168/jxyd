@@ -292,6 +292,54 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
 .fw-plan-source{display:inline-block;margin:5px 0 8px;font-size:12px;color:#265674}
 @media(max-width:768px){.fw-plan-banner{flex-direction:column;align-items:stretch;gap:8px}.fw-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.fw-controls label:last-child{grid-column:1/-1}#fw-plan-button{width:100%}}
 
+
+/* Atlas visual system: real relief, cartographic labels, and geographic browsing. */
+.fw-map-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 0;padding:10px 12px;background:#ede6d6;border:1px solid #d4cbbb;border-bottom:0;border-radius:11px 11px 0 0;font-family:var(--sans)}
+.fw-map-toolbar strong{font-family:var(--serif);font-size:15px;color:#403b2b;font-weight:600}
+.fw-base-controls{display:flex;gap:5px;flex:none}
+.fw-base-controls button{border:1px solid #c6bda9;background:#fffaf0;padding:8px 11px;min-height:36px;color:#554b32;border-radius:5px;font-size:12px;cursor:pointer;font-family:var(--sans)}
+.fw-base-controls button[aria-pressed="true"]{background:#574e35;color:white;border-color:#574e35}
+.fw-map{height:640px;border:1px solid #b9b4a3;border-radius:0;cursor:grab}
+.fw-map canvas{display:block}
+.fw-north{position:absolute;top:10px;left:10px;z-index:2;background:#fffdf2e6;border:1px solid #c7c1b0;padding:6px 9px;border-radius:4px;line-height:1.1;text-align:center;color:#374c46;font:bold 12px var(--sans);pointer-events:none}
+.fw-north span{display:block;font-size:20px;line-height:1}
+.fw-scale-box{position:absolute;left:12px;bottom:12px;z-index:3;background:#fffdf2eb;border-radius:4px;padding:5px 8px;pointer-events:none}
+#fw-scale{display:block;border:solid #43564e;border-width:0 2px 2px;text-align:center;padding:0 2px 3px;white-space:nowrap;min-width:40px;color:#33483d;font:10px var(--sans)}
+.fw-legend{border-radius:0 0 9px 9px}
+.fw-pin{border-color:#fffef6;box-shadow:0 2px 6px #1a120970}
+.fw-pin.fw-cluster{background:#6e5925;border-width:2px}
+.fw-pin-label{background:#fdfbf1f0;box-shadow:0 1px 4px #30352a35}
+.fw-index-head{margin-top:28px}
+.fw-index-help{font-size:12px;color:#6b675a;line-height:1.65;margin:0 0 10px}
+.fw-list{display:flex;flex-direction:column;gap:9px}
+.fw-index-region{background:#f8f4ea;border:1px solid #d2c7b4;border-radius:7px;overflow:hidden}
+.fw-index-region>summary,.fw-index-sub>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;color:var(--ink);font-family:var(--sans)}
+.fw-index-region>summary::-webkit-details-marker,.fw-index-sub>summary::-webkit-details-marker{display:none}
+.fw-index-region>summary{min-height:52px;background:#ede5d4;padding:12px 15px;border-left:3px solid var(--gold)}
+.fw-index-region>summary:before,.fw-index-sub>summary:before{content:'›';font-size:20px;line-height:1;color:#857247;transition:transform .2s}
+.fw-index-region[open]>summary:before,.fw-index-sub[open]>summary:before{transform:rotate(90deg)}
+.fw-index-region>summary strong{font-weight:600;font-size:15px;flex:1}
+.fw-index-region>summary>span,.fw-index-sub>summary>span:last-child{color:#74684b;font-size:12px;white-space:nowrap}
+.fw-index-inside{padding:10px 13px;display:grid;gap:7px}
+.fw-index-sub{border:1px solid #dfd5c3;border-radius:4px}
+.fw-index-sub>summary{min-height:43px;background:#f2ecdf;padding:8px 11px;font-size:13px}
+.fw-index-sub>summary>span:first-of-type{flex:1;font-weight:500}
+.fw-index-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:9px}
+.fw-index-cards .fw-result{height:100%;border:1px solid #ddd2bd}
+.fw-index-cards .fw-plan-result{border-left:3px solid #426d91}
+@media(max-width:768px){
+ .fw-map-toolbar{padding:8px;gap:6px;flex-wrap:wrap}
+ .fw-map-toolbar strong{font-size:13px}
+ .fw-base-controls button{font-size:12px;min-height:38px;padding:7px 9px}
+ .fw-map{height:430px}
+ .fw-index-cards{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px;gap:6px}
+ .fw-index-inside{padding:7px}
+ .fw-index-region>summary{min-height:48px;padding:10px}
+ .fw-index-cards .fw-result{min-height:57px;padding:8px}
+ .fw-index-cards .fw-result strong{font-size:12px}
+}
+@media(max-width:340px){.fw-index-cards{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -386,9 +434,9 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
   <div class="sec-hdr"><h2 class="sec-title" data-i18n="nav-fieldwork">佛教田野地圖</h2><span class="sec-count">2014–2026 · 已到訪 329 處</span></div>
   <p class="fw-intro" data-i18n="fw-intro">從佛教寺院、石窟石刻到博物館與文化遺址，探索歷年田野考察的地理分布。點選地區、拖曳地圖、使用＋／−縮放或搜尋地名，即可查看個別地點。</p>
   <div class="fw-regions" aria-label="按地區瀏覽">
+    <button type="button" data-fw-region="台灣"><strong>7</strong><span>台灣</span></button>
     <button type="button" data-fw-region="中國大陸"><strong>278</strong><span>中國大陸</span></button>
     <button type="button" data-fw-region="日本"><strong>38</strong><span>日本</span></button>
-    <button type="button" data-fw-region="台灣"><strong>7</strong><span>台灣</span></button>
     <button type="button" data-fw-region="泰國"><strong>6</strong><span>泰國</span></button>
   </div>
   <div class="fw-plan-banner"><div><strong>新疆佛教田野計畫 · 尚未到訪</strong><p>23 組研究地點（22 組已標示約略位置，1 組座標待核）。不計入已到訪統計。</p></div><button id="fw-plan-button" type="button">查看新疆田野計畫 →</button></div>
@@ -398,14 +446,15 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
     <label><span data-i18n="fw-category">分類</span><select id="fw-category"><option value="core">寺院與石窟石刻</option><option value="all">全部地點</option><option>寺院</option><option>石窟石刻</option><option>博物館</option><option value="other">其他文化遺址</option></select></label>
     <label><span>考察狀態</span><select id="fw-status"><option value="visited">已到訪</option><option value="planned">計畫中</option><option value="all">全部狀態</option></select></label>
   </div>
+  <div class="fw-map-toolbar"><strong>東亞與絲綢之路｜真實地貌</strong><div class="fw-base-controls" role="group" aria-label="底圖類型"><button type="button" data-fw-base="terrain" aria-pressed="true">地形圖</button><button type="button" data-fw-base="satellite" aria-pressed="false">衛星圖</button></div></div>
   <div id="fw-map" class="fw-map" tabindex="0" role="region" aria-label="佛教田野互動地圖，可使用方向鍵、加號及減號操作">
-    <canvas id="fw-canvas" aria-hidden="true"></canvas><div id="fw-pins" class="fw-pins"></div>
+    <canvas id="fw-canvas" aria-hidden="true"></canvas><div id="fw-pins" class="fw-pins"></div><div class="fw-north" aria-label="指北方向">N<span>↑</span></div><div class="fw-scale-box"><span id="fw-scale"></span></div>
     <div class="fw-zoom"><button id="fw-plus" type="button" aria-label="放大">＋</button><button id="fw-minus" type="button" aria-label="縮小">−</button><button id="fw-reset" type="button" aria-label="重設視野">全覽</button></div>
   </div>
-  <div class="fw-legend"><span><i style="--c:#987720"></i>寺院</span><span><i style="--c:#8b4513"></i>石窟石刻</span><span><i style="--c:#47745d"></i>博物館</span><span><i style="--c:#778180"></i>其他</span><span><i style="--c:#426d91"></i>計畫中（藍色）</span><span class="fw-credit">底圖：<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>（1:50m）</span></div>
+  <div class="fw-legend"><span><i style="--c:#987720"></i>寺院</span><span><i style="--c:#8b4513"></i>石窟石刻</span><span><i style="--c:#47745d"></i>博物館</span><span><i style="--c:#778180"></i>其他</span><span><i style="--c:#426d91"></i>計畫中（藍色）</span><span class="fw-credit">底圖：<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth II</a>、<a href="https://www.earthdata.nasa.gov/gibs" target="_blank" rel="noopener noreferrer">NASA Blue Marble</a>（地貌概覽）</span></div>
   <div id="fw-detail" aria-live="polite">地圖載入中；若無法顯示，請重新整理頁面。</div>
   <div class="fw-index-head"><h3 data-i18n="fw-index">田野地點索引</h3><span id="fw-count" aria-live="polite"></span></div>
-  <div id="fw-list" class="fw-list"></div>
+  <p class="fw-index-help">依台灣、中國大陸、日本、泰國及新疆田野計畫分組，展開地區後可按省市瀏覽個別寺院與遺址。</p><div id="fw-list" class="fw-list"></div>
   <button id="fw-more" type="button" hidden>顯示更多</button>
   <p class="fw-note">資料：TY 田野考察紀錄（截至 2026 年 11 月，339 筆到訪紀錄整合為 329 處地點）；新疆研究地點另列為計畫中，不列入考察成果；座標來源包括公開地理資料及文化遺產資料，為約略位置，不作導航用途。</p>
   <noscript><p>請開啟 JavaScript 以使用田野地圖及索引。</p></noscript>
@@ -718,6 +767,7 @@ function loadContent(){
 }
 loadContent();
 </script>
-<script src="fieldwork-map.js?v=3" defer></script>
+<script src="fieldwork-terrain.js?v=1" defer></script>
+<script src="fieldwork-map.js?v=4" defer></script>
 </body>
 </html>
