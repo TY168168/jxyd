@@ -19,6 +19,42 @@ function button(label,cls,cb){const el=document.createElement('button');el.type=
 const core=p=>p.category==='寺院'||p.category==='石窟石刻';
 let filtered=[], limit=18, center=[116,28], scale=10, width=1,height=1, selected=null, drag=null, initialized=false;
 const factor=Math.cos(30*Math.PI/180);
+// Georeferenced, locally hosted shaded relief. TMS geographic tiles use a 45° square.
+const terrainData=typeof FW_TERRAIN_TILES!=='undefined'?FW_TERRAIN_TILES:[];
+let baseMode='terrain',satImage=null;const terrainImages=[];
+function readyImage(data,onload){let im=new Image();im.onload=onload;im.src='data:image/jpeg;base64,'+data;return im}
+for(const [x,y,b64] of terrainData){const entry={west:-180+x*45,east:-180+(x+1)*45,south:-90+y*45,north:-90+(y+1)*45,img:null};entry.img=readyImage(b64,()=>render());terrainImages.push(entry)}
+if(typeof FW_SATELLITE!=='undefined')satImage=readyImage(FW_SATELLITE,()=>render());
+const satelliteBounds={west:45,east:180,north:90-171*180/2048,south:90-(171+1024)*180/2048};
+const loaded=el=>el&&el.complete&&el.naturalWidth>0;
+function paintGeo(img,b){if(!loaded(img))return false;const [x,y]=project(b.west,b.north),[x2,y2]=project(b.east,b.south);if(x2<0||y2<0||x>width||y>height)return false;ctx.drawImage(img,x,y,x2-x,y2-y);return true}
+function drawLines(lines,stroke,widthPx,dashed){ctx.strokeStyle=stroke;ctx.lineWidth=widthPx;ctx.setLineDash(dashed?[3,3]:[]);for(const line of lines){ctx.beginPath();for(let i=0;i<line.length;i++){const [x,y]=project(line[i][0],line[i][1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}ctx.setLineDash([])}
+const geoLabels=[
+ ['中國大陸',103,35,1],['日本',139.5,39.2,1],['台灣',122.6,23.8,1],['泰國',100.2,16.8,1],['蒙古',103,47.2,1],['朝鮮半島',127.5,40.5,1],['越南',107.1,17.3,1],['印度',80.2,23.3,1],['緬甸',96.2,20.3,1],['菲律賓',124,12.1,1],
+ ['青藏高原',89.5,32.5,2],['塔里木盆地',82,39.4,2],['日本海',135,42.5,3],['東海',125,28.2,3],['南海',114,14.5,3],['太平洋',147,24,3],['孟加拉灣',88,13,3]
+];
+function drawLabels(){
+ const used=[];
+ function label(name,lon,lat,type,fontSize){
+  let [x,y]=project(lon,lat);if(x<26||x>width-26||y<32||y>height-30)return;
+  ctx.font=(type===1?'600 ':'500 ')+fontSize+'px "Noto Sans TC","Microsoft JhengHei",sans-serif';const w=ctx.measureText(name).width;
+  const bb={x:x-w/2-5,y:y-fontSize,x2:x+w/2+5,y2:y+5};
+  if(used.some(b=>!(bb.x2<b.x||bb.x>b.x2||bb.y2<b.y||bb.y>b.y2)))return;
+  used.push(bb);ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=3.2;ctx.strokeStyle='rgba(255,252,239,.93)';ctx.strokeText(name,x,y);ctx.fillStyle=type===3?'#254e70':type===2?'#605641':'#273a35';ctx.fillText(name,x,y)
+ }
+ if(scale<=65)for(const [n,x,y,t] of geoLabels)label(n,x,y,t,t===1?(width<480?12:16):12);
+ if(scale>=25){
+  const group=new Map();
+  for(const p of places){if(!hasPoint(p))continue;let n=scale>=110?(p.town||p.province):p.province;let k=p.region+'|'+n;if(!group.has(k))group.set(k,{n,lat:0,lon:0,c:0});let g=group.get(k);g.lat+=p.lat;g.lon+=p.lon;g.c++}
+  for(const g of [...group.values()].sort((a,b)=>b.c-a.c)){if(g.n)label(g.n,g.lon/g.c,g.lat/g.c+17/scale,2,11)}
+ }
+ ctx.textAlign='start';ctx.textBaseline='alphabetic';
+}
+function updateScale(){
+ const el=$('fw-scale');if(!el)return;
+ const kmPerPx=111.32*Math.cos(center[1]*Math.PI/180)/(factor*scale);const target=90*kmPerPx;const p=Math.pow(10,Math.floor(Math.log10(target)));const km=[1,2,5,10].map(x=>x*p).filter(x=>x<=target).pop()||p;el.textContent=(km>=1?km+' 公里':Math.round(km*1000)+' 公尺');el.style.width=Math.max(34,km/kmPerPx)+'px'
+}
+for(const el of root.querySelectorAll('[data-fw-base]'))el.addEventListener('click',()=>{baseMode=el.dataset.fwBase;for(const b of root.querySelectorAll('[data-fw-base]'))b.setAttribute('aria-pressed',String(b===el));render()});
 function project(lon,lat){return [(lon-center[0])*factor*scale+width/2,(center[1]-lat)*scale+height/2]}
 function bound(){center[0]=Math.max(60,Math.min(160,center[0]));center[1]=Math.max(0,Math.min(60,center[1]));}
 function fit(rows){
@@ -32,15 +68,21 @@ function render(){
  if(width<2||height<2)return;
  const dpr=Math.min(devicePixelRatio||1,2);
  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
- ctx.fillStyle='#dce8e6';ctx.fillRect(0,0,width,height);
+ ctx.fillStyle='#dce8e6';ctx.fillRect(0,0,width,height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
  ctx.fillStyle='#eee8d7';ctx.strokeStyle='#b4bdad';ctx.lineWidth=.7;
  for(const ring of FW_LAND){
   ctx.beginPath();for(let i=0;i<ring.length;i++){let [x,y]=project(ring[i][0],ring[i][1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fill();ctx.stroke();
  }
+ // Paint imagery on the same lon/lat transform as the fieldwork markers.
+if(loaded(satImage)){ctx.save();ctx.filter=baseMode==='terrain'?'brightness(1.14) saturate(.85)':'brightness(1.10)';paintGeo(satImage,satelliteBounds);ctx.restore()}
+if(baseMode==='terrain'){ctx.save();ctx.globalAlpha=loaded(satImage)?.87:1;ctx.filter='brightness(1.13) saturate(.84)';for(const t of terrainImages)paintGeo(t.img,t);ctx.restore()}
+if(typeof FW_RIVERS!=='undefined'&&scale<=140)drawLines(FW_RIVERS,'rgba(90,150,177,.72)',scale<30?.85:1.1,false);
+if(typeof FW_BOUNDS!=='undefined'&&scale<=100)drawLines(FW_BOUNDS,'rgba(242,233,207,.72)',1,true);
+drawLabels();updateScale();
  const step=scale>400?0.1:scale>100?0.5:scale>35?2:scale>12?5:10;
- ctx.strokeStyle='rgba(98,117,111,.20)';ctx.fillStyle='#657975';ctx.font='10px sans-serif';ctx.lineWidth=.55;
- for(let lon=60;lon<=160+.001;lon+=step){let x=project(lon,0)[0];if(x<0||x>width)continue;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke();ctx.fillText(lon.toFixed(step<1?1:0)+'°E',x+3,13)}
- for(let lat=0;lat<=60+.001;lat+=step){let y=project(0,lat)[1];if(y<0||y>height)continue;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke();ctx.fillText(lat.toFixed(step<1?1:0)+'°N',4,y-3)}
+ ctx.strokeStyle='rgba(247,251,255,.15)';ctx.fillStyle='#314e5b';ctx.font='10px sans-serif';ctx.lineWidth=.55;
+ for(let lon=60;lon<=160+.001;lon+=step){let x=project(lon,0)[0];if(x<0||x>width)continue;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.strokeText(lon.toFixed(step<1?1:0)+'°E',x+3,13);ctx.fillText(lon.toFixed(step<1?1:0)+'°E',x+3,13);ctx.strokeStyle='rgba(247,251,255,.15)';ctx.lineWidth=.55}
+ for(let lat=0;lat<=60+.001;lat+=step){let y=project(0,lat)[1];if(y<0||y>height)continue;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.strokeText(lat.toFixed(step<1?1:0)+'°N',4,y-3);ctx.fillText(lat.toFixed(step<1?1:0)+'°N',4,y-3);ctx.strokeStyle='rgba(247,251,255,.15)';ctx.lineWidth=.55}
  pins.replaceChildren();const groups=[];
  // Screen-distance grouping preserves distinct sites, including coincident coordinates.
  const shown=filtered.filter(p=>{if(!hasPoint(p))return false;const [x,y]=project(p.lon,p.lat);return x>=18&&x<=width-18&&y>=18&&y<=height-18});
@@ -68,10 +110,29 @@ function showDetail(rows){
 }
 function focusSite(p){selected=p.id;if(hasPoint(p)){center=[p.lon,p.lat];scale=Math.max(scale,180);}showDetail([p]);render();map.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function updateList(){
- list.replaceChildren();for(const p of filtered.slice(0,limit))list.append(row(p,()=>focusSite(p)));
+ list.replaceChildren();const regionOrder=['台灣','中國大陸','日本','泰國'];
+ const sorting=(a,b)=>a.localeCompare(b,'zh-Hant-TW',{numeric:true});
+ const regionGroups=new Map();
+ for(const p of filtered){const key=p.planned?'新疆佛教田野計畫（計畫中）':p.region;if(!regionGroups.has(key))regionGroups.set(key,[]);regionGroups.get(key).push(p)}
+ const keys=[...regionGroups.keys()].sort((a,b)=>{const ai=regionOrder.includes(a)?regionOrder.indexOf(a):99,bi=regionOrder.includes(b)?regionOrder.indexOf(b):99;return ai-bi||sorting(a,b)});
+ const autoOpen=!!search.value.trim()||region.value!=='all'||mode()==='planned';
+ for(const [idx,key] of keys.entries()){
+  const items=regionGroups.get(key),d=document.createElement('details');d.className='fw-index-region';d.open=autoOpen||idx===0;
+  let summary=document.createElement('summary'),name=document.createElement('strong'),number=document.createElement('span');
+  name.textContent=key;number.textContent=items.length+(items[0].planned?' 組':' 處');summary.append(name,number);d.append(summary);
+  let inside=document.createElement('div');inside.className='fw-index-inside';
+  const subs=new Map();
+  for(const p of items){let sub=(p.region==='中國大陸'&&!p.planned?p.province:p.town)||p.province||'其他地區';if(!subs.has(sub))subs.set(sub,[]);subs.get(sub).push(p)}
+  for(const [sub,rows] of [...subs.entries()].sort((a,b)=>sorting(a[0],b[0]))){
+    const group=document.createElement('details');group.className='fw-index-sub';group.open=autoOpen||items.length<=30;
+    const title=document.createElement('summary'),text=document.createElement('span'),num=document.createElement('span');text.textContent=sub;num.textContent=rows.length+(rows[0].planned?' 組':' 處');title.append(text,num);group.append(title);
+    const cards=document.createElement('div');cards.className='fw-index-cards';for(const p of rows.slice().sort((a,b)=>sorting(a.town||'',b.town||'')||sorting(a.name,b.name)))cards.append(row(p,()=>focusSite(p)));group.append(cards);inside.append(group);
+  }
+  d.append(inside);list.append(d)
+ }
  if(!filtered.length){const msg=document.createElement('p');msg.textContent='沒有符合條件的地點，請調整地區、分類或搜尋文字。';list.append(msg)}
  const v=filtered.filter(p=>!p.planned).length,pl=filtered.filter(p=>p.planned).length,unmapped=filtered.filter(p=>p.planned&&!hasPoint(p)).length;count.textContent=(mode()==='planned'?'計畫 '+pl+' / '+FW_PLAN.length+' 組（'+(pl-unmapped)+' 組有座標）':mode()==='all'?'已到訪 '+v+' 處・計畫 '+pl+' 組'+(unmapped?'（'+unmapped+' 組座標待核）':''):'顯示 '+v+' / '+FW_PLACES.length+' 處');
- more.hidden=filtered.length<=limit;more.textContent='顯示更多（尚有 '+Math.max(0,filtered.length-limit)+' 處）';
+ more.hidden=true;
 }
 function refresh(){
  const q=search.value.trim().toLocaleLowerCase(),c=category.value,r=region.value;
