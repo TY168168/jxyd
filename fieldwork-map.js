@@ -18,7 +18,41 @@ const loc=p=>[p.region,p.province===p.region?'':p.province,p.town].filter(Boolea
 function button(label,cls,cb){const el=document.createElement('button');el.type='button';el.className=cls;el.textContent=label;el.addEventListener('click',cb);return el}
 const core=p=>p.category==='寺院'||p.category==='石窟石刻';
 let filtered=[], limit=18, center=[116,28], scale=10, width=1,height=1, selected=null, drag=null, initialized=false;
-const factor=Math.cos(30*Math.PI/180);
+const factor=Math.cos(30*Math.PI/180), DETAIL_AT=20, MAX_SCALE=30000;
+const detailActive=()=>scale>=DETAIL_AT;
+const tileCache=new Map();let tileTimer=0, tileFrame=0, tileSignature='', tileGeneration=0;
+const tileStatus=$('fw-tile-status'), tileCredit=$('fw-tile-credit');
+const tileY=(lat,n)=>(1-Math.asinh(Math.tan(Math.max(-85.0511,Math.min(85.0511,lat))*Math.PI/180))/Math.PI)/2*n;
+const tileLat=(y,n)=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI;
+function visibleTiles(){
+ const z=Math.max(3,Math.min(17,Math.ceil(Math.log2(scale*360/256)))),n=2**z;
+ const left=center[0]-width/(2*factor*scale),right=center[0]+width/(2*factor*scale),top=center[1]+height/(2*scale),bottom=center[1]-height/(2*scale);
+ const x0=Math.max(0,Math.floor((left+180)/360*n)),x1=Math.min(n-1,Math.floor((right+180)/360*n)),y0=Math.max(0,Math.floor(tileY(top,n))),y1=Math.min(n-1,Math.floor(tileY(bottom,n)));
+ const result=[];for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)result.push({z,n,x,y,key:z+'/'+x+'/'+y});return result;
+}
+function scheduleTiles(tiles){
+ const signature=tiles.map(t=>t.key).join('|');if(signature===tileSignature)return;tileSignature=signature;clearTimeout(tileTimer);const generation=++tileGeneration;
+ tileTimer=setTimeout(()=>{if(!detailActive()||generation!==tileGeneration)return;
+ for(const t of tiles){if(tileCache.has(t.key))continue;const image=new Image(),entry={img:image,state:'pending'};tileCache.set(t.key,entry);
+ image.onload=()=>{entry.state='ready';if(detailActive()&&!tileFrame)tileFrame=requestAnimationFrame(()=>{tileFrame=0;render()})};
+ image.onerror=()=>{entry.state='error';if(detailActive()&&!tileFrame)tileFrame=requestAnimationFrame(()=>{tileFrame=0;render()})};
+ image.referrerPolicy='strict-origin-when-cross-origin';image.src='https://tile.openstreetmap.org/'+t.key+'.png';
+ }
+ const keep=new Set(tiles.map(t=>t.key));if(tileCache.size>120)for(const k of tileCache.keys()){if(!keep.has(k)&&tileCache.get(k).state!=='pending')tileCache.delete(k);if(tileCache.size<=120)break}
+ },160);
+}
+function paintDetail(){
+ const tiles=visibleTiles();scheduleTiles(tiles);let ready=0,failed=0;
+ // Reproject Mercator raster strips into the existing geographical coordinate transform.
+ for(const t of tiles){const entry=tileCache.get(t.key);if(!entry)continue;if(entry.state==='error'){failed++;continue}if(entry.state!=='ready')continue;ready++;
+ const west=t.x/t.n*360-180,east=(t.x+1)/t.n*360-180;const x0=project(west,0)[0],x1=project(east,0)[0];
+ const size=entry.img.naturalWidth,rows=entry.img.naturalHeight,segments=16;
+ for(let i=0;i<segments;i++){const y0=project(0,tileLat(t.y+i/segments,t.n))[1],y1=project(0,tileLat(t.y+(i+1)/segments,t.n))[1];ctx.drawImage(entry.img,0,rows*i/segments,size,rows/segments,x0,y0,x1-x0+.35,y1-y0+.35)}
+ }
+ if(tileStatus){const msg=failed?'詳細地圖部分無法載入｜地點標記仍可使用':ready===tiles.length&&ready?'詳細地圖已載入｜隨縮放更新細節':'正在載入詳細地圖…';if(tileStatus.textContent!==msg)tileStatus.textContent=msg;tileStatus.dataset.loaded=String(ready);tileStatus.dataset.total=String(tiles.length)}
+}
+function updateBaseControls(){const detail=detailActive();for(const b of root.querySelectorAll('[data-fw-base]'))b.setAttribute('aria-pressed',String(b.dataset.fwBase===(detail?'detail':baseMode)));if(tileCredit)tileCredit.hidden=!detail;if(!detail){clearTimeout(tileTimer);tileSignature='';tileGeneration++;if(tileStatus){tileStatus.textContent='放大時自動切換詳細地圖';tileStatus.dataset.loaded='0';tileStatus.dataset.total='0'}}}
+
 // Georeferenced, locally hosted shaded relief. TMS geographic tiles use a 45° square.
 const terrainData=typeof FW_TERRAIN_TILES!=='undefined'?FW_TERRAIN_TILES:[];
 let baseMode='terrain',satImage=null;const terrainImages=[];
@@ -54,14 +88,14 @@ function updateScale(){
  const el=$('fw-scale');if(!el)return;
  const kmPerPx=111.32*Math.cos(center[1]*Math.PI/180)/(factor*scale);const target=90*kmPerPx;const p=Math.pow(10,Math.floor(Math.log10(target)));const km=[1,2,5,10].map(x=>x*p).filter(x=>x<=target).pop()||p;el.textContent=(km>=1?km+' 公里':Math.round(km*1000)+' 公尺');el.style.width=Math.max(34,km/kmPerPx)+'px'
 }
-for(const el of root.querySelectorAll('[data-fw-base]'))el.addEventListener('click',()=>{baseMode=el.dataset.fwBase;for(const b of root.querySelectorAll('[data-fw-base]'))b.setAttribute('aria-pressed',String(b===el));render()});
+for(const el of root.querySelectorAll('[data-fw-base]'))el.addEventListener('click',()=>{if(el.dataset.fwBase==='detail'){scale=Math.max(scale,DETAIL_AT*1.6)}else{baseMode=el.dataset.fwBase;scale=Math.min(scale,DETAIL_AT*.8)}render()});
 function project(lon,lat){return [(lon-center[0])*factor*scale+width/2,(center[1]-lat)*scale+height/2]}
 function bound(){center[0]=Math.max(60,Math.min(160,center[0]));center[1]=Math.max(0,Math.min(60,center[1]));}
 function fit(rows){
  rows=rows.filter(hasPoint);if(!rows.length){render();return;}
  let lo=Math.min(...rows.map(p=>p.lon)),hi=Math.max(...rows.map(p=>p.lon)),bottom=Math.min(...rows.map(p=>p.lat)),top=Math.max(...rows.map(p=>p.lat));
  center=[(lo+hi)/2,(bottom+top)/2];
- scale=Math.min(900,Math.max(3,Math.min((width-70)/Math.max(0.12,(hi-lo)*factor),(height-76)/Math.max(0.12,top-bottom))));
+ scale=Math.min(MAX_SCALE,Math.max(3,Math.min((width-70)/Math.max(0.12,(hi-lo)*factor),(height-76)/Math.max(0.12,top-bottom))));
  render();
 }
 function render(){
@@ -74,15 +108,15 @@ function render(){
   ctx.beginPath();for(let i=0;i<ring.length;i++){let [x,y]=project(ring[i][0],ring[i][1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fill();ctx.stroke();
  }
  // Paint imagery on the same lon/lat transform as the fieldwork markers.
-if(loaded(satImage)){ctx.save();ctx.filter=baseMode==='terrain'?'brightness(1.14) saturate(.85)':'brightness(1.10)';paintGeo(satImage,satelliteBounds);ctx.restore()}
-if(baseMode==='terrain'){ctx.save();ctx.globalAlpha=loaded(satImage)?.87:1;ctx.filter='brightness(1.13) saturate(.84)';for(const t of terrainImages)paintGeo(t.img,t);ctx.restore()}
+if(!detailActive()&&loaded(satImage)){ctx.save();ctx.filter=baseMode==='terrain'?'brightness(1.14) saturate(.85)':'brightness(1.10)';paintGeo(satImage,satelliteBounds);ctx.restore()}
+if(!detailActive()&&baseMode==='terrain'){ctx.save();ctx.globalAlpha=loaded(satImage)?.87:1;ctx.filter='brightness(1.13) saturate(.84)';for(const t of terrainImages)paintGeo(t.img,t);ctx.restore()}
 if(typeof FW_RIVERS!=='undefined'&&scale<=140)drawLines(FW_RIVERS,'rgba(90,150,177,.72)',scale<30?.85:1.1,false);
 if(typeof FW_BOUNDS!=='undefined'&&scale<=100)drawLines(FW_BOUNDS,'rgba(242,233,207,.72)',1,true);
-drawLabels();updateScale();
+if(detailActive())paintDetail();else drawLabels();updateBaseControls();updateScale();
  const step=scale>400?0.1:scale>100?0.5:scale>35?2:scale>12?5:10;
  ctx.strokeStyle='rgba(247,251,255,.15)';ctx.fillStyle='#314e5b';ctx.font='10px sans-serif';ctx.lineWidth=.55;
- for(let lon=60;lon<=160+.001;lon+=step){let x=project(lon,0)[0];if(x<0||x>width)continue;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.strokeText(lon.toFixed(step<1?1:0)+'°E',x+3,13);ctx.fillText(lon.toFixed(step<1?1:0)+'°E',x+3,13);ctx.strokeStyle='rgba(247,251,255,.15)';ctx.lineWidth=.55}
- for(let lat=0;lat<=60+.001;lat+=step){let y=project(0,lat)[1];if(y<0||y>height)continue;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.strokeText(lat.toFixed(step<1?1:0)+'°N',4,y-3);ctx.fillText(lat.toFixed(step<1?1:0)+'°N',4,y-3);ctx.strokeStyle='rgba(247,251,255,.15)';ctx.lineWidth=.55}
+ for(let lon=detailActive()?161:60;lon<=160+.001;lon+=step){let x=project(lon,0)[0];if(x<0||x>width)continue;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.strokeText(lon.toFixed(step<1?1:0)+'°E',x+3,13);ctx.fillText(lon.toFixed(step<1?1:0)+'°E',x+3,13);ctx.strokeStyle='rgba(247,251,255,.15)';ctx.lineWidth=.55}
+ for(let lat=detailActive()?61:0;lat<=60+.001;lat+=step){let y=project(0,lat)[1];if(y<0||y>height)continue;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.strokeText(lat.toFixed(step<1?1:0)+'°N',4,y-3);ctx.fillText(lat.toFixed(step<1?1:0)+'°N',4,y-3);ctx.strokeStyle='rgba(247,251,255,.15)';ctx.lineWidth=.55}
  pins.replaceChildren();const groups=[];
  // Screen-distance grouping preserves distinct sites, including coincident coordinates.
  const shown=filtered.filter(p=>{if(!hasPoint(p))return false;const [x,y]=project(p.lon,p.lat);return x>=18&&x<=width-18&&y>=18&&y<=height-18});
@@ -93,7 +127,7 @@ drawLabels();updateScale();
    if(n===1){showDetail([p]);selected=p.id;render();return}
    const spread=Math.max(...g.rows.map(v=>Math.hypot((v.lon-p.lon)*factor,v.lat-p.lat)));
    showDetail(g.rows);
-   if(spread>.0001&&scale<900){const old=scale;fit(g.rows);if(scale<=old){scale=Math.min(900,old*1.6);render()}}
+   if(spread>.0001&&scale<MAX_SCALE){const old=scale;fit(g.rows);if(scale<=old){scale=Math.min(MAX_SCALE,old*1.6);render()}}
   });
   b.style.left=g.x+'px';b.style.top=g.y+'px';b.style.background=p.planned?'#426d91':n===1?color[p.category]||'#778180':'#6e5925';
   b.setAttribute('aria-label',n===1?p.name+' '+loc(p)+(p.planned?'（計畫中）':''):n+(p.planned?' 組計畫地點：':' 處田野地點：')+g.rows.map(q=>q.name).slice(0,5).join('、'));b.title=n===1?p.name+'｜'+loc(p)+(p.planned?'｜計畫中':''):n+(p.planned?' 組計畫地點':' 處田野地點');
@@ -141,7 +175,7 @@ function refresh(){
 }
 function resize(){const rect=map.getBoundingClientRect();width=Math.round(rect.width);height=Math.round(rect.height);if(width>1&&height>1){if(!initialized){initialized=true;refresh()}else render()}}
 function zoom(mult){
- scale=Math.max(3,Math.min(900,scale*mult));
+ scale=Math.max(3,Math.min(MAX_SCALE,scale*mult));
  const pinned=filtered.filter(hasPoint);if(mult>1&&pinned.length&&!pinned.some(p=>{const [x,y]=project(p.lon,p.lat);return x>=22&&x<=width-22&&y>=22&&y<=height-22})){
   const p=pinned.reduce((best,p)=>Math.hypot((p.lon-center[0])*factor,p.lat-center[1])<Math.hypot((best.lon-center[0])*factor,best.lat-center[1])?p:best,pinned[0]);
   center=[p.lon,p.lat];
