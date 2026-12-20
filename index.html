@@ -19,16 +19,16 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--ink:#1a1209;--ink-light:#3d2f1a;--paper:#f5f0e8;--paper-warm:#ede5d4;--gold:#b8902a;--gold-light:#d4a843;--sage:#6b7c5a;--fog:#e8e0d0;--rust:#8b4513;--serif:'Noto Serif TC','Noto Serif CJK TC','Source Han Serif TC','Songti TC','PingFang TC','Microsoft JhengHei',serif;--sans:'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Hiragino Sans','Microsoft JhengHei',sans-serif;--serif-ja:'Noto Serif JP','Noto Serif CJK JP','Hiragino Mincho ProN','Yu Mincho',serif}
+:root{--ink:#1a1209;--ink-light:#24211b;--paper:#f5f0e8;--paper-warm:#ede5d4;--gold:#765410;--gold-light:#d4a843;--sage:#43543a;--fog:#e8e0d0;--rust:#8b4513;--serif:'Noto Serif TC','Noto Serif CJK TC','Source Han Serif TC','Songti TC','PingFang TC','Microsoft JhengHei',serif;--sans:'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Hiragino Sans','Microsoft JhengHei',sans-serif;--serif-ja:'Noto Serif JP','Noto Serif CJK JP','Hiragino Mincho ProN','Yu Mincho',serif}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-weight:300;overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-weight:400;overflow-x:hidden}
 body.lang-ja{font-family:var(--serif-ja)}
 body.lang-en{font-family:Georgia,serif}
 
 /* LANG SWITCHER */
 .lang-bar{background:var(--ink);display:flex;justify-content:flex-end;padding:6px 80px;gap:2px}
-.lang-btn{padding:4px 10px;font-size:10px;letter-spacing:.12em;color:rgba(245,240,232,.35);background:none;border:none;cursor:pointer;font-family:var(--sans);transition:color .2s;border-bottom:1px solid transparent}
-.lang-btn:hover{color:rgba(245,240,232,.7)}
+.lang-btn{padding:4px 10px;font-size:10px;letter-spacing:.12em;color:#f0e8da;background:none;border:none;cursor:pointer;font-family:var(--sans);transition:color .2s;border-bottom:1px solid transparent}
+.lang-btn:hover{color:#f0e8da}
 .lang-btn.active{color:var(--gold-light);border-bottom-color:var(--gold)}
 
 header{position:relative;background:var(--ink);min-height:310px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
@@ -39,10 +39,10 @@ header{position:relative;background:var(--ink);min-height:310px;display:flex;fle
 .eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--gold);margin-bottom:12px;opacity:.8}
 .site-title{font-size:clamp(40px,6vw,68px);font-weight:700;color:var(--paper);letter-spacing:.18em;line-height:1;margin-bottom:8px}
 .site-title span{color:var(--gold-light)}
-.site-sub{font-size:13px;color:rgba(245,240,232,.45);letter-spacing:.2em;margin-bottom:32px}
+.site-sub{font-size:13px;color:#f0e8da;letter-spacing:.2em;margin-bottom:32px}
 .stats{display:flex;gap:32px;align-items:center}
 .stat-num{display:block;font-size:25px;font-weight:500;color:var(--gold-light);line-height:1}
-.stat-lbl{display:block;font-size:10px;color:rgba(245,240,232,.4);letter-spacing:.1em;margin-top:3px;font-family:var(--sans)}
+.stat-lbl{display:block;font-size:10px;color:#f0e8da;letter-spacing:.1em;margin-top:3px;font-family:var(--sans)}
 .sdiv{width:1px;height:32px;background:rgba(184,144,42,.2)}
 
 nav{background:var(--paper-warm);border-bottom:1px solid rgba(26,18,9,.1);padding:0 80px;display:flex;position:sticky;top:0;z-index:100;overflow-x:auto}
@@ -53,7 +53,7 @@ main{max-width:1100px;margin:0 auto;padding:52px 40px}
 section{margin-bottom:68px;animation:fadeUp .8s ease both}
 .sec-hdr{display:flex;align-items:baseline;gap:14px;margin-bottom:28px;padding-bottom:12px;border-bottom:1px solid rgba(26,18,9,.1)}
 .sec-title{font-size:19px;font-weight:500;letter-spacing:.15em}
-.sec-title::before{content:'｜';color:var(--gold);margin-right:8px;font-weight:300}
+.sec-title::before{content:'｜';color:var(--gold);margin-right:8px;font-weight:400}
 .sec-count{font-size:11px;color:var(--gold);letter-spacing:.08em;font-family:var(--sans)}
 
 .club-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
@@ -65,10 +65,10 @@ section{margin-bottom:68px;animation:fadeUp .8s ease both}
 .club-card:not(.upcoming) .club-tag{color:var(--gold);border-color:var(--gold);background:rgba(184,144,42,.05)}
 .club-card.upcoming .club-tag{color:var(--sage);border-color:var(--sage);background:rgba(107,124,90,.05)}
 .club-name{font-size:18px;font-weight:500;letter-spacing:.06em;margin-bottom:10px;line-height:1.4}
-.club-desc{font-size:12px;color:rgba(26,18,9,.5);line-height:1.9;margin-bottom:16px;font-family:var(--sans);font-weight:300}
+.club-desc{font-size:12px;color:#514d43;line-height:1.9;margin-bottom:16px;font-family:var(--sans);font-weight:400}
 .prog-bar{background:rgba(26,18,9,.08);height:2px;margin-bottom:6px}
 .prog-fill{height:100%;background:var(--gold)}
-.prog-lbl{display:flex;justify-content:space-between;font-size:10px;color:rgba(26,18,9,.4);font-family:var(--sans)}
+.prog-lbl{display:flex;justify-content:space-between;font-size:10px;color:#514d43;font-family:var(--sans)}
 .club-link{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;color:var(--gold);font-family:var(--sans);text-decoration:none;transition:gap .3s}
 .club-link:hover{gap:14px}
 .club-card .club-name{min-height:2.8em}
@@ -97,7 +97,7 @@ section[id],#club-signup{scroll-margin-top:76px}
 .wc-popup.open{display:flex}
 .wc-box{background:var(--paper);padding:40px;text-align:center;max-width:320px;width:90%}
 .wc-box h4{font-size:16px;letter-spacing:.1em;margin-bottom:8px;font-weight:500}
-.wc-box p{font-size:12px;color:rgba(26,18,9,.5);font-family:var(--sans);margin-bottom:20px;line-height:1.8}
+.wc-box p{font-size:12px;color:#514d43;font-family:var(--sans);margin-bottom:20px;line-height:1.8}
 .wc-qr{width:150px;height:150px;margin:0 auto 14px;border:3px solid rgba(184,144,42,.2)}
 .wc-close{padding:10px 24px;background:var(--ink);color:var(--paper);font-size:11px;letter-spacing:.15em;font-family:var(--sans);border:none;cursor:pointer;transition:background .2s}
 .wc-close:hover{background:var(--gold)}
@@ -107,7 +107,7 @@ section[id],#club-signup{scroll-margin-top:76px}
 .mat-card:hover{background:var(--fog)}
 .mat-icon{font-size:20px;line-height:1;flex-shrink:0}
 .mat-title{font-size:13px;margin-bottom:3px;letter-spacing:.04em}
-.mat-meta{font-size:11px;color:rgba(26,18,9,.4);font-family:var(--sans)}
+.mat-meta{font-size:11px;color:#514d43;font-family:var(--sans)}
 .ext-note{font-size:10px;color:var(--sage);font-family:var(--sans);margin-top:3px}
 
 .res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -115,16 +115,16 @@ section[id],#club-signup{scroll-margin-top:76px}
 .res-card:hover{background:var(--fog)}
 .res-icon{width:40px;height:40px;background:var(--ink);color:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;font-weight:700;font-family:var(--sans)}
 .res-name{font-size:12.5px;font-weight:400;margin-bottom:2px;letter-spacing:.04em}
-.res-desc{font-size:11px;color:rgba(26,18,9,.45);font-family:var(--sans)}
+.res-desc{font-size:11px;color:#514d43;font-family:var(--sans)}
 .ext-tag{display:inline-block;font-size:9px;padding:1px 5px;border:1px solid rgba(107,124,90,.4);color:var(--sage);font-family:var(--sans);margin-top:3px;letter-spacing:.05em}
 
-footer{background:var(--ink);color:rgba(245,240,232,.4);text-align:center;padding:44px;font-size:12px;letter-spacing:.15em;font-family:var(--sans);font-weight:300}
+footer{background:var(--ink);color:#f0e8da;text-align:center;padding:44px;font-size:12px;letter-spacing:.15em;font-family:var(--sans);font-weight:400}
 .f-name{font-size:18px;color:var(--gold);letter-spacing:.3em;font-family:var(--serif);font-weight:500;display:block;margin-bottom:14px}
 .qr-area{display:flex;justify-content:center;gap:48px;margin:22px 0 16px}
 .qr-box{text-align:center}
 .qr-box img{width:100px;height:100px;border:2px solid rgba(184,144,42,.25);display:block;margin:0 auto 8px}
-.qr-ph{width:100px;height:100px;border:1px solid rgba(184,144,42,.2);display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(245,240,232,.2);margin:0 auto 8px;line-height:1.6;text-align:center}
-.qr-lbl{font-size:11px;letter-spacing:.1em;color:rgba(245,240,232,.35)}
+.qr-ph{width:100px;height:100px;border:1px solid rgba(184,144,42,.2);display:flex;align-items:center;justify-content:center;font-size:10px;color:#f0e8da;margin:0 auto 8px;line-height:1.6;text-align:center}
+.qr-lbl{font-size:11px;letter-spacing:.1em;color:#f0e8da}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 section:nth-child(1){animation-delay:.08s}section:nth-child(2){animation-delay:.13s}
@@ -168,7 +168,7 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
   transition: background .2s;
 }
 .res-card-hdr:hover { background: var(--fog); }
-.expand-arrow { font-size: 11px; color: rgba(26,18,9,.3); transition: transform .3s; }
+.expand-arrow { font-size: 11px; color:#514d43; transition: transform .3s; }
 .expand-arrow.open { transform: rotate(180deg); }
 .hist-sub { padding: 4px 20px 16px 76px; display: grid; gap: 4px; }
 .hist-item { font-size: 12px; color: var(--ink-light); text-decoration: none; padding: 7px 12px; background: rgba(26,18,9,.03); border: 1px solid rgba(26,18,9,.06); display: block; transition: background .2s; letter-spacing: .04em; }
@@ -356,6 +356,48 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
 @media(max-width:768px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}section[id],.platform-block,#club-signup,#official-account{scroll-margin-top:150px}.pub-row{grid-template-columns:1fr;gap:4px;padding:14px 0}.pub-profile{padding:14px 12px}.pub-body h3{font-size:14px}}
 @media(max-width:400px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}section[id],.platform-block,#club-signup,#official-account{scroll-margin-top:192px}}
 
+
+/* High-contrast reading typography: preserve warm paper, use solid dark ink. */
+body{font-weight:400}
+.eyebrow{color:#e6bd64;opacity:1;font-size:13px;font-weight:600;letter-spacing:.22em}
+.lang-btn{font-size:12px;font-weight:500}
+.site-sub{font-size:15px;color:#f0e8da;font-weight:500;letter-spacing:.13em}
+.stat-lbl{font-size:12px;font-weight:500;color:#f0e8da}
+.stat-num{font-weight:600}
+footer{color:#f0e8da;font-size:13px;font-weight:400}
+.f-name{color:#e6bd64;font-weight:600}.qr-lbl{font-size:13px;color:#f0e8da}
+nav a{font-size:13px;color:#24211b;font-weight:600;letter-spacing:.015em}
+nav a:hover,nav a.active{color:#765410;border-bottom-color:#765410}
+.sec-title{font-size:22px;font-weight:600;letter-spacing:.08em}
+.sec-count{font-size:13px;font-weight:500;color:#765410}
+.club-name{font-size:19px;font-weight:600}
+.club-desc{font-size:14px;line-height:1.85;color:#24211b;font-weight:400}
+.club-tag,.club-meta,.club-link,.club-signup p{font-size:13px;font-weight:500}
+.club-link,.view-more{font-weight:600}
+.club-signup .club-name{font-size:16px}
+.hist-item,.platform-card{font-size:14px;line-height:1.75;color:#24211b}
+.hist-vpn-note{font-size:12px;opacity:1}
+.hist-pending{opacity:1;color:#514d43}
+.view-more{font-size:13px}
+.mat-title,.res-name{font-size:15px;font-weight:600}
+.mat-meta,.res-desc{font-size:13px;color:#514d43}
+.ext-note,.ext-tag{font-size:12px}
+.pub-body h3{font-size:16px;font-weight:600;line-height:1.75}
+.pub-row time,.pub-profile>span:nth-child(2)>span,.pub-body p,.pub-footer,.pub-type,.pub-note,.pub-action{font-size:13px;color:#514d43}
+.pub-action{color:#765410;font-weight:600}.pub-action:hover{color:#24211b}
+.fw-intro,.fw-note,.fw-index-help,.fw-tile-status{font-size:13px}
+.fw-index-help{color:#514d43}
+.fw-index-region>summary>span,.fw-index-sub>summary>span:last-child{color:#514d43}
+.fw-result strong{font-weight:600}
+#about-me .bio-grid>div:first-child>div{font-size:15px!important;line-height:1.9!important}
+#article-list-dynamic a,#video-grid-dynamic>div{color:#24211b;font-weight:400}
+#article-list-dynamic a>div:last-child{font-size:15px!important}
+#video-grid-dynamic>div>div:first-child{font-size:15px!important}
+#article-list-dynamic a>div:first-child>span,#video-grid-dynamic>div>div:last-of-type{color:#514d43}
+@media(min-width:769px){nav{padding:0 12px}nav a{padding:16px 8px}}
+@media(max-width:768px){nav a{font-size:12px;line-height:1.3;min-height:46px;padding:8px 3px}.sec-title{font-size:20px}.sec-count{font-size:12px}.pub-body h3{font-size:15px}.stat-lbl{font-size:11px}.site-sub{font-size:14px}.club-card .club-name{font-size:18px}.club-card .club-desc{font-size:14px}.club-card .club-meta{font-size:13px}.fw-intro,.fw-note{font-size:13px}section[id],.platform-block,#club-signup,#official-account{scroll-margin-top:154px}}
+@media(max-width:400px){section[id],.platform-block,#club-signup,#official-account{scroll-margin-top:204px}}
+
 </style>
 </head>
 <body>
@@ -392,13 +434,13 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
 
 <nav>
   <a href="#clubs" class="active" data-i18n="nav-clubs">讀書會</a>
+  <a href="#linkedin" data-i18n="nav-linkedin">LinkedIn 文章</a>
+  <a href="#publications" data-i18n="nav-publications">學術研究成果</a>
   <a href="#youtube-videos">YouTube</a>
   <a href="#wechat-videos" data-i18n="nav-channels">微信視頻號</a>
   <a href="#bilibili-videos" data-i18n="nav-bilibili">B站</a>
   <a href="#articles" data-i18n="nav-wechat-articles">公眾號文章</a>
-  <a href="#linkedin" data-i18n="nav-linkedin">LinkedIn 文章</a>
   <a href="#fieldwork" data-i18n="nav-fieldwork">佛教田野地圖</a>
-  <a href="#publications" data-i18n="nav-publications">學術研究成果</a>
   <a href="#materials" data-i18n="nav-materials">學習材料</a>
   <a href="#resources" data-i18n="nav-resources">推薦資源</a>
   <a href="#about-me" data-i18n="nav-about">關於</a>
@@ -430,24 +472,6 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
   </div>
 </section>
 
-<section id="videos">
-  <div class="sec-hdr"><h2 class="sec-title" data-i18n="sec-videos">短視頻</h2><span class="sec-count" id="vid-label">共 66 部</span></div>
-  <p style="font-size:11px;color:var(--sage);font-family:var(--sans);margin:-14px 0 18px;letter-spacing:.05em" data-i18n="vid-series">🎬 系列：漢傳佛教史（已更新至第 20 集）｜唯識 31 天｜印度佛教史</p>
-<div class="platform-block" id="youtube-videos"><h3 class="club-name" data-i18n="youtube-highlights">YouTube｜佛學影片精選</h3><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.youtube.com/watch?v=TLkvuOOsgR0" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-12-20 · YouTube</span><br>唯識：不是「世界只在我心裡」｜30天讀懂唯識 D01 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.youtube.com/watch?v=2p9ZY4-QDJA" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-12-19 · YouTube</span><br>一念物理學：佛教如何把「因果」拆成精密的六因系統？｜印度佛教史 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.youtube.com/watch?v=UB4I6h38SBw" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-12-19 · YouTube</span><br>唯識到底是什麼？從彌勒到玄奘，瑜伽行派的四百年譜系｜30天讀懂唯識 D00 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.youtube.com/watch?v=JulFSvyq2CI" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-02-17 · YouTube</span><br>古佛洞高峰寺 ↗</a><a class="hist-item" style="margin:10px 0;padding:12px" href="https://www.youtube.com/playlist?list=PLPQEtkFtZTiM" target="_blank" rel="noopener noreferrer" data-i18n="youtube-playlist">唯識思想｜完整播放清單 →</a><a href="https://www.youtube.com/channel/UCgW1MX14TboPAfY0lKBLNFg" target="_blank" rel="noopener noreferrer" class="view-more" data-i18n="youtube-channel">前往 TY Chiang 的 YouTube 頻道 →</a></div><div class="platform-block" id="wechat-videos"><h3 class="club-name" data-i18n="wechat-highlights">微信視頻號精選</h3><div id="channel-catalog"></div><div id="video-grid-dynamic"></div>
-  <div style="margin-top:14px;padding:14px;background:rgba(107,124,90,.08);border-left:3px solid var(--sage)">
-    <p style="font-size:11px;color:rgba(26,18,9,.55);font-family:var(--sans);line-height:1.8" data-i18n="video-note">💡 視頻號連結只能在微信App內打開。請在手機微信搜尋「金仙羊豆」或掃描下方二維碼，直接在視頻號觀看。</p>
-    <button type="button" onclick="showWcPopup()" class="view-more" style="width:100%;background:transparent;cursor:pointer" data-i18n="scan-watch">掃碼觀看</button>
-  </div>
-</div><div class="platform-block" id="bilibili-videos"><h3 class="club-name" data-i18n="bilibili-title">B站｜佛學影片</h3><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1imUYzFEkC/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-12-20 · Bilibili</span><br>「业力」的五种结果：阿毘达磨如何把「因果」拆成精密的五果九果体系？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1NKwrz7EdH/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-04-12 · Bilibili</span><br>佛教的「底层架构」大重写：无着与世亲如何用一套「唯识系统」拯救了大乘？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1MkwrzXEp4/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-04-08 · Bilibili</span><br>佛教2.0突围战：大乘佛教如何用「空性」破局，又用「类似灵魂」的模块救火？ ↗</a><details style="margin:12px 0"><summary style="cursor:pointer;color:var(--gold);font-size:14px;padding:8px 0" data-i18n="bili-more">查看其餘 10 部影片</summary><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1RbwrzhEVz/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-04-03 · Bilibili</span><br>佛教的「流量密码」：咒术如何从被封杀的「外挂」变成成佛的「核心算法」？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1ppwizcESq/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-31 · Bilibili</span><br>真正的「元宇宙」架构：佛教如何用三界、六道、劫数搭建一套完整宇宙论？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV197wvzyE4C/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-27 · Bilibili</span><br>佛教的「版本迭代」史：四次结集如何塑造你读到的经典 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1PzwvzhErD/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-24 · Bilibili</span><br>佛陀灭度后的「诸神之战」：阿毘达磨到底在干什么？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1Xpwvz3Euw/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-21 · Bilibili</span><br>六道轮回：其实是少数派报告 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1bywaz8EqM/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-18 · Bilibili</span><br>「名相车祸」：破解两套「四种缘起」 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV15jwZzyEUt/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-18 · Bilibili</span><br>「劫」到底是什么？佛教宇宙观里「成住坏空」的时间架构，比NASA还早两千五百年 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1jEPKzuEBB/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-04 · Bilibili</span><br>【硬核科普】佛经已经够多了，为什么还要有「阿毘达磨」？这本「佛教百科全书」到底在讲什么？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1nDPKz7EPD/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-04 · Bilibili</span><br>一念物理学：佛教如何把「因果」从哲学概念变成精密的六因系统？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV13sPPz4EAi/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-04 · Bilibili</span><br>佛经里明明没有「十八层地狱」？从八热八寒到民间再造的千年演变 ↗</a></details><a href="https://space.bilibili.com/1749988213" target="_blank" rel="noopener noreferrer" class="view-more" data-i18n="bilibili-channel">前往金仙羊豆 B站主頁 →</a></div>
-</section>
-
-<section id="articles">
-  <div class="sec-hdr"><h2 class="sec-title" data-i18n="wechat-article-title">微信公眾號｜原創文章</h2><span class="sec-count" id="art-label">共 45 篇</span></div>
-<div id="article-list-dynamic"></div>
-  <a href="#official-account" class="view-more" data-i18n="view-all-articles">掃碼關注微信公眾號，閱讀更多文章 →</a>
-</section>
-
-
 <section id="linkedin">
   <div class="sec-hdr"><h2 class="sec-title" data-i18n="nav-linkedin">LinkedIn 文章</h2><span class="sec-count" data-i18n="pub-date">按發表日期</span></div>
   <a class="pub-profile" href="https://cn.linkedin.com/in/tengyunchiang" target="_blank" rel="noopener noreferrer"><span class="pub-in" aria-hidden="true">in</span><span><strong>TY Chiang</strong><span data-i18n="pub-profile">領導力、教練與佛學｜LinkedIn 個人頁</span></span><span aria-hidden="true">↗</span></a>
@@ -463,6 +487,36 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
   </div>
   <a class="view-more" href="https://cn.linkedin.com/in/tengyunchiang" target="_blank" rel="noopener noreferrer" data-i18n="pub-more">前往 LinkedIn 個人頁瀏覽更多文章 →</a>
 </section>
+
+<section id="publications">
+  <div class="sec-hdr"><h2 class="sec-title" data-i18n="nav-publications">學術研究成果</h2><span class="sec-count" data-i18n="pub-verified">已核實公開紀錄</span></div>
+  <div class="pub-list" aria-label="Academic research">
+    <article class="pub-row"><time datetime="2026-06-17">2026-06-17</time><div class="pub-body"><span class="pub-type" data-i18n="pub-type0">研討會發表</span><h3>《增修教苑清規》的制度編修網絡</h3><p>2026 佛光大學佛學論文發表會｜姜登雲（公開報導所載研究主題，非正式論文題名）</p><a class="pub-action" href="https://buddhist.fgu.edu.tw/zh_tw/News/2026%E4%BD%9B%E5%85%89%E5%A4%A7%E5%AD%B8%E4%BD%9B%E5%AD%B8%E8%AB%96%E6%96%87%E7%99%BC%E8%A1%A8%E6%9C%83%E5%9C%93%E6%BB%BF%E8%88%89%E8%A1%8C%C2%A0-%E5%B1%95%E7%8F%BE%E4%BD%9B%E6%95%99%E5%AD%B8%E5%A4%9A%E5%85%83%E8%A6%96%E9%87%8E-98533381" target="_blank" rel="noopener noreferrer" data-i18n="pub-source0">發表會報導 ↗</a></div></article>
+    <article class="pub-row"><time datetime="2024-08-31">2024-08-31 – 09-01</time><div class="pub-body"><span class="pub-type" data-i18n="pub-type1">會議研究計畫</span><h3>《增修教苑清規》的形成脈絡及其對天台宗的影響</h3><p>第三屆漢傳佛教青年學者論壇｜會議手冊，頁52（研究主題描述，非正式論文題名）</p><a class="pub-action" href="https://www.chibs.edu.tw/_i/assets/upload/files/2024%E9%9D%92%E5%B9%B4%E5%AD%B8%E8%80%85%E8%AB%96%E5%A3%87%E6%9C%83%E8%AD%B0%E6%89%8B%E5%86%8A%281%29.pdf#page=55" target="_blank" rel="noopener noreferrer" data-i18n="pub-source1">會議手冊 ↗</a></div></article>
+    <article class="pub-row"><time datetime="2024-06-01">2024-06-01</time><div class="pub-body"><span class="pub-type" data-i18n="pub-type2">共同編寫著作</span><h3>《宜蘭縣佛寺志》第二集</h3><p>闞正宗主編；姜登雲等編寫｜佛光文化｜ISBN 9789574577705</p><a class="pub-action" href="https://www.fgsbooks.com.tw/product/521" target="_blank" rel="noopener noreferrer" data-i18n="pub-source2">出版社資訊 ↗</a></div></article>
+  </div>
+  <p class="pub-footer" data-i18n="pub-disclaimer">目前僅列可查證的公開發表與出版紀錄；未經確認的全文、未發表稿件不公開。</p>
+</section>
+
+<section id="videos">
+  <div class="sec-hdr"><h2 class="sec-title" data-i18n="sec-videos">短視頻</h2><span class="sec-count" id="vid-label">共 66 部</span></div>
+  <p style="font-size:11px;color:var(--sage);font-family:var(--sans);margin:-14px 0 18px;letter-spacing:.05em" data-i18n="vid-series">🎬 系列：漢傳佛教史（已更新至第 20 集）｜唯識 31 天｜印度佛教史</p>
+<div class="platform-block" id="youtube-videos"><h3 class="club-name" data-i18n="youtube-highlights">YouTube｜佛學影片精選</h3><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.youtube.com/watch?v=TLkvuOOsgR0" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-12-20 · YouTube</span><br>唯識：不是「世界只在我心裡」｜30天讀懂唯識 D01 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.youtube.com/watch?v=2p9ZY4-QDJA" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-12-19 · YouTube</span><br>一念物理學：佛教如何把「因果」拆成精密的六因系統？｜印度佛教史 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.youtube.com/watch?v=UB4I6h38SBw" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-12-19 · YouTube</span><br>唯識到底是什麼？從彌勒到玄奘，瑜伽行派的四百年譜系｜30天讀懂唯識 D00 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.youtube.com/watch?v=JulFSvyq2CI" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-02-17 · YouTube</span><br>古佛洞高峰寺 ↗</a><a class="hist-item" style="margin:10px 0;padding:12px" href="https://www.youtube.com/playlist?list=PLPQEtkFtZTiM" target="_blank" rel="noopener noreferrer" data-i18n="youtube-playlist">唯識思想｜完整播放清單 →</a><a href="https://www.youtube.com/channel/UCgW1MX14TboPAfY0lKBLNFg" target="_blank" rel="noopener noreferrer" class="view-more" data-i18n="youtube-channel">前往 TY Chiang 的 YouTube 頻道 →</a></div><div class="platform-block" id="wechat-videos"><h3 class="club-name" data-i18n="wechat-highlights">微信視頻號精選</h3><div id="channel-catalog"></div><div id="video-grid-dynamic"></div>
+  <div style="margin-top:14px;padding:14px;background:rgba(107,124,90,.08);border-left:3px solid var(--sage)">
+    <p style="font-size:11px;color:#514d43;font-family:var(--sans);line-height:1.8" data-i18n="video-note">💡 視頻號連結只能在微信App內打開。請在手機微信搜尋「金仙羊豆」或掃描下方二維碼，直接在視頻號觀看。</p>
+    <button type="button" onclick="showWcPopup()" class="view-more" style="width:100%;background:transparent;cursor:pointer" data-i18n="scan-watch">掃碼觀看</button>
+  </div>
+</div><div class="platform-block" id="bilibili-videos"><h3 class="club-name" data-i18n="bilibili-title">B站｜佛學影片</h3><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1imUYzFEkC/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-12-20 · Bilibili</span><br>「业力」的五种结果：阿毘达磨如何把「因果」拆成精密的五果九果体系？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1NKwrz7EdH/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-04-12 · Bilibili</span><br>佛教的「底层架构」大重写：无着与世亲如何用一套「唯识系统」拯救了大乘？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1MkwrzXEp4/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-04-08 · Bilibili</span><br>佛教2.0突围战：大乘佛教如何用「空性」破局，又用「类似灵魂」的模块救火？ ↗</a><details style="margin:12px 0"><summary style="cursor:pointer;color:var(--gold);font-size:14px;padding:8px 0" data-i18n="bili-more">查看其餘 10 部影片</summary><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1RbwrzhEVz/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-04-03 · Bilibili</span><br>佛教的「流量密码」：咒术如何从被封杀的「外挂」变成成佛的「核心算法」？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1ppwizcESq/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-31 · Bilibili</span><br>真正的「元宇宙」架构：佛教如何用三界、六道、劫数搭建一套完整宇宙论？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV197wvzyE4C/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-27 · Bilibili</span><br>佛教的「版本迭代」史：四次结集如何塑造你读到的经典 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1PzwvzhErD/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-24 · Bilibili</span><br>佛陀灭度后的「诸神之战」：阿毘达磨到底在干什么？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1Xpwvz3Euw/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-21 · Bilibili</span><br>六道轮回：其实是少数派报告 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1bywaz8EqM/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-18 · Bilibili</span><br>「名相车祸」：破解两套「四种缘起」 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV15jwZzyEUt/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-18 · Bilibili</span><br>「劫」到底是什么？佛教宇宙观里「成住坏空」的时间架构，比NASA还早两千五百年 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1jEPKzuEBB/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-04 · Bilibili</span><br>【硬核科普】佛经已经够多了，为什么还要有「阿毘达磨」？这本「佛教百科全书」到底在讲什么？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1nDPKz7EPD/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-04 · Bilibili</span><br>一念物理学：佛教如何把「因果」从哲学概念变成精密的六因系统？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV13sPPz4EAi/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-04 · Bilibili</span><br>佛经里明明没有「十八层地狱」？从八热八寒到民间再造的千年演变 ↗</a></details><a href="https://space.bilibili.com/1749988213" target="_blank" rel="noopener noreferrer" class="view-more" data-i18n="bilibili-channel">前往金仙羊豆 B站主頁 →</a></div>
+</section>
+
+<section id="articles">
+  <div class="sec-hdr"><h2 class="sec-title" data-i18n="wechat-article-title">微信公眾號｜原創文章</h2><span class="sec-count" id="art-label">共 45 篇</span></div>
+<div id="article-list-dynamic"></div>
+  <a href="#official-account" class="view-more" data-i18n="view-all-articles">掃碼關注微信公眾號，閱讀更多文章 →</a>
+</section>
+
+
+
 
 <section id="fieldwork">
   <div class="sec-hdr"><h2 class="sec-title" data-i18n="nav-fieldwork">佛教田野地圖</h2><span class="sec-count">2014–2026 · 已到訪 329 處</span></div>
@@ -494,15 +548,7 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
   <noscript><p>請開啟 JavaScript 以使用田野地圖及索引。</p></noscript>
 </section>
 
-<section id="publications">
-  <div class="sec-hdr"><h2 class="sec-title" data-i18n="nav-publications">學術研究成果</h2><span class="sec-count" data-i18n="pub-verified">已核實公開紀錄</span></div>
-  <div class="pub-list" aria-label="Academic research">
-    <article class="pub-row"><time datetime="2026-06-17">2026-06-17</time><div class="pub-body"><span class="pub-type" data-i18n="pub-type0">研討會發表</span><h3>《增修教苑清規》的制度編修網絡</h3><p>2026 佛光大學佛學論文發表會｜姜登雲（公開報導所載研究主題，非正式論文題名）</p><a class="pub-action" href="https://buddhist.fgu.edu.tw/zh_tw/News/2026%E4%BD%9B%E5%85%89%E5%A4%A7%E5%AD%B8%E4%BD%9B%E5%AD%B8%E8%AB%96%E6%96%87%E7%99%BC%E8%A1%A8%E6%9C%83%E5%9C%93%E6%BB%BF%E8%88%89%E8%A1%8C%C2%A0-%E5%B1%95%E7%8F%BE%E4%BD%9B%E6%95%99%E5%AD%B8%E5%A4%9A%E5%85%83%E8%A6%96%E9%87%8E-98533381" target="_blank" rel="noopener noreferrer" data-i18n="pub-source0">發表會報導 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2024-08-31">2024-08-31 – 09-01</time><div class="pub-body"><span class="pub-type" data-i18n="pub-type1">會議研究計畫</span><h3>《增修教苑清規》的形成脈絡及其對天台宗的影響</h3><p>第三屆漢傳佛教青年學者論壇｜會議手冊，頁52（研究主題描述，非正式論文題名）</p><a class="pub-action" href="https://www.chibs.edu.tw/_i/assets/upload/files/2024%E9%9D%92%E5%B9%B4%E5%AD%B8%E8%80%85%E8%AB%96%E5%A3%87%E6%9C%83%E8%AD%B0%E6%89%8B%E5%86%8A%281%29.pdf#page=55" target="_blank" rel="noopener noreferrer" data-i18n="pub-source1">會議手冊 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2024-06-01">2024-06-01</time><div class="pub-body"><span class="pub-type" data-i18n="pub-type2">共同編寫著作</span><h3>《宜蘭縣佛寺志》第二集</h3><p>闞正宗主編；姜登雲等編寫｜佛光文化｜ISBN 9789574577705</p><a class="pub-action" href="https://www.fgsbooks.com.tw/product/521" target="_blank" rel="noopener noreferrer" data-i18n="pub-source2">出版社資訊 ↗</a></div></article>
-  </div>
-  <p class="pub-footer" data-i18n="pub-disclaimer">目前僅列可查證的公開發表與出版紀錄；未經確認的全文、未發表稿件不公開。</p>
-</section>
+
 
 <section id="materials">
   <div class="sec-hdr"><h2 class="sec-title" data-i18n="sec-materials">學習材料下載</h2><span class="sec-count" data-i18n="materials-sub">百度網盤</span></div>
@@ -646,9 +692,9 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
     </div>
   </div>
   <p data-i18n="footer-desc">以文字探問佛法，以讀書會共修學習</p>
-  <p style="margin-top:5px;font-size:10px" data-i18n="footer-vid-id">視頻號ID：sphmcM0Azle92QX</p>
-  <p style="margin-top:4px;font-size:10px">📧 111261008@mail.fgu.edu.tw</p>
-  <p style="margin-top:14px;font-size:10px;opacity:.3" data-i18n="footer-clubs">印度佛教史讀書會 ｜ 維摩詰經解經班 ｜ 大智度論共讀</p>
+  <p style="margin-top:5px;font-size:12px" data-i18n="footer-vid-id">視頻號ID：sphmcM0Azle92QX</p>
+  <p style="margin-top:4px;font-size:12px">📧 111261008@mail.fgu.edu.tw</p>
+  <p style="margin-top:14px;font-size:12px;opacity:1" data-i18n="footer-clubs">印度佛教史讀書會 ｜ 維摩詰經解經班 ｜ 大智度論共讀</p>
 </footer>
 
 <!-- WeChat popup -->
@@ -792,7 +838,7 @@ function loadContent(){
         var row=publicLink(a.links&&a.links.wechat,'','padding:12px 0;border-bottom:1px solid rgba(0,0,0,.08);display:flex;align-items:center;gap:16px;color:inherit;text-decoration:none')||textNode('div');
         var d=a.date||'';
         var date=textNode('div',d.slice(8,10),'min-width:44px;text-align:center;font-size:22px;font-weight:700;color:var(--gold,#b8963e)');
-        date.appendChild(document.createElement('br'));date.appendChild(textNode('span',d.slice(5,7)+'月','font-size:11px;font-weight:400;color:#888'));
+        date.appendChild(document.createElement('br'));date.appendChild(textNode('span',d.slice(5,7)+'月','font-size:11px;font-weight:400;color:#514d43'));
         var body=textNode('div',null,'flex:1;font-size:14px');addCover(body,a);body.appendChild(textNode('span',a.title||''));
         row.appendChild(date);row.appendChild(body);artEl.appendChild(row);
       });
@@ -806,7 +852,7 @@ function loadContent(){
         var direct=vid.links&&publicLink(vid.links.wechat,'','font-size:12px;color:var(--gold)',null,'platform-channels');
         if(direct)card.appendChild(direct);
         else{var btn=trNode('button','scan-watch','cursor:pointer;border:0;background:none;padding:0;color:var(--gold);font-size:12px');btn.type='button';btn.addEventListener('click',showWcPopup);card.appendChild(btn);}
-        card.appendChild(textNode('div',vid.date||'','font-size:11px;color:#888;margin-top:4px'));
+        card.appendChild(textNode('div',vid.date||'','font-size:11px;color:#514d43;margin-top:4px'));
         card.appendChild(textNode('div',null,'clear:both')); vidEl.appendChild(card);
       });
     }
