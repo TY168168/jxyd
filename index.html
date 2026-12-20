@@ -346,6 +346,16 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
 }
 @media(max-width:340px){.fw-index-cards{grid-template-columns:1fr}}
 
+
+/* Independently maintained public writing and research catalogs. */
+.pub-profile{display:flex;align-items:center;gap:14px;background:var(--paper-warm);border:1px solid rgba(26,18,9,.1);padding:18px 20px;text-decoration:none;color:var(--ink);margin-bottom:14px}
+.pub-in{background:#0a66c2;color:white;border-radius:4px;padding:5px 9px;font:bold 21px Arial;flex:none}.pub-profile>span:nth-child(2){display:grid;gap:5px;flex:1;min-width:0}.pub-profile>span:nth-child(2)>span{font:12px/1.6 var(--sans);color:var(--sage)}.pub-profile:hover{background:var(--fog)}
+.pub-list{border-top:1px solid rgba(26,18,9,.12)}.pub-row{display:grid;grid-template-columns:124px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid rgba(26,18,9,.1);align-items:start}.pub-row time{font:12px/1.7 var(--sans);color:var(--sage);font-variant-numeric:tabular-nums}.pub-body{min-width:0;overflow-wrap:anywhere}.pub-body h3{font-size:15px;font-weight:500;line-height:1.7;margin-bottom:5px}.pub-body p,.pub-footer{font:12px/1.8 var(--sans);color:var(--ink-light)}.pub-footer{margin-top:14px}.pub-type,.pub-note{font:11px/1.7 var(--sans);color:var(--sage)}.pub-type{display:inline-block;margin-bottom:4px}.pub-action{display:inline-block;color:var(--rust);font:12px/1.8 var(--sans);text-decoration:underline;text-underline-offset:3px;margin-top:4px}.pub-action:hover{color:var(--ink)}
+@media(min-width:769px){nav{padding:0 20px;justify-content:flex-start}nav a{padding:16px 9px;letter-spacing:.035em}}
+@media(min-width:1150px){nav{justify-content:center}}
+@media(max-width:768px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}section[id],.platform-block,#club-signup,#official-account{scroll-margin-top:150px}.pub-row{grid-template-columns:1fr;gap:4px;padding:14px 0}.pub-profile{padding:14px 12px}.pub-body h3{font-size:14px}}
+@media(max-width:400px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}section[id],.platform-block,#club-signup,#official-account{scroll-margin-top:192px}}
+
 </style>
 </head>
 <body>
@@ -386,7 +396,9 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
   <a href="#wechat-videos" data-i18n="nav-channels">微信視頻號</a>
   <a href="#bilibili-videos" data-i18n="nav-bilibili">B站</a>
   <a href="#articles" data-i18n="nav-wechat-articles">公眾號文章</a>
+  <a href="#linkedin" data-i18n="nav-linkedin">LinkedIn 文章</a>
   <a href="#fieldwork" data-i18n="nav-fieldwork">佛教田野地圖</a>
+  <a href="#publications" data-i18n="nav-publications">學術研究成果</a>
   <a href="#materials" data-i18n="nav-materials">學習材料</a>
   <a href="#resources" data-i18n="nav-resources">推薦資源</a>
   <a href="#about-me" data-i18n="nav-about">關於</a>
@@ -436,6 +448,22 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
 </section>
 
 
+<section id="linkedin">
+  <div class="sec-hdr"><h2 class="sec-title" data-i18n="nav-linkedin">LinkedIn 文章</h2><span class="sec-count" data-i18n="pub-date">按發表日期</span></div>
+  <a class="pub-profile" href="https://cn.linkedin.com/in/tengyunchiang" target="_blank" rel="noopener noreferrer"><span class="pub-in" aria-hidden="true">in</span><span><strong>TY Chiang</strong><span data-i18n="pub-profile">領導力、教練與佛學｜LinkedIn 個人頁</span></span><span aria-hidden="true">↗</span></a>
+  <div class="pub-list" aria-label="LinkedIn articles">
+    <article class="pub-row"><time datetime="2026-10-24">2026-10-24</time><div class="pub-body"><h3>Two Rows Faced the Abbot. Neither Stood Lower. 兩序分列住持左右，沒有一序站得比較低。</h3><span class="pub-note" data-i18n="pub-pending">逐篇連結待補，請由個人頁查閱</span></div></article>
+    <article class="pub-row"><time datetime="2026-10-19">2026-10-19</time><div class="pub-body"><h3>You Gave a Date. They Heard a Promise. 你給的是日期，他們聽到的是承諾。</h3><span class="pub-note" data-i18n="pub-pending">逐篇連結待補，請由個人頁查閱</span></div></article>
+    <article class="pub-row"><time datetime="2026-10-14">2026-10-14</time><div class="pub-body"><h3>The Vinaya Had No Copy in the North. It Had Reciters. 北天竺沒有律本，只有誦者。</h3><span class="pub-note" data-i18n="pub-pending">逐篇連結待補，請由個人頁查閱</span></div></article>
+    <article class="pub-row"><time datetime="2026-10-09">2026-10-09</time><div class="pub-body"><h3>The Mistake Is Already Gone. The Hand Holding It Is Still There. 錯早已過去，抓著它的手還在。</h3><span class="pub-note" data-i18n="pub-pending">逐篇連結待補，請由個人頁查閱</span></div></article>
+    <article class="pub-row"><time datetime="2026-10-04">2026-10-04</time><div class="pub-body"><h3>Repent the Act. Leave the Self Alone. 懺錯，不懺我。</h3><span class="pub-note" data-i18n="pub-pending">逐篇連結待補，請由個人頁查閱</span></div></article>
+    <article class="pub-row"><time datetime="2026-10-01">2026-10-01</time><div class="pub-body"><h3>Integrity Has Two Roots. Authentic Leadership Named Only One. 真誠有兩個根。真誠領導只講了一個。</h3><span class="pub-note" data-i18n="pub-pending">逐篇連結待補，請由個人頁查閱</span></div></article>
+    <article class="pub-row"><time datetime="2026-09-27">2026-09-27</time><div class="pub-body"><h3>Every Reaction Plants the Next One. 每一次反應，都在種下一次。</h3><span class="pub-note" data-i18n="pub-pending">逐篇連結待補，請由個人頁查閱</span></div></article>
+    <article class="pub-row"><time datetime="2021-08-22">2021-08-22</time><div class="pub-body"><h3>ICF国际专业教练职能标准</h3><a class="pub-action" href="https://cn.linkedin.com/pulse/icf%E5%9B%BD%E9%99%85%E4%B8%93%E4%B8%9A%E6%95%99%E7%BB%83%E8%81%8C%E8%83%BD%E6%A0%87%E5%87%86-ty-chiang" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
+  </div>
+  <a class="view-more" href="https://cn.linkedin.com/in/tengyunchiang" target="_blank" rel="noopener noreferrer" data-i18n="pub-more">前往 LinkedIn 個人頁瀏覽更多文章 →</a>
+</section>
+
 <section id="fieldwork">
   <div class="sec-hdr"><h2 class="sec-title" data-i18n="nav-fieldwork">佛教田野地圖</h2><span class="sec-count">2014–2026 · 已到訪 329 處</span></div>
   <p class="fw-intro" data-i18n="fw-intro">從佛教寺院、石窟石刻到博物館與文化遺址，探索歷年田野考察的地理分布。點選地區、拖曳地圖、使用＋／−縮放或搜尋地名，即可查看個別地點。</p>
@@ -464,6 +492,16 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
   <button id="fw-more" type="button" hidden>顯示更多</button>
   <p class="fw-note">資料：TY 田野考察紀錄（截至 2026 年 11 月，339 筆到訪紀錄整合為 329 處地點）；新疆研究地點另列為 2027 年春季（4–5 月暫定）計畫，不列入考察成果；座標來源包括公開地理資料及文化遺產資料，為約略位置，不作導航用途。</p>
   <noscript><p>請開啟 JavaScript 以使用田野地圖及索引。</p></noscript>
+</section>
+
+<section id="publications">
+  <div class="sec-hdr"><h2 class="sec-title" data-i18n="nav-publications">學術研究成果</h2><span class="sec-count" data-i18n="pub-verified">已核實公開紀錄</span></div>
+  <div class="pub-list" aria-label="Academic research">
+    <article class="pub-row"><time datetime="2026-06-17">2026-06-17</time><div class="pub-body"><span class="pub-type" data-i18n="pub-type0">研討會發表</span><h3>《增修教苑清規》的制度編修網絡</h3><p>2026 佛光大學佛學論文發表會｜姜登雲（公開報導所載研究主題，非正式論文題名）</p><a class="pub-action" href="https://buddhist.fgu.edu.tw/zh_tw/News/2026%E4%BD%9B%E5%85%89%E5%A4%A7%E5%AD%B8%E4%BD%9B%E5%AD%B8%E8%AB%96%E6%96%87%E7%99%BC%E8%A1%A8%E6%9C%83%E5%9C%93%E6%BB%BF%E8%88%89%E8%A1%8C%C2%A0-%E5%B1%95%E7%8F%BE%E4%BD%9B%E6%95%99%E5%AD%B8%E5%A4%9A%E5%85%83%E8%A6%96%E9%87%8E-98533381" target="_blank" rel="noopener noreferrer" data-i18n="pub-source0">發表會報導 ↗</a></div></article>
+    <article class="pub-row"><time datetime="2024-08-31">2024-08-31 – 09-01</time><div class="pub-body"><span class="pub-type" data-i18n="pub-type1">會議研究計畫</span><h3>《增修教苑清規》的形成脈絡及其對天台宗的影響</h3><p>第三屆漢傳佛教青年學者論壇｜會議手冊，頁52（研究主題描述，非正式論文題名）</p><a class="pub-action" href="https://www.chibs.edu.tw/_i/assets/upload/files/2024%E9%9D%92%E5%B9%B4%E5%AD%B8%E8%80%85%E8%AB%96%E5%A3%87%E6%9C%83%E8%AD%B0%E6%89%8B%E5%86%8A%281%29.pdf#page=55" target="_blank" rel="noopener noreferrer" data-i18n="pub-source1">會議手冊 ↗</a></div></article>
+    <article class="pub-row"><time datetime="2024-06-01">2024-06-01</time><div class="pub-body"><span class="pub-type" data-i18n="pub-type2">共同編寫著作</span><h3>《宜蘭縣佛寺志》第二集</h3><p>闞正宗主編；姜登雲等編寫｜佛光文化｜ISBN 9789574577705</p><a class="pub-action" href="https://www.fgsbooks.com.tw/product/521" target="_blank" rel="noopener noreferrer" data-i18n="pub-source2">出版社資訊 ↗</a></div></article>
+  </div>
+  <p class="pub-footer" data-i18n="pub-disclaimer">目前僅列可查證的公開發表與出版紀錄；未經確認的全文、未發表稿件不公開。</p>
 </section>
 
 <section id="materials">
@@ -644,6 +682,10 @@ Object.assign(LANGS["zh-TW"],{"nav-fieldwork":"佛教田野地圖","fw-intro":"�
 Object.assign(LANGS["zh-CN"],{"nav-fieldwork":"佛教田野地图","fw-intro":"探索历年佛教寺院、石窟石刻、博物馆与文化遗址的地理分布。点击地区、缩放地图或搜索地名。","fw-search":"搜索寺院或地名","fw-region":"地区","fw-category":"分类","fw-index":"田野地点索引"});
 Object.assign(LANGS["ja"],{"nav-fieldwork":"仏教フィールドワーク地図","fw-intro":"寺院・石窟・博物館・文化遺産の分布をご覧ください。地域選択、拡大縮小、地名検索が可能です。","fw-search":"寺院・地名検索","fw-region":"地域","fw-category":"分類","fw-index":"調査地点一覧"});
 Object.assign(LANGS["en"],{"nav-fieldwork":"Fieldwork Map","fw-intro":"Explore Buddhist temples, grottoes, museums and heritage sites from past field research. Filter by region, zoom or search by name.","fw-search":"Search temple or place","fw-region":"Region","fw-category":"Category","fw-index":"Fieldwork site index"});
+Object.assign(LANGS["zh-TW"],{"nav-linkedin":"LinkedIn 文章","nav-publications":"學術研究成果","pub-date":"按發表日期","pub-profile":"領導力、教練與佛學｜LinkedIn 個人頁","pub-read":"閱讀原文 ↗","pub-pending":"逐篇連結待補，請由個人頁查閱","pub-more":"前往 LinkedIn 個人頁瀏覽更多文章 →","pub-verified":"已核實公開紀錄","pub-type0":"研討會發表","pub-type1":"會議研究計畫","pub-type2":"共同編寫著作","pub-source0":"發表會報導 ↗","pub-source1":"會議手冊 ↗","pub-source2":"出版社資訊 ↗","pub-disclaimer":"目前僅列可查證的公開發表與出版紀錄；未經確認的全文、未發表稿件不公開。"});
+Object.assign(LANGS["zh-CN"],{"nav-linkedin":"LinkedIn 文章","nav-publications":"学术研究成果","pub-date":"按发表日期","pub-profile":"领导力、教练与佛学｜LinkedIn 个人页","pub-read":"阅读原文 ↗","pub-pending":"逐篇链接待补，请由个人页查阅","pub-more":"前往 LinkedIn 个人页浏览更多文章 →","pub-verified":"已核实公开记录","pub-type0":"研讨会发表","pub-type1":"会议研究计划","pub-type2":"共同编写著作","pub-source0":"发表会报道 ↗","pub-source1":"会议手册 ↗","pub-source2":"出版社信息 ↗","pub-disclaimer":"目前仅列可查证的公开发表与出版记录；未经确认的全文、未发表稿件不公开。"});
+Object.assign(LANGS["en"],{"nav-linkedin":"LinkedIn Articles","nav-publications":"Academic Research","pub-date":"By publication date","pub-profile":"Leadership, coaching & Buddhism | LinkedIn profile","pub-read":"Read article ↗","pub-pending":"Direct article link pending; see profile","pub-more":"Browse more articles on LinkedIn →","pub-verified":"Verified public records","pub-type0":"Conference presentation","pub-type1":"Conference research proposal","pub-type2":"Co-authored compilation","pub-source0":"Conference report ↗","pub-source1":"Conference programme ↗","pub-source2":"Publisher information ↗","pub-disclaimer":"Only verifiable public publication and presentation records are listed. Unapproved full texts and unpublished drafts are not displayed."});
+Object.assign(LANGS["ja"],{"nav-linkedin":"LinkedIn 記事","nav-publications":"学術研究成果","pub-date":"発表日順","pub-profile":"リーダーシップ・コーチング・仏教学｜プロフィール","pub-read":"原文を読む ↗","pub-pending":"個別リンク確認中。プロフィールをご覧ください","pub-more":"LinkedInで他の記事を読む →","pub-verified":"確認済み公開記録","pub-type0":"研究発表","pub-type1":"会議研究計画","pub-type2":"共同編纂","pub-source0":"発表会報告 ↗","pub-source1":"会議資料 ↗","pub-source2":"出版社情報 ↗","pub-disclaimer":"公開記録のみ掲載。未確認の全文・未発表原稿は公開しません。"});
 let curLang = 'zh-TW';
 function setLang(lang, btn) {
   curLang = lang;
