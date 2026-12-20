@@ -301,6 +301,12 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
 .fw-base-controls button[aria-pressed="true"]{background:#574e35;color:white;border-color:#574e35}
 .fw-map{height:640px;border:1px solid #b9b4a3;border-radius:0;cursor:grab}
 .fw-map canvas{display:block}
+.fw-tile-status{font:12px var(--sans);color:#4c5d53;margin:7px 0 3px}
+.fw-tile-credit{position:absolute;bottom:0;right:0;z-index:5;max-width:75%;padding:3px 5px;background:#fffdf3ec;color:#34463d;font:10px var(--sans);text-align:right;line-height:1.3;cursor:default}
+.fw-tile-credit a{color:inherit;text-decoration:underline}
+.fw-tile-credit[hidden]{display:none}
+.fw-base-controls{flex-wrap:wrap}
+@media(max-width:480px){.fw-base-controls{width:100%}.fw-base-controls button{flex:1;padding:8px 4px}.fw-tile-credit{max-width:65%;font-size:9px}}
 .fw-north{position:absolute;top:10px;left:10px;z-index:2;background:#fffdf2e6;border:1px solid #c7c1b0;padding:6px 9px;border-radius:4px;line-height:1.1;text-align:center;color:#374c46;font:bold 12px var(--sans);pointer-events:none}
 .fw-north span{display:block;font-size:20px;line-height:1}
 .fw-scale-box{position:absolute;left:12px;bottom:12px;z-index:3;background:#fffdf2eb;border-radius:4px;padding:5px 8px;pointer-events:none}
@@ -446,12 +452,12 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
     <label><span data-i18n="fw-category">分類</span><select id="fw-category"><option value="core">寺院與石窟石刻</option><option value="all">全部地點</option><option>寺院</option><option>石窟石刻</option><option>博物館</option><option value="other">其他文化遺址</option></select></label>
     <label><span>考察狀態</span><select id="fw-status"><option value="visited">已到訪</option><option value="planned">計畫中</option><option value="all">全部狀態</option></select></label>
   </div>
-  <div class="fw-map-toolbar"><strong>東亞與絲綢之路｜真實地貌</strong><div class="fw-base-controls" role="group" aria-label="底圖類型"><button type="button" data-fw-base="terrain" aria-pressed="true">地形圖</button><button type="button" data-fw-base="satellite" aria-pressed="false">衛星圖</button></div></div>
+  <div class="fw-map-toolbar"><strong>東亞與絲綢之路｜真實地貌</strong><div class="fw-base-controls" role="group" aria-label="底圖類型"><button type="button" data-fw-base="terrain" aria-pressed="true">地形全覽</button><button type="button" data-fw-base="satellite" aria-pressed="false">衛星全覽</button><button type="button" data-fw-base="detail" aria-pressed="false">詳細地圖</button></div></div>
   <div id="fw-map" class="fw-map" tabindex="0" role="region" aria-label="佛教田野互動地圖，可使用方向鍵、加號及減號操作">
-    <canvas id="fw-canvas" aria-hidden="true"></canvas><div id="fw-pins" class="fw-pins"></div><div class="fw-north" aria-label="指北方向">N<span>↑</span></div><div class="fw-scale-box"><span id="fw-scale"></span></div>
+    <canvas id="fw-canvas" aria-hidden="true"></canvas><div id="fw-pins" class="fw-pins"></div><div class="fw-north" aria-label="指北方向">N<span>↑</span></div><div class="fw-scale-box"><span id="fw-scale"></span></div><div id="fw-tile-credit" class="fw-tile-credit" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">回報地圖問題</a></div>
     <div class="fw-zoom"><button id="fw-plus" type="button" aria-label="放大">＋</button><button id="fw-minus" type="button" aria-label="縮小">−</button><button id="fw-reset" type="button" aria-label="重設視野">全覽</button></div>
   </div>
-  <div class="fw-legend"><span><i style="--c:#987720"></i>寺院</span><span><i style="--c:#8b4513"></i>石窟石刻</span><span><i style="--c:#47745d"></i>博物館</span><span><i style="--c:#778180"></i>其他</span><span><i style="--c:#426d91"></i>計畫中（藍色）</span><span class="fw-credit">底圖：<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth II</a>、<a href="https://www.earthdata.nasa.gov/gibs" target="_blank" rel="noopener noreferrer">NASA Blue Marble</a>（地貌概覽）</span></div>
+  <p id="fw-tile-status" class="fw-tile-status" role="status" aria-live="polite">放大時自動切換詳細地圖</p><div class="fw-legend"><span><i style="--c:#987720"></i>寺院</span><span><i style="--c:#8b4513"></i>石窟石刻</span><span><i style="--c:#47745d"></i>博物館</span><span><i style="--c:#778180"></i>其他</span><span><i style="--c:#426d91"></i>計畫中（藍色）</span><span class="fw-credit">底圖：<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth II</a>、<a href="https://www.earthdata.nasa.gov/gibs" target="_blank" rel="noopener noreferrer">NASA Blue Marble</a>（地貌概覽）</span></div>
   <div id="fw-detail" aria-live="polite">地圖載入中；若無法顯示，請重新整理頁面。</div>
   <div class="fw-index-head"><h3 data-i18n="fw-index">田野地點索引</h3><span id="fw-count" aria-live="polite"></span></div>
   <p class="fw-index-help">依中國大陸、台灣、日本、泰國及新疆田野計畫分組，展開地區後可按省市瀏覽個別寺院與遺址。</p><div id="fw-list" class="fw-list"></div>
@@ -768,6 +774,6 @@ function loadContent(){
 loadContent();
 </script>
 <script src="fieldwork-terrain.js?v=1" defer></script>
-<script src="fieldwork-map.js?v=5" defer></script>
+<script src="fieldwork-map.js?v=6" defer></script>
 </body>
 </html>
