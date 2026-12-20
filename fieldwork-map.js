@@ -74,11 +74,19 @@ function refresh(){
  limit=18;selected=null;detail.textContent='點選地圖標記或下方地點，查看寺院及所在地。';updateList();if(filtered.length)fit(filtered);else render();
 }
 function resize(){const rect=map.getBoundingClientRect();width=Math.round(rect.width);height=Math.round(rect.height);if(width>1&&height>1){if(!initialized){initialized=true;refresh()}else render()}}
-function zoom(mult){scale=Math.max(3,Math.min(900,scale*mult));render()}
+function zoom(mult){
+ scale=Math.max(3,Math.min(900,scale*mult));
+ if(mult>1&&filtered.length&&!filtered.some(p=>{const [x,y]=project(p.lon,p.lat);return x>=22&&x<=width-22&&y>=22&&y<=height-22})){
+  const p=filtered.reduce((best,p)=>Math.hypot((p.lon-center[0])*factor,p.lat-center[1])<Math.hypot((best.lon-center[0])*factor,best.lat-center[1])?p:best,filtered[0]);
+  center=[p.lon,p.lat];
+ }
+ render();
+}
 $('fw-plus').addEventListener('click',()=>zoom(1.55));$('fw-minus').addEventListener('click',()=>zoom(1/1.55));$('fw-reset').addEventListener('click',()=>fit(filtered.length?filtered:places));
 search.addEventListener('input',refresh);category.addEventListener('change',refresh);region.addEventListener('change',refresh);
 for(const b of root.querySelectorAll('[data-fw-region]'))b.addEventListener('click',()=>{region.value=b.dataset.fwRegion;refresh()});
 more.addEventListener('click',()=>{limit+=24;updateList()});
+map.style.touchAction='none';
 map.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,center:[...center]};map.setPointerCapture(e.pointerId)});
 map.addEventListener('pointermove',e=>{if(!drag)return;center=[drag.center[0]-(e.clientX-drag.x)/(factor*scale),drag.center[1]+(e.clientY-drag.y)/scale];bound();render()});
 map.addEventListener('pointerup',()=>{drag=null});map.addEventListener('pointercancel',()=>{drag=null});
