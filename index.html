@@ -185,6 +185,44 @@ section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.
 @media(max-width:900px){.hg-slot-2,.hg-slot-3{display:none}.hg-slot-1{width:140px;height:140px}}
 @media(max-width:600px){.header-gallery{display:none}}
 @media(max-width:768px){.bio-grid{grid-template-columns:1fr!important;gap:24px!important}}
+
+/* Mobile reading layout: no horizontal navigation, easy-to-tap platform entries. */
+@media(max-width:768px){
+  nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 6px;overflow:visible}
+  nav a{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:anywhere;min-width:0;min-height:44px;padding:8px 2px;font-size:11px;letter-spacing:0;line-height:1.3}
+  section[id],.platform-block,#club-signup,#official-account{scroll-margin-top:108px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:start}
+  .stats .sdiv{display:none}
+  .stat-num{font-size:22px}
+  .stat-lbl{font-size:10px;letter-spacing:0;overflow-wrap:anywhere}
+  main{padding:30px 16px}
+  section{margin-bottom:48px}
+  .sec-hdr{gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .sec-title{font-size:17px;letter-spacing:.08em}
+  .club-grid{gap:12px}
+  .club-card{padding:20px;min-width:0}
+  .club-card .club-desc{font-size:14px;line-height:1.85;margin-bottom:14px}
+  .club-card .club-meta{font-size:12px}
+  .club-card .club-link{min-height:44px;font-size:13px;margin-top:10px}
+  .club-signup{align-items:center}
+  .club-signup>div{min-width:0;overflow-wrap:anywhere}
+  .platform-block{margin:24px 0}
+  .platform-block+.platform-block{padding-top:22px}
+  .platform-block>.club-name{font-size:18px}
+  .platform-card,.platform-block .hist-item{font-size:14px;overflow-wrap:anywhere}
+  .platform-links a,.platform-block .view-more{min-height:44px;display:inline-flex!important;align-items:center;justify-content:center}
+  .platform-block .view-more{display:flex!important;width:100%;padding:10px}
+  .platform-links{row-gap:0!important}
+  #article-list-dynamic a{min-width:0;overflow-wrap:anywhere}
+  #video-grid-dynamic button{min-height:44px}
+  .wc-box{padding:24px}
+  .wc-box .wc-qr{max-width:100%;height:auto}
+  footer{padding:32px 16px;overflow-wrap:anywhere}
+  .qr-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  .qr-box{min-width:0}
+  .qr-box img{width:min(100%,140px)!important;height:auto!important;max-width:100%;margin:0 auto 8px!important}
+}
+
 </style>
 </head>
 <body>
