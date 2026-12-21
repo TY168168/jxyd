@@ -30,6 +30,15 @@
   ],
   "videos": [
     {
+      "id": "wc-20261222-tiantai",
+      "title": "中國佛教史 D35｜天台開宗",
+      "date": "2026-12-22",
+      "links": {
+        "wechat": ""
+      },
+      "cover": "wc-20261222-tiantai.jpg"
+    },
+    {
       "id": "wc-20261218-daxingshan",
       "title": "西安大興善寺",
       "date": "2026-12-18",
@@ -40,7 +49,7 @@
     },
     {
       "id": "wc-20261217-jinwang",
-      "title": "中國佛教史｜晉王受戒",
+      "title": "中國佛教史 D34｜晉王受戒：一個人想把老師留在身邊，一個人想回到山裡去",
       "date": "2026-12-17",
       "links": {
         "wechat": ""
@@ -49,7 +58,7 @@
     },
     {
       "id": "wc-20261212-suiwen",
-      "title": "中國佛教史｜隋文興佛",
+      "title": "中國佛教史 D33｜隋文興佛：分開兩百七十多年的南北，在同一天正午做了同一件事",
       "date": "2026-12-12",
       "links": {
         "wechat": ""
@@ -58,7 +67,7 @@
     },
     {
       "id": "wc-20261207-nanyi",
-      "title": "中國佛教史｜南義北禪",
+      "title": "中國佛教史 D32｜南義北禪：南方問佛說了什麼，北方問人該怎麼做",
       "date": "2026-12-07",
       "links": {
         "wechat": ""
@@ -67,7 +76,7 @@
     },
     {
       "id": "wc-20261202-dilun",
-      "title": "中國佛教史｜地論攝論",
+      "title": "中國佛教史 D31｜地論攝論：同一個詞，南北三家讀出三個答案",
       "date": "2026-12-02",
       "links": {
         "wechat": ""
@@ -111,7 +120,15 @@
         {
           "platform": "bilibili",
           "url": "https://www.bilibili.com/video/BV1JkUYzYE2Q/",
-          "date": "2026-12-21"
+          "date": "2026-12-21",
+          "cover": "cover-BV1JkUYzYE2Q.jpg"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=0gNY4g7hKeU",
+          "date": "2026-12-21",
+          "title": "十二緣起：佛教的「十二因緣」，怎麼變成了一本產前檢查手冊？｜印度佛教史",
+          "cover": "cover-0gNY4g7hKeU.jpg"
         }
       ]
     },
@@ -123,7 +140,8 @@
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/watch?v=2Y4jDSjTYo0",
-          "date": "2026-12-21"
+          "date": "2026-12-21",
+          "cover": "cover-2Y4jDSjTYo0.jpg"
         }
       ]
     },
@@ -135,13 +153,15 @@
         {
           "platform": "bilibili",
           "url": "https://www.bilibili.com/video/BV1imUYzFEkC/",
-          "date": "2026-12-20"
+          "date": "2026-12-20",
+          "cover": "cover-BV1imUYzFEkC.jpg"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/watch?v=m40zVI9LXko",
           "date": "2026-12-20",
-          "title": "業力的秘密帳本：阿毘達磨如何把「因果」拆成五果、九果？｜印度佛教史"
+          "title": "業力的秘密帳本：阿毘達磨如何把「因果」拆成五果、九果？｜印度佛教史",
+          "cover": "cover-m40zVI9LXko.jpg"
         }
       ]
     },
@@ -153,7 +173,8 @@
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/watch?v=TLkvuOOsgR0",
-          "date": "2026-12-20"
+          "date": "2026-12-20",
+          "cover": "cover-TLkvuOOsgR0.jpg"
         }
       ]
     },
@@ -165,13 +186,15 @@
         {
           "platform": "bilibili",
           "url": "https://www.bilibili.com/video/BV1nDPKz7EPD/",
-          "date": "2026-03-04"
+          "date": "2026-03-04",
+          "cover": "cover-BV1nDPKz7EPD.jpg"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/watch?v=2p9ZY4-QDJA",
           "date": "2026-12-19",
-          "title": "一念物理學：佛教如何把「因果」拆成精密的六因系統？｜印度佛教史"
+          "title": "一念物理學：佛教如何把「因果」拆成精密的六因系統？｜印度佛教史",
+          "cover": "cover-2p9ZY4-QDJA.jpg"
         }
       ]
     },
@@ -183,7 +206,8 @@
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/watch?v=UB4I6h38SBw",
-          "date": "2026-12-19"
+          "date": "2026-12-19",
+          "cover": "cover-UB4I6h38SBw.jpg"
         }
       ]
     },
@@ -195,7 +219,8 @@
         {
           "platform": "bilibili",
           "url": "https://www.bilibili.com/video/BV1NKwrz7EdH/",
-          "date": "2026-04-12"
+          "date": "2026-04-12",
+          "cover": "cover-BV1NKwrz7EdH.jpg"
         }
       ]
     },
@@ -207,7 +232,8 @@
         {
           "platform": "bilibili",
           "url": "https://www.bilibili.com/video/BV1MkwrzXEp4/",
-          "date": "2026-04-08"
+          "date": "2026-04-08",
+          "cover": "cover-BV1MkwrzXEp4.jpg"
         }
       ]
     },
@@ -219,7 +245,8 @@
         {
           "platform": "bilibili",
           "url": "https://www.bilibili.com/video/BV1RbwrzhEVz/",
-          "date": "2026-04-03"
+          "date": "2026-04-03",
+          "cover": "cover-BV1RbwrzhEVz.jpg"
         }
       ]
     },
@@ -231,7 +258,8 @@
         {
           "platform": "bilibili",
           "url": "https://www.bilibili.com/video/BV1ppwizcESq/",
-          "date": "2026-03-31"
+          "date": "2026-03-31",
+          "cover": "cover-BV1ppwizcESq.jpg"
         }
       ]
     },
@@ -243,7 +271,8 @@
         {
           "platform": "bilibili",
           "url": "https://www.bilibili.com/video/BV197wvzyE4C/",
-          "date": "2026-03-27"
+          "date": "2026-03-27",
+          "cover": "cover-BV197wvzyE4C.jpg"
         }
       ]
     },
@@ -255,7 +284,8 @@
         {
           "platform": "bilibili",
           "url": "https://www.bilibili.com/video/BV1PzwvzhErD/",
-          "date": "2026-03-24"
+          "date": "2026-03-24",
+          "cover": "cover-BV1PzwvzhErD.jpg"
         }
       ]
     },
@@ -267,7 +297,8 @@
         {
           "platform": "bilibili",
           "url": "https://www.bilibili.com/video/BV1Xpwvz3Euw/",
-          "date": "2026-03-21"
+          "date": "2026-03-21",
+          "cover": "cover-BV1Xpwvz3Euw.jpg"
         }
       ]
     },
@@ -279,7 +310,8 @@
         {
           "platform": "bilibili",
           "url": "https://www.bilibili.com/video/BV1bywaz8EqM/",
-          "date": "2026-03-18"
+          "date": "2026-03-18",
+          "cover": "cover-BV1bywaz8EqM.jpg"
         }
       ]
     },
@@ -291,7 +323,8 @@
         {
           "platform": "bilibili",
           "url": "https://www.bilibili.com/video/BV15jwZzyEUt/",
-          "date": "2026-03-18"
+          "date": "2026-03-18",
+          "cover": "cover-BV15jwZzyEUt.jpg"
         }
       ]
     },
@@ -303,7 +336,8 @@
         {
           "platform": "bilibili",
           "url": "https://www.bilibili.com/video/BV1jEPKzuEBB/",
-          "date": "2026-03-04"
+          "date": "2026-03-04",
+          "cover": "cover-BV1jEPKzuEBB.jpg"
         }
       ]
     },
@@ -315,7 +349,8 @@
         {
           "platform": "bilibili",
           "url": "https://www.bilibili.com/video/BV13sPPz4EAi/",
-          "date": "2026-03-04"
+          "date": "2026-03-04",
+          "cover": "cover-BV13sPPz4EAi.jpg"
         }
       ]
     },
@@ -327,7 +362,8 @@
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/watch?v=JulFSvyq2CI",
-          "date": "2026-02-17"
+          "date": "2026-02-17",
+          "cover": "cover-JulFSvyq2CI.jpg"
         }
       ]
     }
