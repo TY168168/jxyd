@@ -34,34 +34,52 @@ function scheduleTiles(tiles){
  const signature=tiles.map(t=>t.key).join('|');if(signature===tileSignature)return;tileSignature=signature;clearTimeout(tileTimer);const generation=++tileGeneration;
  tileTimer=setTimeout(()=>{if(!detailActive()||generation!==tileGeneration)return;
  for(const t of tiles){if(tileCache.has(t.key))continue;const image=new Image(),entry={img:image,state:'pending'};tileCache.set(t.key,entry);
- image.onload=()=>{entry.state='ready';if(detailActive()&&!tileFrame)tileFrame=requestAnimationFrame(()=>{tileFrame=0;render()})};
- image.onerror=()=>{entry.state='error';if(detailActive()&&!tileFrame)tileFrame=requestAnimationFrame(()=>{tileFrame=0;render()})};
+ const settle=state=>{clearTimeout(timeout);entry.state=state;if(detailActive()&&!tileFrame)tileFrame=requestAnimationFrame(()=>{tileFrame=0;render()})};
+ const timeout=setTimeout(()=>{if(entry.state==='pending')settle('error')},12000);
+ image.onload=()=>settle('ready');image.onerror=()=>settle('error');
  image.referrerPolicy='strict-origin-when-cross-origin';image.src='https://tile.openstreetmap.org/'+t.key+'.png';
  }
  const keep=new Set(tiles.map(t=>t.key));if(tileCache.size>120)for(const k of tileCache.keys()){if(!keep.has(k)&&tileCache.get(k).state!=='pending')tileCache.delete(k);if(tileCache.size<=120)break}
  },160);
 }
-function paintDetail(){
- const tiles=visibleTiles();scheduleTiles(tiles);let ready=0,failed=0;
+function paintDetail(tiles,baseLabel){
+ scheduleTiles(tiles);let ready=0,failed=0;
  // Reproject Mercator raster strips into the existing geographical coordinate transform.
  for(const t of tiles){const entry=tileCache.get(t.key);if(!entry)continue;if(entry.state==='error'){failed++;continue}if(entry.state!=='ready')continue;ready++;
  const west=t.x/t.n*360-180,east=(t.x+1)/t.n*360-180;const x0=project(west,0)[0],x1=project(east,0)[0];
  const size=entry.img.naturalWidth,rows=entry.img.naturalHeight,segments=16;
  for(let i=0;i<segments;i++){const y0=project(0,tileLat(t.y+i/segments,t.n))[1],y1=project(0,tileLat(t.y+(i+1)/segments,t.n))[1];ctx.drawImage(entry.img,0,rows*i/segments,size,rows/segments,x0,y0,x1-x0+.35,y1-y0+.35)}
  }
- if(tileStatus){const msg=failed?'詳細地圖部分無法載入｜地點標記仍可使用':ready===tiles.length&&ready?'詳細地圖已載入｜隨縮放更新細節':'正在載入詳細地圖…';if(tileStatus.textContent!==msg)tileStatus.textContent=msg;tileStatus.dataset.loaded=String(ready);tileStatus.dataset.total=String(tiles.length)}
+ if(tileStatus){const msg=ready===tiles.length&&ready?'詳細地圖已載入｜隨縮放更新細節':failed?'部分詳細圖磚無法載入｜'+baseLabel+'，地點標記仍可使用':'正在載入詳細地圖｜'+baseLabel;if(tileStatus.textContent!==msg)tileStatus.textContent=msg;tileStatus.dataset.loaded=String(ready);tileStatus.dataset.total=String(tiles.length)}
 }
-function updateBaseControls(){const detail=detailActive();for(const b of root.querySelectorAll('[data-fw-base]'))b.setAttribute('aria-pressed',String(b.dataset.fwBase===(detail?'detail':baseMode)));if(tileCredit)tileCredit.hidden=!detail;if(!detail){clearTimeout(tileTimer);tileSignature='';tileGeneration++;if(tileStatus){tileStatus.textContent='放大時自動切換詳細地圖';tileStatus.dataset.loaded='0';tileStatus.dataset.total='0'}}}
+function updateBaseControls(){const detail=detailActive();for(const b of root.querySelectorAll('[data-fw-base]'))b.setAttribute('aria-pressed',String(b.dataset.fwBase===(detail?'detail':baseMode)));if(tileCredit)tileCredit.hidden=!detail;if(!detail){clearTimeout(tileTimer);tileSignature='';tileGeneration++;if(tileStatus){tileStatus.textContent=terrainState==='loading'?'正在載入自託管地貌｜可先使用地點索引':terrainState==='error'?'自託管地貌載入失敗｜簡化底圖及標記仍可使用':'放大時自動切換詳細地圖';tileStatus.dataset.loaded='0';tileStatus.dataset.total='0'}}}
 
 // Georeferenced, locally hosted shaded relief. TMS geographic tiles use a 45° square.
-const terrainData=typeof FW_TERRAIN_TILES!=='undefined'?FW_TERRAIN_TILES:[];
-let baseMode='terrain',satImage=null;const terrainImages=[];
-function readyImage(data,onload){let im=new Image();im.onload=onload;im.src='data:image/jpeg;base64,'+data;return im}
-for(const [x,y,b64] of terrainData){const entry={west:-180+x*45,east:-180+(x+1)*45,south:-90+y*45,north:-90+(y+1)*45,img:null};entry.img=readyImage(b64,()=>render());terrainImages.push(entry)}
-if(typeof FW_SATELLITE!=='undefined')satImage=readyImage(FW_SATELLITE,()=>render());
+let baseMode='terrain',satImage=null,terrainState='loading',terrainFrame=0;const terrainImages=[];
+function queueTerrainRender(){if(!terrainFrame)terrainFrame=requestAnimationFrame(()=>{terrainFrame=0;render()})}
+function readyImage(data){const im=new Image();im.onload=queueTerrainRender;im.onerror=queueTerrainRender;im.src='data:image/jpeg;base64,'+data;return im}
+function initTerrain(){
+ if(terrainState==='ready')return;
+ if(typeof FW_TERRAIN_TILES==='undefined'&&typeof FW_SATELLITE==='undefined')return;
+ terrainState='ready';
+ const terrainData=typeof FW_TERRAIN_TILES!=='undefined'?FW_TERRAIN_TILES:[];
+ for(const [x,y,b64] of terrainData){const entry={west:-180+x*45,east:-180+(x+1)*45,south:-90+y*45,north:-90+(y+1)*45,img:readyImage(b64)};terrainImages.push(entry)}
+ if(typeof FW_SATELLITE!=='undefined')satImage=readyImage(FW_SATELLITE);
+ queueTerrainRender();
+}
+window.addEventListener('fw-terrain-ready',initTerrain);
+window.addEventListener('fw-terrain-error',()=>{if(terrainState!=='ready'){terrainState='error';queueTerrainRender()}});
+initTerrain();
 const satelliteBounds={west:45,east:180,north:90-171*180/2048,south:90-(171+1024)*180/2048};
 const loaded=el=>el&&el.complete&&el.naturalWidth>0;
-function paintGeo(img,b){if(!loaded(img))return false;const [x,y]=project(b.west,b.north),[x2,y2]=project(b.east,b.south);if(x2<0||y2<0||x>width||y>height)return false;ctx.drawImage(img,x,y,x2-x,y2-y);return true}
+function paintGeo(img,b){
+ if(!loaded(img))return false;
+ const [x,y]=project(b.west,b.north),[x2,y2]=project(b.east,b.south),w=x2-x,h=y2-y;
+ const left=Math.max(0,x),top=Math.max(0,y),right=Math.min(width,x2),bottom=Math.min(height,y2);
+ if(right<=left||bottom<=top||w<=0||h<=0)return false;
+ // Crop to viewport before scaling: avoid gigantic raster surfaces at deep zoom.
+ ctx.drawImage(img,(left-x)/w*img.naturalWidth,(top-y)/h*img.naturalHeight,(right-left)/w*img.naturalWidth,(bottom-top)/h*img.naturalHeight,left,top,right-left,bottom-top);return true
+}
 function drawLines(lines,stroke,widthPx,dashed){ctx.strokeStyle=stroke;ctx.lineWidth=widthPx;ctx.setLineDash(dashed?[3,3]:[]);for(const line of lines){ctx.beginPath();for(let i=0;i<line.length;i++){const [x,y]=project(line[i][0],line[i][1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}ctx.setLineDash([])}
 const geoLabels=[
  ['中國大陸',103,35,1],['日本',139.5,39.2,1],['台灣',122.6,23.8,1],['泰國',100.2,16.8,1],['蒙古',103,47.2,1],['朝鮮半島',127.5,40.5,1],['越南',107.1,17.3,1],['印度',80.2,23.3,1],['緬甸',96.2,20.3,1],['菲律賓',124,12.1,1],
@@ -108,11 +126,22 @@ function render(){
   ctx.beginPath();for(let i=0;i<ring.length;i++){let [x,y]=project(ring[i][0],ring[i][1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fill();ctx.stroke();
  }
  // Paint imagery on the same lon/lat transform as the fieldwork markers.
-if(!detailActive()&&loaded(satImage)){ctx.save();ctx.filter=baseMode==='terrain'?'brightness(1.14) saturate(.85)':'brightness(1.10)';paintGeo(satImage,satelliteBounds);ctx.restore()}
-if(!detailActive()&&baseMode==='terrain'){ctx.save();ctx.globalAlpha=loaded(satImage)?.87:1;ctx.filter='brightness(1.13) saturate(.84)';for(const t of terrainImages)paintGeo(t.img,t);ctx.restore()}
-if(typeof FW_RIVERS!=='undefined'&&scale<=140)drawLines(FW_RIVERS,'rgba(90,150,177,.72)',scale<30?.85:1.1,false);
-if(typeof FW_BOUNDS!=='undefined'&&scale<=100)drawLines(FW_BOUNDS,'rgba(242,233,207,.72)',1,true);
-if(detailActive())paintDetail();else drawLabels();updateBaseControls();updateScale();
+const detailTiles=detailActive()?visibleTiles():[],allDetailed=detailTiles.length>0&&detailTiles.every(t=>tileCache.get(t.key)?.state==='ready');
+let basePainted=false;
+if(!allDetailed){
+ if(loaded(satImage)){ctx.save();ctx.filter=baseMode==='terrain'?'brightness(1.14) saturate(.85)':'brightness(1.10)';basePainted=paintGeo(satImage,satelliteBounds);ctx.restore()}
+ if(baseMode==='terrain'){ctx.save();ctx.globalAlpha=basePainted?.87:1;ctx.filter='brightness(1.13) saturate(.84)';for(const t of terrainImages)basePainted=paintGeo(t.img,t)||basePainted;ctx.restore()}
+ // In satellite mode, fall back to local relief if satellite imagery is unavailable.
+ if(!basePainted&&baseMode==='satellite'){ctx.save();ctx.filter='brightness(1.13) saturate(.84)';for(const t of terrainImages)basePainted=paintGeo(t.img,t)||basePainted;ctx.restore()}
+ if(typeof FW_RIVERS!=='undefined'&&scale<=140)drawLines(FW_RIVERS,'rgba(90,150,177,.72)',scale<30?.85:1.1,false);
+ if(typeof FW_BOUNDS!=='undefined'&&scale<=100)drawLines(FW_BOUNDS,'rgba(242,233,207,.72)',1,true);
+}
+if(detailActive()){
+ const baseLabel=basePainted?'以自託管地貌備援':'以簡化底圖備援';
+ paintDetail(detailTiles,baseLabel);
+ if(!detailTiles.some(t=>tileCache.get(t.key)?.state==='ready'))drawLabels();
+}else drawLabels();
+updateBaseControls();updateScale();
  const step=scale>400?0.1:scale>100?0.5:scale>35?2:scale>12?5:10;
  ctx.strokeStyle='rgba(247,251,255,.15)';ctx.fillStyle='#314e5b';ctx.font='10px sans-serif';ctx.lineWidth=.55;
  for(let lon=detailActive()?161:60;lon<=160+.001;lon+=step){let x=project(lon,0)[0];if(x<0||x>width)continue;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=2;ctx.strokeText(lon.toFixed(step<1?1:0)+'°E',x+3,13);ctx.fillText(lon.toFixed(step<1?1:0)+'°E',x+3,13);ctx.strokeStyle='rgba(247,251,255,.15)';ctx.lineWidth=.55}
