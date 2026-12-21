@@ -861,7 +861,65 @@ function loadContent(){
 }
 loadContent();
 </script>
-<script src="fieldwork-terrain.js?v=1" defer></script>
-<script src="fieldwork-map.js?v=6" defer></script>
+<script>
+(function(){
+  'use strict';
+  const root=document.getElementById('fieldwork');
+  if(!root)return;
+  const detail=document.getElementById('fw-detail');
+  const map=document.getElementById('fw-map');
+  const controls=Array.from(root.querySelectorAll('button,input,select')).filter(el=>!el.disabled);
+  let started=false,observer=null,mapReady=false,terrainStarted=false,terrainResult='';
+  controls.forEach(el=>{el.disabled=true});
+  detail.textContent='接近本區時將自動載入田野地圖及索引。';
+  function signalTerrain(){
+    if(mapReady&&terrainResult)window.dispatchEvent(new Event('fw-terrain-'+terrainResult));
+  }
+  function loadTerrain(){
+    if(terrainStarted)return;
+    terrainStarted=true;
+    const script=document.createElement('script');
+    script.src='fieldwork-terrain.js?v=1';
+    script.onload=()=>{terrainResult='ready';signalTerrain()};
+    script.onerror=()=>{terrainResult='error';signalTerrain()};
+    document.head.append(script);
+  }
+  function start(){
+    if(started)return;
+    started=true;
+    if(observer)observer.disconnect();
+    map.setAttribute('aria-busy','true');
+    detail.textContent='正在載入田野地圖及地點索引…';
+    const script=document.createElement('script');
+    script.src='fieldwork-map.js?v=7';
+    script.onload=()=>{
+      mapReady=true;
+      controls.forEach(el=>{el.disabled=false});
+      map.removeAttribute('aria-busy');
+      signalTerrain();
+    };
+    script.onerror=()=>{
+      started=false;
+      map.removeAttribute('aria-busy');
+      const retry=document.createElement('button');
+      retry.type='button';
+      retry.textContent='重新載入田野地圖';
+      retry.addEventListener('click',start,{once:true});
+      detail.replaceChildren(document.createTextNode('田野地圖載入失敗。'),retry);
+      script.remove();
+    };
+    document.head.append(script);
+    loadTerrain();
+  }
+  function jump(){if(location.hash==='#fieldwork')start()}
+  window.addEventListener('hashchange',jump);
+  document.querySelectorAll('a[href="#fieldwork"]').forEach(a=>a.addEventListener('click',start));
+  if('IntersectionObserver' in window){
+    observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting))start()},{rootMargin:'750px 0px'});
+    observer.observe(root);
+    jump();
+  }else start();
+})();
+</script>
 </body>
 </html>
