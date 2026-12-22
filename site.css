@@ -137,3 +137,9 @@ body[data-page="research"] .sec-count{font-size:13px;font-weight:500;color:#7654
   body[data-page="research"] .sec-title{font-size:20px}
   body[data-page="research"] .sec-count{font-size:12px}
 }
+
+/* English mobile section headers: keep the title readable and allow the count to wrap. */
+@media(max-width:768px){
+  body.lang-en .sec-title{letter-spacing:.04em}
+  body.lang-en .sec-hdr{flex-wrap:wrap;row-gap:6px}
+}

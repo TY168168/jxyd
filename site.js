@@ -182,7 +182,7 @@
       qrArea.append(box);
     };
     addQR('footer-qr.jpg','qr-official','qr-official-alt','');
-    addQR('video-qr.png?v=d2204056','qr-video','qr-video-alt','footer-video-qr');
+    addQR('video-qr-code.png','qr-video','qr-video-alt','footer-video-qr');
     footer.append(qrArea,
       node('p','','footer-desc',original['footer-desc']),
       node('p','footer-vid','footer-vid-id',original['footer-vid-id']),
@@ -418,23 +418,16 @@
   const frameTitle = frame?.title;
   const buttons = [...document.querySelectorAll('.lang-btn[data-lang]')];
 
-  function applyLanguage(lang, initial = false) {
+  function applyLanguage(lang) {
     if (!supported(lang)) lang = DEFAULT_LANG;
     const dictionary = {...translations[lang], ...footerTranslations[lang], ...resourceTranslations[lang]};
     document.documentElement.lang = lang;
     document.body.classList.toggle('lang-ja',lang === 'ja');
     document.body.classList.toggle('lang-en',lang === 'en');
     targets.forEach(([el,key]) => {
-      // The old page initially shows its original Traditional Chinese markup.
-      // Its res4/res4-desc dictionary entries differ; explicit switching uses
-      // those original dictionary values exactly, just like index.html.
-      const initialResourceText = initial && lang === DEFAULT_LANG &&
-        document.body.dataset.page === 'resources' &&
-        (key === 'res4' || key === 'res4-desc');
       const publicationText = el.closest('#publications') ?
         researchTranslations[lang][key] : undefined;
-      el.textContent = initialResourceText ? originals.get(el) :
-        (publicationText ?? dictionary[key] ?? originals.get(el));
+      el.textContent = publicationText ?? dictionary[key] ?? originals.get(el);
     });
     document.querySelectorAll('[data-i18n-alt]').forEach(el => {
       el.alt = dictionary[el.dataset.i18nAlt];
@@ -477,5 +470,5 @@
       }
     });
   });
-  applyLanguage(readLanguage(),true);
+  applyLanguage(readLanguage());
 })();
