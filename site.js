@@ -44,7 +44,7 @@
   // independent pages are completed; the old homepage is untouched.
   const siteRoutes = [
     {page:'home',key:'nav-home',href:'/'},
-    {page:'community',key:'nav-clubs',href:'/#clubs'},
+    {page:'community',key:'nav-clubs',href:'/community.html',section:'clubs'},
     {page:'articles',key:'nav-articles',href:'/#linkedin'},
     {page:'research',key:'nav-publications',href:'/research.html',section:'publications'},
     {page:'videos',key:'nav-videos',href:'/#videos'},
@@ -370,6 +370,93 @@
     }
   };
 
+  const communityTranslations = {
+    "zh-TW": {
+      "sec-clubs": "讀書會",
+      "clubs-count": "3 個讀書會",
+      "club1-tag": "第二輪進行中",
+      "club1-name": "印度佛教史讀書會",
+      "club1-desc": "2026 年 7 月起進入第二輪，雙週線上共讀平川彰《印度佛教史》，成員輪流領讀。系統梳理從原始佛教到大乘興起的歷史脈絡，探討部派分裂與佛陀觀的演變。",
+      "online": "線上進行中",
+      "download-materials": "下載本期材料 →",
+      "club-active": "進行中",
+      "club2-name": "維摩詰經解經班",
+      "club2-desc": "2026 年 9 月 9 日開辦，雙週一次線上共讀。以鳩摩羅什譯本為底，演培法師《講記》為主要參考；成員認領品目、逐段解經，會後整理白話說明。",
+      "club2-note": "雙週一次｜線上形式｜境內外皆可參加",
+      "club-signup-link": "掃碼報名 →",
+      "club3-name": "《大智度論》共讀",
+      "club3-desc": "2026 年 9 月起，從《大智度論》出發，與《摩訶般若波羅蜜經》對讀，逐段探討文義、論證、空義與菩薩道。",
+      "club3-source": "CBETA 原典（T1509）",
+      "signup": "報名方式：微信視頻號「金仙羊豆」留言即可",
+      "signup-qr-note": "掃碼關注視頻號 · 留言報名",
+      "community-page-title": "讀書會｜金仙羊豆"
+    },
+    "zh-CN": {
+      "sec-clubs": "读书会",
+      "clubs-count": "3 个读书会",
+      "club1-tag": "第二轮进行中",
+      "club1-name": "印度佛教史读书会",
+      "club1-desc": "2026 年 7 月起进入第二轮，双周线上共读平川彰《印度佛教史》，成员轮流领读。系统梳理从原始佛教到大乘兴起的历史脉络，探讨部派分裂与佛陀观的演变。",
+      "online": "线上进行中",
+      "download-materials": "下载本期材料 →",
+      "club-active": "进行中",
+      "club2-name": "维摩诘经解经班",
+      "club2-desc": "2026 年 9 月 9 日开办，双周一次线上共读。以鸠摩罗什译本为底，演培法师《讲记》为主要参考；成员认领品目、逐段解经，会后整理白话说明。",
+      "club2-note": "双周一次｜线上形式｜境内外皆可参加",
+      "club-signup-link": "扫码报名 →",
+      "club3-name": "《大智度论》共读",
+      "club3-desc": "2026 年 9 月起，从《大智度论》出发，与《摩诃般若波罗蜜经》对读，逐段探讨文义、论证、空义与菩萨道。",
+      "club3-source": "CBETA 原典（T1509）",
+      "signup": "报名方式：微信视频号「金仙羊豆」留言即可",
+      "signup-qr-note": "扫码关注视频号 · 留言报名",
+      "community-page-title": "读书会｜金仙羊豆"
+    },
+    "ja": {
+      "sec-clubs": "読書会",
+      "clubs-count": "3つの読書会",
+      "club1-tag": "第2期開催中",
+      "club1-name": "インド仏教史読書会",
+      "club1-desc": "2026年7月より第2期。隔週オンラインで平川彰『インド仏教史』を輪読し、メンバーが交代で導読を担当。原始仏教から大乗成立までの歴史的脈絡を体系的に整理します。",
+      "online": "オンライン開催中",
+      "download-materials": "今期の資料をダウンロード →",
+      "club-active": "開催中",
+      "club2-name": "維摩経 解経クラス",
+      "club2-desc": "2026年9月9日開講、隔週オンライン。鳩摩羅什訳を底本とし、演培法師『講記』を主要参考書として、メンバーが章を分担し逐段解読、会後に現代語による説明をまとめます。",
+      "club2-note": "隔週開催｜オンライン形式｜国内外参加可",
+      "club-signup-link": "QRコードで申込 →",
+      "club3-name": "『大智度論』輪読会",
+      "club3-desc": "2026年9月から『大智度論』と『摩訶般若波羅蜜経』を対読し、文意、論証、空の思想、菩薩道を学びます。",
+      "club3-source": "CBETA 原典（T1509）",
+      "signup": "参加申込：WeChat動画チャンネル「金仙羊豆」へメッセージ",
+      "signup-qr-note": "QRコードで動画チャンネルをフォローし、メッセージで申込",
+      "community-page-title": "読書会｜金仙羊豆"
+    },
+    "en": {
+      "sec-clubs": "Study Groups",
+      "clubs-count": "3 Study Groups",
+      "club1-tag": "Round 2 in Progress",
+      "club1-name": "History of Indian Buddhism",
+      "club1-desc": "Round 2 since July 2026: a biweekly online reading of Hirakawa Akira's History of Indian Buddhism, with members taking turns to lead. A systematic survey from early Buddhism to the rise of Mahayana, covering sectarian divisions and evolving views of the Buddha.",
+      "online": "Online Session",
+      "download-materials": "Download This Session →",
+      "club-active": "Active",
+      "club2-name": "Vimalakirti Sutra Study Class",
+      "club2-desc": "Launched 9 Sept 2026, biweekly online. Based on Kumarajiva's translation with Ven. Yanpei's commentary as the main reference; members claim chapters, read passage by passage, and compile plain-language notes after each session.",
+      "club2-note": "Biweekly｜Online｜Open to all regions",
+      "club-signup-link": "Scan to register →",
+      "club3-name": "Mahāprajñāpāramitāśāstra Reading Group",
+      "club3-desc": "Since September 2026, reading the Mahāprajñāpāramitāśāstra alongside the Larger Prajñāpāramitā Sūtra, examining textual meaning, argumentation, emptiness, and the bodhisattva path.",
+      "club3-source": "CBETA source text (T1509)",
+      "signup": "To join: leave a message on the WeChat Video Channel \"金仙羊豆\"",
+      "signup-qr-note": "Scan to follow the Video Channel, then message to register",
+      "community-page-title": "Study Groups | Jin Xian Yang Dou"
+    }
+  };
+
+  // Main content uses its own page dictionary; shared chrome keeps its approved vocabulary.
+  const pageTranslations = {resources:resourceTranslations,research:researchTranslations,community:communityTranslations};
+  const pageTitleKeys = {about:"about-title",resources:"resources-title",research:"research-page-title",community:"community-page-title"};
+
   const supported = lang => Object.prototype.hasOwnProperty.call(translations, lang);
   function readLanguage() {
     try {
@@ -420,22 +507,22 @@
 
   function applyLanguage(lang) {
     if (!supported(lang)) lang = DEFAULT_LANG;
-    const dictionary = {...translations[lang], ...footerTranslations[lang], ...resourceTranslations[lang]};
+    const dictionary = {...translations[lang], ...footerTranslations[lang]};
+    const page = document.body.dataset.page;
+    const pageDictionary = {...dictionary, ...pageTranslations[page]?.[lang]};
     document.documentElement.lang = lang;
     document.body.classList.toggle('lang-ja',lang === 'ja');
     document.body.classList.toggle('lang-en',lang === 'en');
     targets.forEach(([el,key]) => {
-      const publicationText = el.closest('#publications') ?
-        researchTranslations[lang][key] : undefined;
-      el.textContent = publicationText ?? dictionary[key] ?? originals.get(el);
+      const localDictionary = el.closest('main') ? pageDictionary : dictionary;
+      el.textContent = localDictionary[key] ?? originals.get(el);
     });
     document.querySelectorAll('[data-i18n-alt]').forEach(el => {
       el.alt = dictionary[el.dataset.i18nAlt];
     });
     if (frame) frame.title = dictionary['bio-frame'] ?? frameTitle;
-    if (document.body.dataset.page === 'about') document.title = dictionary['about-title'];
-    if (document.body.dataset.page === 'resources') document.title = dictionary['resources-title'];
-    if (document.body.dataset.page === 'research') document.title = researchTranslations[lang]['research-page-title'];
+    const title = pageDictionary[pageTitleKeys[page]];
+    if (title) document.title = title;
     buttons.forEach(btn => {
       const active = btn.dataset.lang === lang;
       btn.classList.toggle('active',active);
