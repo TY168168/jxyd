@@ -123,3 +123,17 @@ body[data-page="resources"] .ext-note,body[data-page="resources"] .ext-tag{font-
   body[data-page="resources"] .sec-title{font-size:20px}
   body[data-page="resources"] .sec-count{font-size:12px}
 }
+
+/* Academic publications: original long-page layout and typography. */
+.pub-list{border-top:1px solid rgba(26,18,9,.12)}.pub-row{display:grid;grid-template-columns:124px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid rgba(26,18,9,.1);align-items:start}.pub-row time{font:12px/1.7 var(--sans);color:var(--sage);font-variant-numeric:tabular-nums}.pub-body{min-width:0;overflow-wrap:anywhere}.pub-body h3{font-size:15px;font-weight:500;line-height:1.7;margin-bottom:5px}.pub-body p,.pub-footer{font:12px/1.8 var(--sans);color:var(--ink-light)}.pub-footer{margin-top:14px}.pub-type,.pub-note{font:11px/1.7 var(--sans);color:var(--sage)}.pub-type{display:inline-block;margin-bottom:4px}.pub-action{display:inline-block;color:var(--rust);font:12px/1.8 var(--sans);text-decoration:underline;text-underline-offset:3px;margin-top:4px}.pub-action:hover{color:var(--ink)}
+.pub-body h3{font-size:16px;font-weight:600;line-height:1.75}
+.pub-row time,.pub-body p,.pub-footer,.pub-type,.pub-note,.pub-action{font-size:13px;color:#514d43}
+.pub-action{color:#765410;font-weight:600;max-width:100%;overflow-wrap:anywhere}.pub-action:hover{color:#24211b}
+body[data-page="research"] .sec-count{font-size:13px;font-weight:500;color:#765410;letter-spacing:.08em;font-family:var(--sans)}
+#publications{scroll-margin-top:112px}
+@media(max-width:768px){
+  .pub-row{grid-template-columns:1fr;gap:4px;padding:14px 0}
+  .pub-body h3{font-size:15px}
+  body[data-page="research"] .sec-title{font-size:20px}
+  body[data-page="research"] .sec-count{font-size:12px}
+}

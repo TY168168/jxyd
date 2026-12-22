@@ -46,7 +46,7 @@
     {page:'home',key:'nav-home',href:'/'},
     {page:'community',key:'nav-clubs',href:'/#clubs'},
     {page:'articles',key:'nav-articles',href:'/#linkedin'},
-    {page:'research',key:'nav-publications',href:'/#publications'},
+    {page:'research',key:'nav-publications',href:'/research.html',section:'publications'},
     {page:'videos',key:'nav-videos',href:'/#videos'},
     {page:'fieldwork',key:'nav-fieldwork',href:'/#fieldwork'},
     {page:'resources',key:'nav-materials',href:'/resources.html',section:'materials'},
@@ -317,6 +317,59 @@
     }
   };
 
+  // Publication section uses the old page's exact labels. The independently
+  // approved shared navigation labels remain separate (including nav-publications).
+  const researchTranslations = {
+    "zh-TW": {
+      "nav-publications": "學術研究成果",
+      "pub-verified": "已核實公開紀錄",
+      "pub-type0": "研討會發表",
+      "pub-source0": "發表會報導 ↗",
+      "pub-type1": "會議研究計畫",
+      "pub-source1": "會議手冊 ↗",
+      "pub-type2": "共同編寫著作",
+      "pub-source2": "出版社資訊 ↗",
+      "pub-disclaimer": "目前僅列可查證的公開發表與出版紀錄；未經確認的全文、未發表稿件不公開。",
+      "research-page-title": "學術研究成果｜金仙羊豆"
+    },
+    "zh-CN": {
+      "nav-publications": "学术研究成果",
+      "pub-verified": "已核实公开记录",
+      "pub-type0": "研讨会发表",
+      "pub-source0": "发表会报道 ↗",
+      "pub-type1": "会议研究计划",
+      "pub-source1": "会议手册 ↗",
+      "pub-type2": "共同编写著作",
+      "pub-source2": "出版社信息 ↗",
+      "pub-disclaimer": "目前仅列可查证的公开发表与出版记录；未经确认的全文、未发表稿件不公开。",
+      "research-page-title": "学术研究成果｜金仙羊豆"
+    },
+    "en": {
+      "nav-publications": "Academic Research",
+      "pub-verified": "Verified public records",
+      "pub-type0": "Conference presentation",
+      "pub-source0": "Conference report ↗",
+      "pub-type1": "Conference research proposal",
+      "pub-source1": "Conference programme ↗",
+      "pub-type2": "Co-authored compilation",
+      "pub-source2": "Publisher information ↗",
+      "pub-disclaimer": "Only verifiable public publication and presentation records are listed. Unapproved full texts and unpublished drafts are not displayed.",
+      "research-page-title": "Academic Research | Jin Xian Yang Dou"
+    },
+    "ja": {
+      "nav-publications": "学術研究成果",
+      "pub-verified": "確認済み公開記録",
+      "pub-type0": "研究発表",
+      "pub-source0": "発表会報告 ↗",
+      "pub-type1": "会議研究計画",
+      "pub-source1": "会議資料 ↗",
+      "pub-type2": "共同編纂",
+      "pub-source2": "出版社情報 ↗",
+      "pub-disclaimer": "公開記録のみ掲載。未確認の全文・未発表原稿は公開しません。",
+      "research-page-title": "学術研究成果｜金仙羊豆"
+    }
+  };
+
   const supported = lang => Object.prototype.hasOwnProperty.call(translations, lang);
   function readLanguage() {
     try {
@@ -378,7 +431,10 @@
       const initialResourceText = initial && lang === DEFAULT_LANG &&
         document.body.dataset.page === 'resources' &&
         (key === 'res4' || key === 'res4-desc');
-      el.textContent = initialResourceText ? originals.get(el) : (dictionary[key] ?? originals.get(el));
+      const publicationText = el.closest('#publications') ?
+        researchTranslations[lang][key] : undefined;
+      el.textContent = initialResourceText ? originals.get(el) :
+        (publicationText ?? dictionary[key] ?? originals.get(el));
     });
     document.querySelectorAll('[data-i18n-alt]').forEach(el => {
       el.alt = dictionary[el.dataset.i18nAlt];
@@ -386,6 +442,7 @@
     if (frame) frame.title = dictionary['bio-frame'] ?? frameTitle;
     if (document.body.dataset.page === 'about') document.title = dictionary['about-title'];
     if (document.body.dataset.page === 'resources') document.title = dictionary['resources-title'];
+    if (document.body.dataset.page === 'research') document.title = researchTranslations[lang]['research-page-title'];
     buttons.forEach(btn => {
       const active = btn.dataset.lang === lang;
       btn.classList.toggle('active',active);
