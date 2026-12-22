@@ -194,3 +194,34 @@ body[data-page="research"] .sec-count{font-size:13px;font-weight:500;color:#7654
   .club-card .club-link{min-height:44px;font-size:13px;margin-top:10px}
   .club-signup img{width:120px;height:120px}
 }
+
+
+/* Articles: the old LinkedIn and official-account catalogs, using shared pub-row styles. */
+body[data-page="articles"] .sec-title{font-size:22px;font-weight:600;letter-spacing:.08em}
+body[data-page="articles"] .sec-count{font-size:13px;font-weight:500;color:#765410;letter-spacing:.08em;font-family:var(--sans)}
+.pub-profile{display:flex;align-items:center;gap:14px;background:var(--paper-warm);border:1px solid rgba(26,18,9,.1);padding:18px 20px;text-decoration:none;color:var(--ink);margin-bottom:14px}
+.pub-in{background:#0a66c2;color:white;border-radius:4px;padding:5px 9px;font:bold 21px Arial;flex:none}
+.pub-profile>span:nth-child(2){display:grid;gap:5px;flex:1;min-width:0;overflow-wrap:anywhere}
+.pub-profile>span:nth-child(2)>span{font:13px/1.6 var(--sans);color:#514d43}
+.pub-profile:hover{background:var(--fog)}
+.linkedin-archive>summary{cursor:pointer;padding:14px 16px;margin:10px 0;background:var(--paper-warm);border:1px solid rgba(26,18,9,.12);font:600 14px/1.65 var(--sans);color:#24211b}
+.linkedin-archive>summary:hover{background:var(--fog)}
+body[data-page="articles"] .view-more{display:block;text-align:center;margin-top:16px;padding:12px;border:1px solid rgba(26,18,9,.15);font-size:13px;font-weight:600;letter-spacing:.18em;color:var(--ink-light);text-decoration:none;font-family:var(--sans);transition:all .3s;overflow-wrap:anywhere}
+body[data-page="articles"] .view-more:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.catalog-cover{display:block;flex:none;width:152px;height:114px;object-fit:contain;background:rgba(82,63,32,.045);border-radius:4px}
+#article-list-dynamic a{color:#24211b;font-weight:400;min-width:0;overflow-wrap:anywhere}
+#article-list-dynamic a>div:last-child{min-width:0;font-size:15px!important}
+#article-list-dynamic a>div:first-child>span{color:#514d43}
+#linkedin,#official-account{scroll-margin-top:112px}
+@media(max-width:768px){
+  body[data-page="articles"] .sec-hdr{gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  body[data-page="articles"] .sec-title{font-size:20px}
+  body.lang-en[data-page="articles"] .sec-title{letter-spacing:.04em}
+  body[data-page="articles"] .sec-count{font-size:12px}
+  .pub-profile{padding:14px 12px}
+}
+@media(max-width:600px){
+  .catalog-cover{width:100px;height:92px}
+  #article-list-dynamic a{gap:8px!important}
+}
+@media(max-width:360px){.catalog-cover{width:84px;height:84px}}

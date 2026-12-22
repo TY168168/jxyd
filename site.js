@@ -45,7 +45,7 @@
   const siteRoutes = [
     {page:'home',key:'nav-home',href:'/'},
     {page:'community',key:'nav-clubs',href:'/community.html',section:'clubs'},
-    {page:'articles',key:'nav-articles',href:'/#linkedin'},
+    {page:'articles',key:'nav-articles',href:'/articles.html',section:'linkedin'},
     {page:'research',key:'nav-publications',href:'/research.html',section:'publications'},
     {page:'videos',key:'nav-videos',href:'/#videos'},
     {page:'fieldwork',key:'nav-fieldwork',href:'/#fieldwork'},
@@ -172,6 +172,7 @@
     const original = footerTranslations[DEFAULT_LANG];
     footer.append(node('span','f-name','footer-name',original['footer-name']));
     const qrArea = node('div','qr-area');
+    qrArea.id = 'official-account';
     const addQR = (src,key,altKey,className) => {
       const box = node('div','qr-box');
       const img = node('img',className);
@@ -453,9 +454,60 @@
     }
   };
 
+  const articlesTranslations = {
+    "zh-TW": {
+      "nav-linkedin": "LinkedIn 文章",
+      "pub-date": "按發表日期",
+      "pub-profile": "領導力、教練與佛學｜LinkedIn 個人頁",
+      "pub-read": "閱讀原文 ↗",
+      "linkedin-archive": "較早文章（48 篇）",
+      "pub-more": "前往 LinkedIn 個人頁瀏覽更多文章 →",
+      "wechat-article-title": "微信公眾號｜原創文章",
+      "view-all-articles": "掃碼關注微信公眾號，閱讀更多文章 →",
+      "article-more": "查看更多文章",
+      "articles-page-title": "文章｜金仙羊豆"
+    },
+    "zh-CN": {
+      "nav-linkedin": "LinkedIn 文章",
+      "pub-date": "按发表日期",
+      "pub-profile": "领导力、教练与佛学｜LinkedIn 个人页",
+      "pub-read": "阅读原文 ↗",
+      "linkedin-archive": "较早文章（48 篇）",
+      "pub-more": "前往 LinkedIn 个人页浏览更多文章 →",
+      "wechat-article-title": "微信公众号｜原创文章",
+      "view-all-articles": "扫码关注微信公众号，阅读更多文章 →",
+      "article-more": "查看更多文章",
+      "articles-page-title": "文章｜金仙羊豆"
+    },
+    "ja": {
+      "nav-linkedin": "LinkedIn 記事",
+      "pub-date": "発表日順",
+      "pub-profile": "リーダーシップ・コーチング・仏教学｜プロフィール",
+      "pub-read": "原文を読む ↗",
+      "linkedin-archive": "過去の記事（48 件）",
+      "pub-more": "LinkedInで他の記事を読む →",
+      "wechat-article-title": "WeChat公式｜オリジナル記事",
+      "view-all-articles": "WeChat公式アカウントをフォローして記事を読む →",
+      "article-more": "他の記事を見る",
+      "articles-page-title": "記事｜金仙羊豆"
+    },
+    "en": {
+      "nav-linkedin": "LinkedIn Articles",
+      "pub-date": "By publication date",
+      "pub-profile": "Leadership, coaching & Buddhism | LinkedIn profile",
+      "pub-read": "Read article ↗",
+      "linkedin-archive": "Earlier articles (48)",
+      "pub-more": "Browse more articles on LinkedIn →",
+      "wechat-article-title": "WeChat Official | Original Articles",
+      "view-all-articles": "Scan to follow our WeChat official account and read more →",
+      "article-more": "More articles",
+      "articles-page-title": "Articles | Jin Xian Yang Dou"
+    }
+  };
+
   // Main content uses its own page dictionary; shared chrome keeps its approved vocabulary.
-  const pageTranslations = {resources:resourceTranslations,research:researchTranslations,community:communityTranslations};
-  const pageTitleKeys = {about:"about-title",resources:"resources-title",research:"research-page-title",community:"community-page-title"};
+  const pageTranslations = {resources:resourceTranslations,research:researchTranslations,community:communityTranslations,articles:articlesTranslations};
+  const pageTitleKeys = {about:"about-title",resources:"resources-title",research:"research-page-title",community:"community-page-title",articles:"articles-page-title"};
 
   const supported = lang => Object.prototype.hasOwnProperty.call(translations, lang);
   function readLanguage() {
@@ -557,5 +609,63 @@
       }
     });
   });
+  function textNode(tag, text, style, cls){
+    var el=document.createElement(tag);
+    if(text!=null)el.textContent=text;
+    if(style)el.style.cssText=style;
+    if(cls)el.className=cls;
+    return el;
+  }
+  function trNode(tag,key,style,cls){
+    var el=textNode(tag,'',style,cls);
+    el.setAttribute('data-i18n',key);
+    targets.push([el,key]);
+    originals.set(el,el.textContent);
+    return el;
+  }
+  function publicLink(url,label,style,cls,key){
+    try{var u=new URL(url);if(u.protocol!=='https:')return null;}catch(e){return null;}
+    var a=key?trNode('a',key,style,cls):textNode('a',label,style,cls);
+    a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;
+  }
+  function addCover(el,item){
+    if(!item.cover||!/^[-a-zA-Z0-9_]+\.(?:png|jpe?g|webp)$/i.test(item.cover))return;
+    var img=document.createElement('img');
+    // Small local copies keep the original article images and metadata intact.
+    var thumbs={'art-001.png':'thumb-art-001.jpg','art-004.jpg':'thumb-art-004.jpg','art-005.jpg':'thumb-art-005.jpg'};
+    img.className='catalog-cover';img.alt='';img.loading='lazy';
+    var coverVersions={"cover-2Y4jDSjTYo0.jpg":"4c6367e6","cover-TLkvuOOsgR0.jpg":"3bc992cc","cover-UB4I6h38SBw.jpg":"0aac50c5","wc-20261202-dilun.jpg":"7a1e1619","wc-20261207-nanyi.jpg":"dd2d56fc","wc-20261212-suiwen.jpg":"f98d0dd1","wc-20261217-jinwang.jpg":"585c014f","wc-20261222-tiantai.jpg":"bde525d2"};
+    var coverPath=thumbs[item.cover]||item.cover;
+    img.src=coverPath+(coverVersions[coverPath]?'?v='+coverVersions[coverPath]:'');
+    el.appendChild(img);
+  }
+
+  // The articles mount is present only on articles.html. No other page fetches content.json.
+  function loadArticles() {
+    const artEl = document.getElementById('article-list-dynamic');
+    if (!artEl) return;
+    fetch('content.json',{cache:'no-cache'}).then(function(r){
+      if(!r.ok)throw Error('content');return r.json();
+    }).then(function(data){
+      if(!Array.isArray(data.articles))return;
+      artEl.replaceChildren();
+      var artMore=textNode('details',null,'margin:12px 0');
+      if(data.articles.length>4)artMore.appendChild(trNode('summary','article-more','cursor:pointer;color:var(--gold);font-size:14px;padding:8px 0'));
+      data.articles.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date));}).forEach(function(a,i){
+        var row=publicLink(a.links&&a.links.wechat,'','padding:12px 0;border-bottom:1px solid rgba(0,0,0,.08);display:flex;align-items:center;gap:16px;color:inherit;text-decoration:none')||textNode('div');
+        var d=a.date||'';
+        var date=textNode('div',d.slice(8,10),'min-width:44px;text-align:center;font-size:22px;font-weight:700;color:var(--gold,#b8963e)');
+        date.appendChild(document.createElement('br'));date.appendChild(textNode('span',d.slice(5,7)+'月','font-size:11px;font-weight:400;color:#514d43'));
+        var body=textNode('div',null,'flex:1;font-size:14px');body.appendChild(textNode('span',a.title||''));
+        row.appendChild(date);addCover(row,a);row.appendChild(body);(i<4?artEl:artMore).appendChild(row);
+      });
+      if(data.articles.length>4)artEl.appendChild(artMore);
+      // Register the new summary with the same translation targets as static content.
+      // Use the actual active language, including a switch while fetch was pending.
+      applyLanguage(document.documentElement.lang);
+    }).catch(function(){/* Keep the static sections when the data file is unavailable. */});
+  }
+
   applyLanguage(readLanguage());
+  loadArticles();
 })();
