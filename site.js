@@ -49,7 +49,7 @@
     {page:'research',key:'nav-publications',href:'/#publications'},
     {page:'videos',key:'nav-videos',href:'/#videos'},
     {page:'fieldwork',key:'nav-fieldwork',href:'/#fieldwork'},
-    {page:'resources',key:'nav-materials',href:'/#materials',section:'materials'},
+    {page:'resources',key:'nav-materials',href:'/resources.html',section:'materials'},
     {page:'about',key:'nav-about',href:'/about.html',section:'about-me'}
   ];
   function mountChrome() {
@@ -192,6 +192,131 @@
   }
   mountFooter();
 
+  // Existing section translations copied verbatim from index.html; only
+  // unkeyed notes and this page's title are additional translations.
+  const resourceTranslations = {
+    "zh-TW": {
+      "sec-materials": "學習材料下載",
+      "materials-sub": "百度網盤",
+      "mat1": "印度佛教史讀書會",
+      "mat1-meta": "閱讀材料｜討論問題｜會後短文",
+      "mat2": "維摩詰經解經班",
+      "mat2-meta": "閱讀材料｜會次記錄",
+      "mat3": "讀書會短文合集",
+      "mat3-meta": "歷期生成短文｜PDF格式",
+      "mat4": "推薦書單",
+      "mat4-meta": "印度佛教史・般若思想・佛教發展史",
+      "research-title": "原典與典籍檢索",
+      "research-desc": "《大智度論》T1509｜CBETA 線上閱讀",
+      "sec-resources": "推薦學習資源",
+      "resources-sub": "精選外部連結",
+      "res1": "B站｜佛學精選視頻",
+      "res1-desc": "優質佛學課程與講座合集",
+      "res2": "CBETA 漢文佛典",
+      "res2-desc": "中華電子佛典協會線上查經",
+      "res3": "佛教藝術",
+      "res3-desc": "佛像・寺院・石窟石刻・梵文古跡",
+      "res4": "佛教發展史學習資源",
+      "res4-desc": "印度・中國・藏傳・日本佛教史",
+      "resource-baidu": "↗ 百度網盤（境內外可用）",
+      "resource-baidu-code": "↗ 百度網盤（境內外可用）・提取碼 1111",
+      "resource-bili-note": "↗ bilibili.com（境內外可用）",
+      "resource-art-note": "精選圖像與影音連結",
+      "resource-pending": "（連結待更新）",
+      "resources-title": "學習資源｜金仙羊豆"
+    },
+    "zh-CN": {
+      "sec-materials": "学习材料下载",
+      "materials-sub": "百度网盘",
+      "mat1": "印度佛教史读书会",
+      "mat1-meta": "阅读材料｜讨论问题｜会后短文",
+      "mat2": "维摩诘经解经班",
+      "mat2-meta": "阅读材料｜会次记录",
+      "mat3": "读书会短文合集",
+      "mat3-meta": "历期生成短文｜PDF格式",
+      "mat4": "推荐书单",
+      "mat4-meta": "印度佛教史・般若思想・佛教发展史",
+      "research-title": "原典与典籍检索",
+      "research-desc": "《大智度论》T1509｜CBETA 在线阅读",
+      "sec-resources": "推荐学习资源",
+      "resources-sub": "精选外部链接",
+      "res1": "B站｜佛学精选视频",
+      "res1-desc": "优质佛学课程与讲座合集",
+      "res2": "CBETA 汉文佛典",
+      "res2-desc": "中华电子佛典协会线上查经",
+      "res3": "佛教艺术",
+      "res3-desc": "佛像・寺院・石窟石刻・梵文古跡",
+      "res4": "佛教发展史学习资源",
+      "res4-desc": "印度・中国・藏传・日本佛教史",
+      "resource-baidu": "↗ 百度网盘（境内外可用）",
+      "resource-baidu-code": "↗ 百度网盘（境内外可用）・提取码 1111",
+      "resource-bili-note": "↗ bilibili.com（境内外可用）",
+      "resource-art-note": "精选图像与影音链接",
+      "resource-pending": "（链接待更新）",
+      "resources-title": "学习资源｜金仙羊豆"
+    },
+    "ja": {
+      "sec-materials": "学習資料ダウンロード",
+      "materials-sub": "百度网盘",
+      "mat1": "インド仏教史読書会",
+      "mat1-meta": "読書資料｜討論テーマ｜読後レポート",
+      "mat2": "維摩経 解経クラス",
+      "mat2-meta": "読書資料｜各回記録",
+      "mat3": "読書会レポート集",
+      "mat3-meta": "各期生成レポート｜PDF形式",
+      "mat4": "推薦図書リスト",
+      "mat4-meta": "インド仏教史・般若思想・アビダルマ",
+      "research-title": "原典・文献検索",
+      "research-desc": "『大智度論』T1509｜CBETA オンライン閲覧",
+      "sec-resources": "おすすめ学習リソース",
+      "resources-sub": "厳選外部リンク",
+      "res1": "Bilibili｜仏教動画精選",
+      "res1-desc": "優良な仏教講座・講義集",
+      "res2": "CBETA 漢文仏典",
+      "res2-desc": "中華電子仏典協会オンライン検索",
+      "res3": "仏教美術",
+      "res3-desc": "仏像・寺院・石窟・碑刻",
+      "res4": "仏教史学習リソース",
+      "res4-desc": "インド・中国・チベット・日本の仏教史",
+      "resource-baidu": "↗ 百度網盤（中国国内外で利用可）",
+      "resource-baidu-code": "↗ 百度網盤（中国国内外で利用可）・アクセスコード 1111",
+      "resource-bili-note": "↗ bilibili.com（中国国内外で利用可）",
+      "resource-art-note": "厳選画像・映像リンク",
+      "resource-pending": "（リンク更新待ち）",
+      "resources-title": "学習資料｜金仙羊豆"
+    },
+    "en": {
+      "sec-materials": "Study Materials",
+      "materials-sub": "Baidu Netdisk",
+      "mat1": "Indian Buddhism History Club",
+      "mat1-meta": "Reading Materials｜Discussion Questions｜Session Essays",
+      "mat2": "Vimalakirti Sutra Study Class",
+      "mat2-meta": "Reading materials｜Session records",
+      "mat3": "Essay Collection",
+      "mat3-meta": "Session essays in PDF format",
+      "mat4": "Recommended Reading List",
+      "mat4-meta": "Indian Buddhism · Prajnaparamita · Abhidharma",
+      "research-title": "Primary Texts and Research",
+      "research-desc": "Mahāprajñāpāramitāśāstra T1509 | CBETA",
+      "sec-resources": "Recommended Resources",
+      "resources-sub": "Curated External Links",
+      "res1": "Bilibili｜Buddhist Videos",
+      "res1-desc": "Quality lectures and courses on Buddhism",
+      "res2": "CBETA Chinese Buddhist Canon",
+      "res2-desc": "Online Tripitaka database (Chinese)",
+      "res3": "Buddhist Art",
+      "res3-desc": "Buddhist sculpture, temples, caves, and inscriptions",
+      "res4": "Buddhist History Resources",
+      "res4-desc": "Indian, Chinese, Tibetan and Japanese Buddhism",
+      "resource-baidu": "↗ Baidu Netdisk (available inside and outside mainland China)",
+      "resource-baidu-code": "↗ Baidu Netdisk (available inside and outside mainland China) · Access code 1111",
+      "resource-bili-note": "↗ bilibili.com (available inside and outside mainland China)",
+      "resource-art-note": "Curated image and audiovisual links",
+      "resource-pending": "(Link pending update)",
+      "resources-title": "Resources | Jin Xian Yang Dou"
+    }
+  };
+
   const supported = lang => Object.prototype.hasOwnProperty.call(translations, lang);
   function readLanguage() {
     try {
@@ -228,25 +353,39 @@
       if (el) targets.push([el,key]);
     });
   }
+  if (document.body.dataset.page === 'resources') {
+    const noteKeys = {"↗ 百度網盤（境內外可用）":"resource-baidu","↗ 百度網盤（境內外可用）・提取碼 1111":"resource-baidu-code","↗ bilibili.com（境內外可用）":"resource-bili-note","精選圖像與影音連結":"resource-art-note","（連結待更新）":"resource-pending"};
+    document.querySelectorAll('#materials .ext-note, #resources .ext-tag, #art-sub .hist-pending span').forEach(el => {
+      const key = noteKeys[el.textContent.trim()];
+      if (key) targets.push([el,key]);
+    });
+  }
   targets.forEach(([el]) => originals.set(el,el.textContent));
   const frame = document.querySelector('#about-me iframe');
   const frameTitle = frame?.title;
   const buttons = [...document.querySelectorAll('.lang-btn[data-lang]')];
 
-  function applyLanguage(lang) {
+  function applyLanguage(lang, initial = false) {
     if (!supported(lang)) lang = DEFAULT_LANG;
-    const dictionary = {...translations[lang], ...footerTranslations[lang]};
+    const dictionary = {...translations[lang], ...footerTranslations[lang], ...resourceTranslations[lang]};
     document.documentElement.lang = lang;
     document.body.classList.toggle('lang-ja',lang === 'ja');
     document.body.classList.toggle('lang-en',lang === 'en');
     targets.forEach(([el,key]) => {
-      el.textContent = dictionary[key] ?? originals.get(el);
+      // The old page initially shows its original Traditional Chinese markup.
+      // Its res4/res4-desc dictionary entries differ; explicit switching uses
+      // those original dictionary values exactly, just like index.html.
+      const initialResourceText = initial && lang === DEFAULT_LANG &&
+        document.body.dataset.page === 'resources' &&
+        (key === 'res4' || key === 'res4-desc');
+      el.textContent = initialResourceText ? originals.get(el) : (dictionary[key] ?? originals.get(el));
     });
     document.querySelectorAll('[data-i18n-alt]').forEach(el => {
       el.alt = dictionary[el.dataset.i18nAlt];
     });
     if (frame) frame.title = dictionary['bio-frame'] ?? frameTitle;
     if (document.body.dataset.page === 'about') document.title = dictionary['about-title'];
+    if (document.body.dataset.page === 'resources') document.title = dictionary['resources-title'];
     buttons.forEach(btn => {
       const active = btn.dataset.lang === lang;
       btn.classList.toggle('active',active);
@@ -263,5 +402,23 @@
       document.getElementById(btn.dataset.currentSection)?.scrollIntoView({block:'start'});
     });
   });
-  applyLanguage(readLanguage());
+  // One accessible disclosure handler for the three original resource cards.
+  document.querySelectorAll('.res-card-hdr[aria-controls]').forEach(header => {
+    const panel = document.getElementById(header.getAttribute('aria-controls'));
+    if (!panel) return;
+    const toggle = () => {
+      const opened = header.getAttribute('aria-expanded') === 'true';
+      header.setAttribute('aria-expanded',String(!opened));
+      panel.style.display = opened ? 'none' : 'grid';
+      header.querySelector('.expand-arrow')?.classList.toggle('open',!opened);
+    };
+    header.addEventListener('click',toggle);
+    header.addEventListener('keydown',event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        if (!event.repeat) toggle();
+      }
+    });
+  });
+  applyLanguage(readLanguage(),true);
 })();
