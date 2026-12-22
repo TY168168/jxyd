@@ -37,8 +37,7 @@ main>section:last-child{margin-bottom:0}
 .site-footer .qr-box:last-child img,.site-footer .qr-box:last-child .qr-lbl{grid-column:2}
 .site-footer .qr-box img{grid-row:1;align-self:end;justify-self:center}
 .site-footer .qr-lbl{grid-row:2;align-self:start;justify-self:center;text-align:center}
-.site-footer .qr-box img{width:100px;height:auto;max-width:100%;border:2px solid rgba(184,144,42,.25);display:block;margin:0 auto 8px}
-.site-footer .qr-box .footer-video-qr{width:180px}
+.site-footer .qr-box img{width:auto;height:140px;max-width:100%;object-fit:contain;border:2px solid rgba(184,144,42,.25);display:block;margin:0 auto 8px}
 .site-footer .qr-lbl{font-size:13px;letter-spacing:.1em;color:#f0e8da}
 .site-footer .footer-vid{margin-top:5px;font-size:12px}
 .site-footer .footer-email{margin-top:4px;font-size:12px}
@@ -61,7 +60,6 @@ body.lang-en .site-footer .f-name{letter-spacing:.1em}
   .lang-btn{min-height:44px}
   .site-footer{padding:32px 16px}
   .site-footer .qr-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:0}
-  .site-footer .qr-box img,.site-footer .qr-box .footer-video-qr{width:min(100%,140px);height:auto}
   .site-nav{grid-template-columns:repeat(4,minmax(0,1fr));padding:0 8px}
   .site-nav a,.site-nav button{min-height:44px;padding:6px 3px;font-size:11px;letter-spacing:.02em}
   body.lang-ja .site-nav [data-i18n="nav-fieldwork"]{font-size:10px;letter-spacing:0;white-space:nowrap;padding-inline:2px}
