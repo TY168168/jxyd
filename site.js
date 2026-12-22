@@ -16,7 +16,7 @@
       'bio-3':'2012年创办道穷企业咨询，担任中欧国际工商学院（CEIBS）领导力教练，服务福特汽车、中国银行等企业高管。然而愈深入教练实践，愈意识到绩效背后有更幽微的力量在运作——那不是工具能触及的，而是人对生命本身的理解。',
       'bio-4':'这份追问，把我带向了佛学。目前于台湾佛光大学从事佛教学研究，系统探究佛教思想与制度的历史脉络。我逐渐看见：佛学的缘起观与管理学的系统思考，在本质上是同一种洞见——万象皆因缘交织，改变必须从根本动机处着手。',
       'bio-6':'这也重塑了我的教练哲学：与其直线追求目标，不如「伴随」客户辨别行为背后的动因。成长常是「进三步、退两步」，里程碑不是终点。在喧嚣的商业世界里，我试图保有一份清明——用文字与读书会，将晦涩的义理还原成现代人能读懂的语言。',
-      'bio-video':'▶ 自我介绍短视频','bio-overseas':'境外用户｜YouTube 观看','bio-mainland':'境内用户｜百度网盘观看','bio-code':'提取码 tyeg →','bio-frame':'姜登云自我介绍'
+      'bio-video':'自我介绍短视频','bio-overseas':'境外用户｜YouTube 观看','bio-mainland':'境内用户｜百度网盘观看','bio-code':'提取码 tyeg →','bio-frame':'姜登云自我介绍'
     },
     ja: {
       'site-brand':'金仙羊豆｜仏教を共に学ぶ読書会','nav-home':'ホーム','nav-clubs':'読書会','nav-articles':'記事','nav-publications':'研究業績','nav-videos':'動画','nav-fieldwork':'フィールドマップ','nav-materials':'学習資料','nav-about':'プロフィール','sec-about':'主宰者について','bio-research':'研究分野：漢伝仏教の寺院制度、清規と戒律、仏教思想史および仏典解釈。','about-title':'プロフィール｜金仙羊豆',
@@ -26,7 +26,7 @@
       'bio-3':'2012年に道窮企業諮詢を設立し、中国欧州国際工商学院（CEIBS）のリーダーシップコーチとして、フォードや中国銀行などの企業幹部を支援してきました。しかし、コーチングの実践を深めるほど、業績の背後により微妙な力が働いていることに気づきました。それはツールで届くものではなく、人が生命そのものをどう理解するかということです。',
       'bio-4':'この問いが私を仏教学へと導きました。現在は台湾の仏光大学で仏教学の研究に携わり、仏教思想と制度の歴史的な文脈を体系的に探究しています。仏教の縁起の見方と経営学のシステム思考は、本質的に同じ洞察であると次第に見えてきました。あらゆる現象は因縁によって織り成され、変化は根本的な動機から始めなければならないのです。',
       'bio-6':'これは私のコーチング哲学も変えました。目標を一直線に追うよりも、クライアントに「伴走」し、行動の背後にある動機を見極めるほうが大切です。成長はしばしば「三歩進んで二歩下がる」もので、マイルストーンは終点ではありません。喧騒に満ちたビジネスの世界で、私は明晰さを保とうとしています。文章と読書会を通じ、難解な教義を現代の人々にも理解できる言葉へと戻すのです。',
-      'bio-video':'▶ 自己紹介の短い動画','bio-overseas':'中国国外の方｜YouTubeで視聴','bio-mainland':'中国国内の方｜百度網盤で視聴','bio-code':'アクセスコード tyeg →','bio-frame':'姜登雲の自己紹介'
+      'bio-video':'自己紹介の短い動画','bio-overseas':'中国国外の方｜YouTubeで視聴','bio-mainland':'中国国内の方｜百度網盤で視聴','bio-code':'アクセスコード tyeg →','bio-frame':'姜登雲の自己紹介'
     },
     en: {
       'site-brand':'Jin Xian Yang Dou | Buddhist Study Community','nav-home':'Home','nav-clubs':'Study Groups','nav-articles':'Articles','nav-publications':'Research','nav-videos':'Videos','nav-fieldwork':'Fieldwork Map','nav-materials':'Resources','nav-about':'About','sec-about':'About the Host','bio-research':'Research interests: Chinese Buddhist monastic institutions, monastic regulations and Vinaya, Buddhist intellectual history, and textual interpretation.','about-title':'About | Jin Xian Yang Dou',
@@ -36,9 +36,82 @@
       'bio-3':'In 2012, I founded Daoqiong Enterprise Consulting and became a leadership coach at China Europe International Business School (CEIBS), serving executives at companies including Ford and Bank of China. Yet the deeper I went into coaching practice, the more I became aware of subtler forces behind performance—something tools cannot reach, namely how people understand life itself.',
       'bio-4':'This inquiry led me to Buddhist studies. I am currently engaged in Buddhist studies research at Fo Guang University in Taiwan, systematically exploring the historical development of Buddhist thought and institutions. I gradually came to see that the Buddhist understanding of dependent origination and systems thinking in management share essentially the same insight: all phenomena are interwoven through causes and conditions, and change must begin with underlying motivations.',
       'bio-6':'This has also reshaped my coaching philosophy: rather than pursuing goals in a straight line, I prefer to accompany clients in discerning the motivations behind their actions. Growth often means “three steps forward, two steps back”; milestones are not the destination. Amid the noise of the business world, I try to preserve clarity—using writing and study groups to render difficult teachings in language that people today can understand.',
-      'bio-video':'▶ Short Self-Introduction Video','bio-overseas':'Viewers outside mainland China | Watch on YouTube','bio-mainland':'Mainland China viewers | Watch on Baidu Netdisk','bio-code':'Access code tyeg →','bio-frame':'TY Chiang Self-Introduction'
+      'bio-video':'Short Self-Introduction Video','bio-overseas':'Viewers outside mainland China | Watch on YouTube','bio-mainland':'Mainland China viewers | Watch on Baidu Netdisk','bio-code':'Access code tyeg →','bio-frame':'TY Chiang Self-Introduction'
     }
   };
+
+  // Shared header, navigation and breadcrumb. Only this route list changes as
+  // independent pages are completed; the old homepage is untouched.
+  const siteRoutes = [
+    {page:'home',key:'nav-home',href:'/'},
+    {page:'community',key:'nav-clubs',href:'/#clubs'},
+    {page:'articles',key:'nav-articles',href:'/#linkedin'},
+    {page:'research',key:'nav-publications',href:'/#publications'},
+    {page:'videos',key:'nav-videos',href:'/#videos'},
+    {page:'fieldwork',key:'nav-fieldwork',href:'/#fieldwork'},
+    {page:'resources',key:'nav-materials',href:'/#materials',section:'materials'},
+    {page:'about',key:'nav-about',href:'/about.html',section:'about-me'}
+  ];
+  function mountChrome() {
+    const mount = document.querySelector('[data-site-chrome]');
+    if (!mount) return;
+    const page = document.body.dataset.page;
+    const current = siteRoutes.find(route => route.page === page);
+    const dictionary = translations[DEFAULT_LANG];
+    const make = (tag, className, key) => {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (key) {
+        el.dataset.i18n = key;
+        el.textContent = dictionary[key];
+      }
+      return el;
+    };
+    const header = make('header','site-header');
+    const brand = make('a','site-brand','site-brand');
+    brand.href = '/';
+    const langBar = make('div','lang-bar');
+    langBar.setAttribute('aria-label','Language');
+    for (const [lang,label] of [['zh-TW','繁體'],['zh-CN','简体'],['ja','日本語'],['en','EN']]) {
+      const btn = make('button','lang-btn');
+      btn.type = 'button';
+      btn.dataset.lang = lang;
+      btn.textContent = label;
+      btn.classList.toggle('active',lang === DEFAULT_LANG);
+      btn.setAttribute('aria-pressed',String(lang === DEFAULT_LANG));
+      langBar.append(btn);
+    }
+    header.append(brand,langBar);
+    const nav = make('nav','site-nav');
+    nav.setAttribute('aria-label','主導覽');
+    for (const route of siteRoutes) {
+      const active = route.page === page;
+      const item = make(active ? 'button' : 'a',active ? 'active' : '',route.key);
+      if (active) {
+        item.type = 'button';
+        item.setAttribute('aria-current','page');
+        item.dataset.currentSection = route.section;
+      } else {
+        item.href = route.href;
+      }
+      nav.append(item);
+    }
+    const breadcrumb = make('div','breadcrumb');
+    breadcrumb.setAttribute('aria-label','Breadcrumb');
+    const home = make('a','','nav-home');
+    home.href = '/';
+    const separator = make('span');
+    separator.setAttribute('aria-hidden','true');
+    separator.textContent = '/';
+    breadcrumb.append(home,separator);
+    if (current) {
+      const crumb = make('span','',current.key);
+      crumb.setAttribute('aria-current','page');
+      breadcrumb.append(crumb);
+    }
+    mount.replaceWith(header,nav,breadcrumb);
+  }
+  mountChrome();
 
   // Shared footer: every independent page includes only a data-site-footer mount.
   // All text and asset paths are fixed local constants, never fetched HTML.
