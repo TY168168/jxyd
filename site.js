@@ -48,7 +48,7 @@
     {page:'articles',key:'nav-articles',href:'/articles.html',section:'linkedin'},
     {page:'research',key:'nav-publications',href:'/research.html',section:'publications'},
     {page:'videos',key:'nav-videos',href:'/videos.html',section:'videos'},
-    {page:'fieldwork',key:'nav-fieldwork',href:'/#fieldwork'},
+    {page:'fieldwork',key:'nav-fieldwork',href:'/fieldwork.html',section:'fieldwork'},
     {page:'resources',key:'nav-materials',href:'/resources.html',section:'materials'},
     {page:'about',key:'nav-about',href:'/about.html',section:'about-me'}
   ];
@@ -791,8 +791,46 @@
       "home-about-link": "About the Host →"
     }
   };
-  const pageTranslations = {resources:resourceTranslations,research:researchTranslations,community:communityTranslations,articles:articlesTranslations,videos:videosTranslations,home:homeTranslations};
-  const pageTitleKeys = {about:"about-title",resources:"resources-title",research:"research-page-title",community:"community-page-title",articles:"articles-page-title",videos:"videos-page-title",home:"site-brand"};
+  const fieldworkTranslations = {
+    "zh-TW": {
+      "nav-fieldwork": "佛教田野地圖",
+      "fw-intro": "從佛教寺院、石窟石刻到博物館與文化遺址，探索歷年田野考察的地理分布。點選地區、拖曳地圖、使用＋／−縮放或搜尋地名，即可查看個別地點。",
+      "fw-search": "搜尋寺院或地名",
+      "fw-region": "地區",
+      "fw-category": "分類",
+      "fw-index": "田野地點索引",
+      "fieldwork-page-title": "佛教田野地圖｜金仙羊豆"
+    },
+    "zh-CN": {
+      "nav-fieldwork": "佛教田野地图",
+      "fw-intro": "探索历年佛教寺院、石窟石刻、博物馆与文化遗址的地理分布。点击地区、缩放地图或搜索地名。",
+      "fw-search": "搜索寺院或地名",
+      "fw-region": "地区",
+      "fw-category": "分类",
+      "fw-index": "田野地点索引",
+      "fieldwork-page-title": "佛教田野地图｜金仙羊豆"
+    },
+    "ja": {
+      "nav-fieldwork": "仏教フィールドワーク地図",
+      "fw-intro": "寺院・石窟・博物館・文化遺産の分布をご覧ください。地域選択、拡大縮小、地名検索が可能です。",
+      "fw-search": "寺院・地名検索",
+      "fw-region": "地域",
+      "fw-category": "分類",
+      "fw-index": "調査地点一覧",
+      "fieldwork-page-title": "フィールドマップ｜金仙羊豆"
+    },
+    "en": {
+      "nav-fieldwork": "Fieldwork Map",
+      "fw-intro": "Explore Buddhist temples, grottoes, museums and heritage sites from past field research. Filter by region, zoom or search by name.",
+      "fw-search": "Search temple or place",
+      "fw-region": "Region",
+      "fw-category": "Category",
+      "fw-index": "Fieldwork site index",
+      "fieldwork-page-title": "Fieldwork Map | Jin Xian Yang Dou"
+    }
+  };
+  const pageTranslations = {resources:resourceTranslations,research:researchTranslations,community:communityTranslations,articles:articlesTranslations,videos:videosTranslations,home:homeTranslations,fieldwork:fieldworkTranslations};
+  const pageTitleKeys = {about:"about-title",resources:"resources-title",research:"research-page-title",community:"community-page-title",articles:"articles-page-title",videos:"videos-page-title",home:"site-brand",fieldwork:"fieldwork-page-title"};
 
   const supported = lang => Object.prototype.hasOwnProperty.call(translations, lang);
   function readLanguage() {
@@ -1054,4 +1092,64 @@
 
   applyLanguage(readLanguage());
   loadContent();
+
+  // Original deferred fieldwork loader; only runs when its section exists.
+(function(){
+  'use strict';
+  const root=document.getElementById('fieldwork');
+  if(!root)return;
+  const detail=document.getElementById('fw-detail');
+  const map=document.getElementById('fw-map');
+  const controls=Array.from(root.querySelectorAll('button,input,select')).filter(el=>!el.disabled);
+  let started=false,observer=null,mapReady=false,terrainStarted=false,terrainResult='';
+  controls.forEach(el=>{el.disabled=true});
+  detail.textContent='接近本區時將自動載入田野地圖及索引。';
+  function signalTerrain(){
+    if(mapReady&&terrainResult)window.dispatchEvent(new Event('fw-terrain-'+terrainResult));
+  }
+  function loadTerrain(){
+    if(terrainStarted)return;
+    terrainStarted=true;
+    const script=document.createElement('script');
+    script.src='fieldwork-terrain.js?v=1';
+    script.onload=()=>{terrainResult='ready';signalTerrain()};
+    script.onerror=()=>{terrainResult='error';signalTerrain()};
+    document.head.append(script);
+  }
+  function start(){
+    if(started)return;
+    started=true;
+    if(observer)observer.disconnect();
+    map.setAttribute('aria-busy','true');
+    detail.textContent='正在載入田野地圖及地點索引…';
+    const script=document.createElement('script');
+    script.src='fieldwork-map.js?v=7';
+    script.onload=()=>{
+      mapReady=true;
+      controls.forEach(el=>{el.disabled=false});
+      map.removeAttribute('aria-busy');
+      signalTerrain();
+    };
+    script.onerror=()=>{
+      started=false;
+      map.removeAttribute('aria-busy');
+      const retry=document.createElement('button');
+      retry.type='button';
+      retry.textContent='重新載入田野地圖';
+      retry.addEventListener('click',start,{once:true});
+      detail.replaceChildren(document.createTextNode('田野地圖載入失敗。'),retry);
+      script.remove();
+    };
+    document.head.append(script);
+    loadTerrain();
+  }
+  function jump(){if(location.hash==='#fieldwork')start()}
+  window.addEventListener('hashchange',jump);
+  document.querySelectorAll('a[href="#fieldwork"]').forEach(a=>a.addEventListener('click',start));
+  if('IntersectionObserver' in window){
+    observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting))start()},{rootMargin:'750px 0px'});
+    observer.observe(root);
+    jump();
+  }else start();
+})();
 })();

@@ -331,3 +331,146 @@ body[data-page="home"] .home-host-link:hover{background:#e6bd64}
 @media(prefers-reduced-motion:reduce){
   body[data-page="home"] .hc{animation:none}
 }
+
+/* Fieldwork: original atlas styles, limited to this independent page. */
+body[data-page="fieldwork"] #fieldwork{font-family:var(--sans)}
+body[data-page="fieldwork"] #fieldwork .sec-title{font-family:var(--serif)}
+body[data-page="fieldwork"] .fw-intro,body[data-page="fieldwork"] .fw-note{font-size:12px;line-height:1.8;color:var(--ink-light);margin:0 0 16px}
+body[data-page="fieldwork"] .fw-regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+body[data-page="fieldwork"] .fw-regions button{border:1px solid rgba(26,18,9,.12);background:var(--paper-warm);color:var(--ink-light);padding:14px 4px;cursor:pointer;font:inherit;line-height:1.45;min-width:0}
+body[data-page="fieldwork"] .fw-regions button strong{display:block;color:var(--gold);font-size:25px;font-weight:500}
+body[data-page="fieldwork"] .fw-regions button:hover,body[data-page="fieldwork"] .fw-regions button:focus-visible{border-color:var(--gold);background:#f4ecd8}
+body[data-page="fieldwork"] .fw-controls{display:grid;grid-template-columns:1fr minmax(124px,.35fr) minmax(144px,.45fr);gap:10px;margin-bottom:10px}
+body[data-page="fieldwork"] .fw-controls label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--ink-light);min-width:0}
+body[data-page="fieldwork"] .fw-controls input,body[data-page="fieldwork"] .fw-controls select{width:100%;border:1px solid #c8bcaa;background:#fffdf8;min-width:0;padding:10px;color:var(--ink);font:inherit;font-size:14px;min-height:44px;border-radius:3px}
+body[data-page="fieldwork"] .fw-map{height:530px;width:100%;position:relative;overflow:hidden;isolation:isolate;background:#dce8e6;border:1px solid #c2beac;touch-action:pan-y;cursor:grab}
+body[data-page="fieldwork"] .fw-map:active{cursor:grabbing}
+body[data-page="fieldwork"] .fw-map canvas,body[data-page="fieldwork"] .fw-pins{position:absolute;inset:0;width:100%;height:100%}
+body[data-page="fieldwork"] .fw-pins{pointer-events:none}
+body[data-page="fieldwork"] .fw-pin{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:18px;height:18px;border:2px solid #fffdf6;border-radius:50%;box-shadow:0 1px 4px #3d2f1a80;cursor:pointer;color:#fff;font:600 12px var(--sans)}
+body[data-page="fieldwork"] .fw-pin:focus-visible,body[data-page="fieldwork"] .fw-pin.fw-selected{outline:3px solid #c99a36;z-index:3}
+body[data-page="fieldwork"] .fw-pin.fw-cluster{width:36px;height:36px;font-size:13px}
+body[data-page="fieldwork"] .fw-pin-label{position:absolute;top:-6px;left:17px;color:#352b1d;background:#fffdf6e8;border:1px solid #c3bcae;padding:3px 5px;white-space:nowrap;pointer-events:none;border-radius:2px;font-size:11px;font-weight:400}
+body[data-page="fieldwork"] .fw-zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:5px;z-index:4}
+body[data-page="fieldwork"] .fw-zoom button{border:1px solid #c8bcaa;background:#fffdf8;color:var(--ink);font:500 19px var(--sans);width:44px;height:44px;cursor:pointer;border-radius:3px}
+body[data-page="fieldwork"] .fw-zoom button:last-child{font-size:11px}
+body[data-page="fieldwork"] .fw-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 15px;font-size:12px;padding:10px;background:#eee7d8;border:1px solid #d4cbbb;border-top:0}
+body[data-page="fieldwork"] .fw-legend span{display:inline-flex;align-items:center;gap:5px}
+body[data-page="fieldwork"] .fw-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c)}
+body[data-page="fieldwork"] .fw-credit{margin-left:auto;color:#5b675f;font-size:10px}
+body[data-page="fieldwork"] .fw-credit a{color:inherit}
+body[data-page="fieldwork"] #fw-detail{margin-top:12px;border-left:3px solid var(--gold);background:var(--paper-warm);padding:13px 14px;font-size:13px;line-height:1.65;max-height:220px;overflow:auto}
+body[data-page="fieldwork"] #fw-detail>strong{display:block;margin-bottom:5px}
+body[data-page="fieldwork"] .fw-index-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
+body[data-page="fieldwork"] .fw-index-head h3{font-size:16px;font-family:var(--serif);font-weight:500}
+body[data-page="fieldwork"] #fw-count{color:var(--sage);font-size:12px}
+body[data-page="fieldwork"] .fw-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+body[data-page="fieldwork"] .fw-result{font-family:var(--sans);text-align:left;display:flex;flex-direction:column;gap:4px;width:100%;min-width:0;min-height:48px;padding:9px 11px;border:1px solid #ded5c6;background:#f9f5ed;color:var(--ink);cursor:pointer;overflow-wrap:anywhere}
+body[data-page="fieldwork"] .fw-result strong{font-weight:500;font-size:13px;line-height:1.5}
+body[data-page="fieldwork"] .fw-result span{font-size:11px;line-height:1.5;color:#52674e}
+body[data-page="fieldwork"] .fw-result:hover,body[data-page="fieldwork"] .fw-result:focus-visible{border-color:var(--gold);background:#f2e9d5}
+body[data-page="fieldwork"] #fw-detail .fw-result{margin-top:5px}
+body[data-page="fieldwork"] #fw-more{width:100%;margin-top:12px;min-height:44px;cursor:pointer;background:var(--paper-warm);color:var(--ink);border:1px solid #c8bcaa;font:inherit;font-size:13px}
+body[data-page="fieldwork"] #fw-more[hidden]{display:none}
+body[data-page="fieldwork"] .fw-note{font-size:11px;margin:12px 0 0}
+@media(max-width:768px){
+body[data-page="fieldwork"] .fw-regions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+body[data-page="fieldwork"] .fw-regions button{padding:8px 4px}
+body[data-page="fieldwork"] .fw-regions button strong{font-size:22px}
+body[data-page="fieldwork"] .fw-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body[data-page="fieldwork"] .fw-controls label:first-child{grid-column:1/-1}
+body[data-page="fieldwork"] .fw-map{height:400px}
+body[data-page="fieldwork"] .fw-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-page="fieldwork"] .fw-credit{margin-left:0;width:100%}
+body[data-page="fieldwork"] .fw-pin{width:22px;height:22px}
+body[data-page="fieldwork"] .fw-pin.fw-cluster{width:40px;height:40px}
+}
+body[data-page="fieldwork"] .fw-plan-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 15px;margin:0 0 15px;background:#e9eff2;border:1px solid #bdcbd3;border-left:3px solid #426d91;color:#2c4d67}
+body[data-page="fieldwork"] .fw-plan-banner strong{display:block;font-size:15px;font-weight:600;line-height:1.6}
+body[data-page="fieldwork"] .fw-plan-banner p{font-size:12px;line-height:1.7}
+body[data-page="fieldwork"] #fw-plan-button{padding:10px 14px;min-height:44px;background:#426d91;color:#fff;border:0;border-radius:3px;font:500 13px var(--sans);cursor:pointer;white-space:nowrap}
+body[data-page="fieldwork"] .fw-controls{grid-template-columns:minmax(0,1fr) minmax(112px,.32fr) minmax(145px,.42fr) minmax(130px,.38fr)}
+body[data-page="fieldwork"] .fw-pin.fw-planned{border:2px dashed #fff;background:#426d91}
+body[data-page="fieldwork"] .fw-plan-result{border-left:3px solid #426d91}
+body[data-page="fieldwork"] .fw-plan-result span{color:#385b75}
+body[data-page="fieldwork"] .fw-plan-source{display:inline-block;margin:5px 0 8px;font-size:12px;color:#265674}
+@media(max-width:768px){
+body[data-page="fieldwork"] .fw-plan-banner{flex-direction:column;align-items:stretch;gap:8px}
+body[data-page="fieldwork"] .fw-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-page="fieldwork"] .fw-controls label:last-child{grid-column:1/-1}
+body[data-page="fieldwork"] #fw-plan-button{width:100%}
+}
+body[data-page="fieldwork"] .fw-map-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 0;padding:10px 12px;background:#ede6d6;border:1px solid #d4cbbb;border-bottom:0;border-radius:11px 11px 0 0;font-family:var(--sans)}
+body[data-page="fieldwork"] .fw-map-toolbar strong{font-family:var(--serif);font-size:15px;color:#403b2b;font-weight:600}
+body[data-page="fieldwork"] .fw-base-controls{display:flex;gap:5px;flex:none}
+body[data-page="fieldwork"] .fw-base-controls button{border:1px solid #c6bda9;background:#fffaf0;padding:8px 11px;min-height:36px;color:#554b32;border-radius:5px;font-size:12px;cursor:pointer;font-family:var(--sans)}
+body[data-page="fieldwork"] .fw-base-controls button[aria-pressed="true"]{background:#574e35;color:white;border-color:#574e35}
+body[data-page="fieldwork"] .fw-map{height:640px;border:1px solid #b9b4a3;border-radius:0;cursor:grab}
+body[data-page="fieldwork"] .fw-map canvas{display:block}
+body[data-page="fieldwork"] .fw-tile-status{font:12px var(--sans);color:#4c5d53;margin:7px 0 3px}
+body[data-page="fieldwork"] .fw-tile-credit{position:absolute;bottom:0;right:0;z-index:5;max-width:75%;padding:3px 5px;background:#fffdf3ec;color:#34463d;font:10px var(--sans);text-align:right;line-height:1.3;cursor:default}
+body[data-page="fieldwork"] .fw-tile-credit a{color:inherit;text-decoration:underline}
+body[data-page="fieldwork"] .fw-tile-credit[hidden]{display:none}
+body[data-page="fieldwork"] .fw-base-controls{flex-wrap:wrap}
+@media(max-width:480px){
+body[data-page="fieldwork"] .fw-base-controls{width:100%}
+body[data-page="fieldwork"] .fw-base-controls button{flex:1;padding:8px 4px}
+body[data-page="fieldwork"] .fw-tile-credit{max-width:65%;font-size:9px}
+}
+body[data-page="fieldwork"] .fw-north{position:absolute;top:10px;left:10px;z-index:2;background:#fffdf2e6;border:1px solid #c7c1b0;padding:6px 9px;border-radius:4px;line-height:1.1;text-align:center;color:#374c46;font:bold 12px var(--sans);pointer-events:none}
+body[data-page="fieldwork"] .fw-north span{display:block;font-size:20px;line-height:1}
+body[data-page="fieldwork"] .fw-scale-box{position:absolute;left:12px;bottom:12px;z-index:3;background:#fffdf2eb;border-radius:4px;padding:5px 8px;pointer-events:none}
+body[data-page="fieldwork"] #fw-scale{display:block;border:solid #43564e;border-width:0 2px 2px;text-align:center;padding:0 2px 3px;white-space:nowrap;min-width:40px;color:#33483d;font:10px var(--sans)}
+body[data-page="fieldwork"] .fw-legend{border-radius:0 0 9px 9px}
+body[data-page="fieldwork"] .fw-pin{border-color:#fffef6;box-shadow:0 2px 6px #1a120970}
+body[data-page="fieldwork"] .fw-pin.fw-cluster{background:#6e5925;border-width:2px}
+body[data-page="fieldwork"] .fw-pin-label{background:#fdfbf1f0;box-shadow:0 1px 4px #30352a35}
+body[data-page="fieldwork"] .fw-index-head{margin-top:28px}
+body[data-page="fieldwork"] .fw-index-help{font-size:12px;color:#6b675a;line-height:1.65;margin:0 0 10px}
+body[data-page="fieldwork"] .fw-list{display:flex;flex-direction:column;gap:9px}
+body[data-page="fieldwork"] .fw-index-region{background:#f8f4ea;border:1px solid #d2c7b4;border-radius:7px;overflow:hidden}
+body[data-page="fieldwork"] .fw-index-region>summary,body[data-page="fieldwork"] .fw-index-sub>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;color:var(--ink);font-family:var(--sans)}
+body[data-page="fieldwork"] .fw-index-region>summary::-webkit-details-marker,body[data-page="fieldwork"] .fw-index-sub>summary::-webkit-details-marker{display:none}
+body[data-page="fieldwork"] .fw-index-region>summary{min-height:52px;background:#ede5d4;padding:12px 15px;border-left:3px solid var(--gold)}
+body[data-page="fieldwork"] .fw-index-region>summary:before,body[data-page="fieldwork"] .fw-index-sub>summary:before{content:'›';font-size:20px;line-height:1;color:#857247;transition:transform .2s}
+body[data-page="fieldwork"] .fw-index-region[open]>summary:before,body[data-page="fieldwork"] .fw-index-sub[open]>summary:before{transform:rotate(90deg)}
+body[data-page="fieldwork"] .fw-index-region>summary strong{font-weight:600;font-size:15px;flex:1}
+body[data-page="fieldwork"] .fw-index-region>summary>span,body[data-page="fieldwork"] .fw-index-sub>summary>span:last-child{color:#74684b;font-size:12px;white-space:nowrap}
+body[data-page="fieldwork"] .fw-index-inside{padding:10px 13px;display:grid;gap:7px}
+body[data-page="fieldwork"] .fw-index-sub{border:1px solid #dfd5c3;border-radius:4px}
+body[data-page="fieldwork"] .fw-index-sub>summary{min-height:43px;background:#f2ecdf;padding:8px 11px;font-size:13px}
+body[data-page="fieldwork"] .fw-index-sub>summary>span:first-of-type{flex:1;font-weight:500}
+body[data-page="fieldwork"] .fw-index-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:9px}
+body[data-page="fieldwork"] .fw-index-cards .fw-result{height:100%;border:1px solid #ddd2bd}
+body[data-page="fieldwork"] .fw-index-cards .fw-plan-result{border-left:3px solid #426d91}
+@media(max-width:768px){
+body[data-page="fieldwork"] .fw-map-toolbar{padding:8px;gap:6px;flex-wrap:wrap}
+body[data-page="fieldwork"] .fw-map-toolbar strong{font-size:13px}
+body[data-page="fieldwork"] .fw-base-controls button{font-size:12px;min-height:38px;padding:7px 9px}
+body[data-page="fieldwork"] .fw-map{height:430px}
+body[data-page="fieldwork"] .fw-index-cards{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px;gap:6px}
+body[data-page="fieldwork"] .fw-index-inside{padding:7px}
+body[data-page="fieldwork"] .fw-index-region>summary{min-height:48px;padding:10px}
+body[data-page="fieldwork"] .fw-index-cards .fw-result{min-height:57px;padding:8px}
+body[data-page="fieldwork"] .fw-index-cards .fw-result strong{font-size:12px}
+}
+@media(max-width:340px){
+body[data-page="fieldwork"] .fw-index-cards{grid-template-columns:1fr}
+}
+body[data-page="fieldwork"] .fw-intro,body[data-page="fieldwork"] .fw-note,body[data-page="fieldwork"] .fw-index-help,body[data-page="fieldwork"] .fw-tile-status{font-size:13px}
+body[data-page="fieldwork"] .fw-index-help{color:#514d43}
+body[data-page="fieldwork"] .fw-index-region>summary>span,body[data-page="fieldwork"] .fw-index-sub>summary>span:last-child{color:#514d43}
+body[data-page="fieldwork"] .fw-result strong{font-weight:600}
+@media(max-width:768px){
+body[data-page="fieldwork"] .fw-intro,body[data-page="fieldwork"] .fw-note{font-size:13px}
+}
+body[data-page="fieldwork"] #fieldwork{scroll-margin-top:76px}
+body[data-page="fieldwork"] .sec-title{font-size:22px;font-weight:600;letter-spacing:.08em}
+body[data-page="fieldwork"] .sec-count{font-size:13px;font-weight:500;color:#765410;letter-spacing:.08em;font-family:var(--sans)}
+@media(max-width:768px){
+body[data-page="fieldwork"] #fieldwork{scroll-margin-top:154px}
+body[data-page="fieldwork"] .sec-hdr{gap:8px;flex-wrap:wrap;margin-bottom:20px}
+body[data-page="fieldwork"] .sec-title{font-size:20px}
+body[data-page="fieldwork"] .sec-count{font-size:12px}
+}
+@media(max-width:400px){body[data-page="fieldwork"] #fieldwork{scroll-margin-top:204px}}
