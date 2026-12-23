@@ -25,32 +25,32 @@
 <div data-site-chrome><a href="/">首頁</a></div>
 <main>
 <section id="fieldwork">
-  <div class="sec-hdr"><h1 class="sec-title" data-i18n="nav-fieldwork">佛教田野地圖</h1><span class="sec-count">2014–2026 · 已到訪 329 處</span></div>
+  <div class="sec-hdr"><h1 class="sec-title" data-i18n="nav-fieldwork">佛教田野地圖</h1><span class="sec-count" data-i18n="fw-visited-total">2014–2026 · 已到訪 329 處</span></div>
   <p class="fw-intro" data-i18n="fw-intro">從佛教寺院、石窟石刻到博物館與文化遺址，探索歷年田野考察的地理分布。點選地區、拖曳地圖、使用＋／−縮放或搜尋地名，即可查看個別地點。</p>
   <div class="fw-regions" aria-label="按地區瀏覽">
-    <button type="button" data-fw-region="中國大陸"><strong>221</strong><span>中國大陸</span></button>
-    <button type="button" data-fw-region="台灣"><strong>7</strong><span>台灣</span></button>
-    <button type="button" data-fw-region="日本"><strong>30</strong><span>日本</span></button>
-    <button type="button" data-fw-region="泰國"><strong>6</strong><span>泰國</span></button>
+    <button type="button" data-fw-region="中國大陸"><strong>221</strong><span data-i18n="fw-r-cn">中國大陸</span></button>
+    <button type="button" data-fw-region="台灣"><strong>7</strong><span data-i18n="fw-r-tw">台灣</span></button>
+    <button type="button" data-fw-region="日本"><strong>30</strong><span data-i18n="fw-r-jp">日本</span></button>
+    <button type="button" data-fw-region="泰國"><strong>6</strong><span data-i18n="fw-r-th">泰國</span></button>
   </div>
-  <div class="fw-plan-banner"><div><strong>新疆佛教田野計畫 · 2027 年春季（4–5 月暫定）</strong><p>尚未到訪。23 組研究地點（22 組已標示約略位置，1 組座標待核）。不計入已到訪統計。</p></div><button id="fw-plan-button" type="button">查看新疆田野計畫 →</button></div>
+  <div class="fw-plan-banner"><div><strong data-i18n="fw-plan-title">新疆佛教田野計畫 · 2027 年春季（4–5 月暫定）</strong><p data-i18n="fw-plan-desc">尚未到訪。23 組研究地點（22 組已標示約略位置，1 組座標待核）。不計入已到訪統計。</p></div><button id="fw-plan-button" type="button" data-i18n="fw-plan-button">查看新疆田野計畫 →</button></div>
   <div class="fw-controls">
     <label><span data-i18n="fw-search">搜尋寺院或地名</span><input id="fw-search" type="search" placeholder="例：京都、五臺山、靈隱寺"></label>
-    <label><span data-i18n="fw-region">地區</span><select id="fw-region"><option value="all">全部地區</option><option>中國大陸</option><option>台灣</option><option>日本</option><option>泰國</option></select></label>
-    <label><span data-i18n="fw-category">分類</span><select id="fw-category"><option value="core">寺院與石窟石刻</option><option value="all">全部地點</option><option>寺院</option><option>石窟石刻</option><option>博物館</option><option value="other">其他文化遺址</option></select></label>
-    <label><span>考察狀態</span><select id="fw-status"><option value="visited">已到訪</option><option value="planned">計畫中</option><option value="all">全部狀態</option></select></label>
+    <label><span data-i18n="fw-region">地區</span><select id="fw-region"><option value="all" data-i18n="fw-r-all">全部地區</option><option value="中國大陸" data-i18n="fw-r-cn">中國大陸</option><option value="台灣" data-i18n="fw-r-tw">台灣</option><option value="日本" data-i18n="fw-r-jp">日本</option><option value="泰國" data-i18n="fw-r-th">泰國</option></select></label>
+    <label><span data-i18n="fw-category">分類</span><select id="fw-category"><option value="core" data-i18n="fw-c-core">寺院與石窟石刻</option><option value="all" data-i18n="fw-c-all">全部地點</option><option value="寺院" data-i18n="fw-c-temple">寺院</option><option value="石窟石刻" data-i18n="fw-c-grotto">石窟石刻</option><option value="博物館" data-i18n="fw-c-museum">博物館</option><option value="other" data-i18n="fw-c-other">其他文化遺址</option></select></label>
+    <label><span data-i18n="fw-status">考察狀態</span><select id="fw-status"><option value="visited" data-i18n="fw-s-visited">已到訪</option><option value="planned" data-i18n="fw-s-planned">計畫中</option><option value="all" data-i18n="fw-s-all">全部狀態</option></select></label>
   </div>
-  <div class="fw-map-toolbar"><strong>東亞與絲綢之路｜真實地貌</strong><div class="fw-base-controls" role="group" aria-label="底圖類型"><button type="button" data-fw-base="terrain" aria-pressed="true">地形全覽</button><button type="button" data-fw-base="satellite" aria-pressed="false">衛星全覽</button><button type="button" data-fw-base="detail" aria-pressed="false">詳細地圖</button></div></div>
+  <div class="fw-map-toolbar"><strong data-i18n="fw-map-title">東亞與絲綢之路｜真實地貌</strong><div class="fw-base-controls" role="group" aria-label="底圖類型"><button type="button" data-fw-base="terrain" aria-pressed="true" data-i18n="fw-b-terrain">地形全覽</button><button type="button" data-fw-base="satellite" aria-pressed="false" data-i18n="fw-b-satellite">衛星全覽</button><button type="button" data-fw-base="detail" aria-pressed="false" data-i18n="fw-b-detail">詳細地圖</button></div></div>
   <div id="fw-map" class="fw-map" tabindex="0" role="region" aria-label="佛教田野互動地圖，可使用方向鍵、加號及減號操作">
-    <canvas id="fw-canvas" aria-hidden="true"></canvas><div id="fw-pins" class="fw-pins"></div><div class="fw-north" aria-label="指北方向">N<span>↑</span></div><div class="fw-scale-box"><span id="fw-scale"></span></div><div id="fw-tile-credit" class="fw-tile-credit" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">回報地圖問題</a></div>
-    <div class="fw-zoom"><button id="fw-plus" type="button" aria-label="放大">＋</button><button id="fw-minus" type="button" aria-label="縮小">−</button><button id="fw-reset" type="button" aria-label="重設視野">全覽</button></div>
+    <canvas id="fw-canvas" aria-hidden="true"></canvas><div id="fw-pins" class="fw-pins"></div><div class="fw-north" aria-label="指北方向">N<span>↑</span></div><div class="fw-scale-box"><span id="fw-scale"></span></div><div id="fw-tile-credit" class="fw-tile-credit" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer" data-i18n="fw-report">回報地圖問題</a></div>
+    <div class="fw-zoom"><button id="fw-plus" type="button" aria-label="放大">＋</button><button id="fw-minus" type="button" aria-label="縮小">−</button><button id="fw-reset" type="button" aria-label="重設視野" data-i18n="fw-reset">全覽</button></div>
   </div>
-  <p id="fw-tile-status" class="fw-tile-status" role="status" aria-live="polite">放大時自動切換詳細地圖</p><div class="fw-legend"><span><i style="--c:#987720"></i>寺院</span><span><i style="--c:#8b4513"></i>石窟石刻</span><span><i style="--c:#47745d"></i>博物館</span><span><i style="--c:#778180"></i>其他</span><span><i style="--c:#426d91"></i>計畫中（藍色）</span><span class="fw-credit">底圖：<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth II</a>、<a href="https://www.earthdata.nasa.gov/gibs" target="_blank" rel="noopener noreferrer">NASA Blue Marble</a>（地貌概覽）</span></div>
+  <p id="fw-tile-status" class="fw-tile-status" role="status" aria-live="polite">放大時自動切換詳細地圖</p><div class="fw-legend"><span><i style="--c:#987720"></i><span data-i18n="fw-l-temple">寺院</span></span><span><i style="--c:#8b4513"></i><span data-i18n="fw-l-grotto">石窟石刻</span></span><span><i style="--c:#47745d"></i><span data-i18n="fw-l-museum">博物館</span></span><span><i style="--c:#778180"></i><span data-i18n="fw-l-other">其他</span></span><span><i style="--c:#426d91"></i><span data-i18n="fw-l-planned">計畫中（藍色）</span></span><span class="fw-credit"><span data-i18n="fw-credit-pre">底圖：</span><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth II</a>、<a href="https://www.earthdata.nasa.gov/gibs" target="_blank" rel="noopener noreferrer">NASA Blue Marble</a><span data-i18n="fw-credit-post">（地貌概覽）</span></span></div>
   <div id="fw-detail" aria-live="polite">地圖載入中；若無法顯示，請重新整理頁面。</div>
   <div class="fw-index-head"><h3 data-i18n="fw-index">田野地點索引</h3><span id="fw-count" aria-live="polite"></span></div>
-  <p class="fw-index-help">依中國大陸、台灣、日本、泰國及新疆田野計畫分組，展開地區後可按省市瀏覽個別寺院與遺址。</p><div id="fw-list" class="fw-list"></div>
-  <button id="fw-more" type="button" hidden>顯示更多</button>
-  <p class="fw-note">資料：TY 田野考察紀錄（截至 2026 年 11 月，339 筆到訪紀錄整合為 329 處地點）；新疆研究地點另列為 2027 年春季（4–5 月暫定）計畫，不列入考察成果；座標來源包括公開地理資料及文化遺產資料，為約略位置，不作導航用途。</p>
+  <p class="fw-index-help" data-i18n="fw-index-help">依中國大陸、台灣、日本、泰國及新疆田野計畫分組，展開地區後可按省市瀏覽個別寺院與遺址。</p><div id="fw-list" class="fw-list"></div>
+  <button id="fw-more" type="button" hidden data-i18n="fw-more">顯示更多</button>
+  <p class="fw-note" data-i18n="fw-note">資料：TY 田野考察紀錄（截至 2026 年 11 月，339 筆到訪紀錄整合為 329 處地點）；新疆研究地點另列為 2027 年春季（4–5 月暫定）計畫，不列入考察成果；座標來源包括公開地理資料及文化遺產資料，為約略位置，不作導航用途。</p>
   <noscript><p>請開啟 JavaScript 以使用田野地圖及索引。</p></noscript>
 </section>
 </main>
