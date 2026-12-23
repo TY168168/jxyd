@@ -2,6 +2,22 @@
    The current index.html is intentionally untouched during the pilot. */
 (() => {
   'use strict';
+  if (document.body.dataset.page === 'home') {
+    const legacyRoutes = {
+      clubs:'/community.html', 'club-signup':'/community.html',
+      linkedin:'/articles.html', articles:'/articles.html', 'official-account':'/articles.html',
+      publications:'/research.html',
+      videos:'/videos.html', 'youtube-videos':'/videos.html', 'wechat-videos':'/videos.html', 'bilibili-videos':'/videos.html',
+      fieldwork:'/fieldwork.html',
+      materials:'/resources.html', resources:'/resources.html',
+      'about-me':'/about.html'
+    };
+    const anchor = location.hash.slice(1);
+    if (Object.prototype.hasOwnProperty.call(legacyRoutes, anchor)) {
+      location.replace(legacyRoutes[anchor] + location.hash);
+      return;
+    }
+  }
   const DEFAULT_LANG = 'zh-TW';
   const STORAGE_KEY = 'jxyd-language';
   const translations = {
@@ -530,8 +546,6 @@
       "wc-title": "在微信中觀看",
       "wc-desc": "視頻號只能在微信App內觀看。\n請掃描二維碼關注「金仙羊豆」視頻號，或在微信搜尋「金仙羊豆」。",
       "wc-close": "關閉",
-      "catalog-title": "B站、YouTube 及視頻號｜已公開影片",
-      "bili-published": "B站｜已公開影片（13 部）",
       "videos-page-title": "影片｜金仙羊豆"
     },
     "zh-CN": {
@@ -552,8 +566,6 @@
       "wc-title": "在微信中观看",
       "wc-desc": "视频号只能在微信App内观看。\n请扫描二维码关注「金仙羊豆」视频号，或在微信搜索「金仙羊豆」。",
       "wc-close": "关闭",
-      "catalog-title": "B站、YouTube 及视频号｜已公开影片",
-      "bili-published": "B站｜已公开视频（13 部）",
       "videos-page-title": "视频｜金仙羊豆"
     },
     "ja": {
@@ -574,8 +586,6 @@
       "wc-title": "WeChatで視聴",
       "wc-desc": "動画チャンネルはWeChatアプリ内でのみ視聴可能です。\nQRコードをスキャンして「金仙羊豆」をフォローしてください。",
       "wc-close": "閉じる",
-      "catalog-title": "Bilibili・YouTube・WeChat｜公開済み動画",
-      "bili-published": "Bilibili｜公開済み動画（13本）",
       "videos-page-title": "動画｜金仙羊豆"
     },
     "en": {
@@ -596,8 +606,6 @@
       "wc-title": "Watch on WeChat",
       "wc-desc": "Video Channel is only accessible within WeChat.\nScan the QR code or search \"金仙羊豆\" on WeChat.",
       "wc-close": "Close",
-      "catalog-title": "Bilibili, YouTube & WeChat | Published videos",
-      "bili-published": "Bilibili | Published Videos (13)",
       "videos-page-title": "Videos | Jin Xian Yang Dou"
     }
   };
@@ -1123,7 +1131,7 @@
     map.setAttribute('aria-busy','true');
     detail.textContent='正在載入田野地圖及地點索引…';
     const script=document.createElement('script');
-    script.src='fieldwork-map.js?v=7';
+    script.src='fieldwork-map.js?v=8';
     script.onload=()=>{
       mapReady=true;
       controls.forEach(el=>{el.disabled=false});

@@ -180,7 +180,7 @@ function updateList(){
  const keys=[...regionGroups.keys()].sort((a,b)=>{const ai=regionOrder.includes(a)?regionOrder.indexOf(a):99,bi=regionOrder.includes(b)?regionOrder.indexOf(b):99;return ai-bi||sorting(a,b)});
  const autoOpen=!!search.value.trim()||region.value!=='all'||mode()==='planned';
  for(const [idx,key] of keys.entries()){
-  const items=regionGroups.get(key),d=document.createElement('details');d.className='fw-index-region';d.open=autoOpen||idx===0;
+  const items=regionGroups.get(key),d=document.createElement('details');d.className='fw-index-region';d.open=autoOpen;
   let summary=document.createElement('summary'),name=document.createElement('strong'),number=document.createElement('span');
   name.textContent=key;number.textContent=items.length+(items[0].planned?' 組':' 處');summary.append(name,number);d.append(summary);
   let inside=document.createElement('div');inside.className='fw-index-inside';
