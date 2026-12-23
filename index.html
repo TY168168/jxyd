@@ -3,425 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="page-title">金仙羊豆｜佛學讀書會</title>
-<meta name="description" content="金仙羊豆｜佛學讀書會平台：印度佛教史讀書會、維摩詰經解經班、大智度論共讀，原創文章與短視頻。以文字探問佛法，以讀書會共修學習。">
+<title id="page-title">金仙羊豆｜佛學讀書會平台</title>
+<meta name="description" content="金仙羊豆｜佛學讀書會、文章、學術研究成果、影片、佛教田野地圖與學習資源">
 <link rel="canonical" href="https://tengyunchiang.com/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <meta name="theme-color" content="#1a1209">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="金仙羊豆">
-<meta property="og:title" content="金仙羊豆｜佛學讀書會">
-<meta property="og:description" content="以文字探問佛法，以讀書會共修學習——印度佛教史讀書會、維摩詰經解經班、大智度論共讀、原創文章與短視頻。">
+<meta property="og:title" content="金仙羊豆｜佛學讀書會平台">
+<meta property="og:description" content="金仙羊豆｜佛學讀書會、文章、學術研究成果、影片、佛教田野地圖與學習資源">
 <meta property="og:url" content="https://tengyunchiang.com/">
 <meta property="og:image" content="https://tengyunchiang.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-:root{--ink:#1a1209;--ink-light:#24211b;--paper:#f5f0e8;--paper-warm:#ede5d4;--gold:#765410;--gold-light:#d4a843;--sage:#43543a;--fog:#e8e0d0;--rust:#8b4513;--serif:'Noto Serif TC','Noto Serif CJK TC','Source Han Serif TC','Songti TC','PingFang TC','Microsoft JhengHei',serif;--sans:'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Hiragino Sans','Microsoft JhengHei',sans-serif;--serif-ja:'Noto Serif JP','Noto Serif CJK JP','Hiragino Mincho ProN','Yu Mincho',serif}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-weight:400;overflow-x:hidden}
-body.lang-ja{font-family:var(--serif-ja)}
-body.lang-en{font-family:Georgia,serif}
-
-/* LANG SWITCHER */
-.lang-bar{background:var(--ink);display:flex;justify-content:flex-end;padding:6px 80px;gap:2px}
-.lang-btn{padding:4px 10px;font-size:10px;letter-spacing:.12em;color:#f0e8da;background:none;border:none;cursor:pointer;font-family:var(--sans);transition:color .2s;border-bottom:1px solid transparent}
-.lang-btn:hover{color:#f0e8da}
-.lang-btn.active{color:var(--gold-light);border-bottom-color:var(--gold)}
-
-header{position:relative;background:var(--ink);min-height:310px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(184,144,42,.15),transparent 70%),radial-gradient(ellipse 40% 60% at 20% 80%,rgba(107,124,90,.1),transparent 60%),var(--ink)}
-.ink-ring{position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:400px;height:400px;border-radius:50%;border:1px solid rgba(184,144,42,.15);opacity:.4}
-.ink-ring::before{content:'';position:absolute;inset:30px;border-radius:50%;border:1px solid rgba(184,144,42,.1)}
-.hc{position:relative;z-index:2;padding:46px 80px;animation:fadeUp .9s ease both}
-.eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--gold);margin-bottom:12px;opacity:.8}
-.site-title{font-size:clamp(40px,6vw,68px);font-weight:700;color:var(--paper);letter-spacing:.18em;line-height:1;margin-bottom:8px}
-.site-title span{color:var(--gold-light)}
-.site-sub{font-size:13px;color:#f0e8da;letter-spacing:.2em;margin-bottom:32px}
-.stats{display:flex;gap:32px;align-items:center}
-.stat-num{display:block;font-size:25px;font-weight:500;color:var(--gold-light);line-height:1}
-.stat-lbl{display:block;font-size:10px;color:#f0e8da;letter-spacing:.1em;margin-top:3px;font-family:var(--sans)}
-.sdiv{width:1px;height:32px;background:rgba(184,144,42,.2)}
-
-nav{background:var(--paper-warm);border-bottom:1px solid rgba(26,18,9,.1);padding:0 80px;display:flex;position:sticky;top:0;z-index:100;overflow-x:auto}
-nav a{padding:16px 18px;font-size:12px;letter-spacing:.12em;color:var(--ink-light);text-decoration:none;font-family:var(--sans);white-space:nowrap;border-bottom:2px solid transparent;transition:all .3s}
-nav a:hover,nav a.active{color:var(--gold);border-bottom-color:var(--gold)}
-
-main{max-width:1100px;margin:0 auto;padding:52px 40px}
-section{margin-bottom:68px;animation:fadeUp .8s ease both}
-.sec-hdr{display:flex;align-items:baseline;gap:14px;margin-bottom:28px;padding-bottom:12px;border-bottom:1px solid rgba(26,18,9,.1)}
-.sec-title{font-size:19px;font-weight:500;letter-spacing:.15em}
-.sec-title::before{content:'｜';color:var(--gold);margin-right:8px;font-weight:400}
-.sec-count{font-size:11px;color:var(--gold);letter-spacing:.08em;font-family:var(--sans)}
-
-.club-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
-.club-card{background:var(--paper-warm);border:1px solid rgba(26,18,9,.08);padding:26px 24px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-width:0;transition:transform .3s,box-shadow .3s}
-.club-card:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(26,18,9,.1)}
-.club-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
-.club-card.upcoming::before{background:var(--sage)}
-.club-tag{display:inline-block;font-size:10px;letter-spacing:.18em;padding:3px 8px;border:1px solid;margin-bottom:12px;font-family:var(--sans)}
-.club-card:not(.upcoming) .club-tag{color:var(--gold);border-color:var(--gold);background:rgba(184,144,42,.05)}
-.club-card.upcoming .club-tag{color:var(--sage);border-color:var(--sage);background:rgba(107,124,90,.05)}
-.club-name{font-size:18px;font-weight:500;letter-spacing:.06em;margin-bottom:10px;line-height:1.4}
-.club-desc{font-size:12px;color:#514d43;line-height:1.9;margin-bottom:16px;font-family:var(--sans);font-weight:400}
-.prog-bar{background:rgba(26,18,9,.08);height:2px;margin-bottom:6px}
-.prog-fill{height:100%;background:var(--gold)}
-.prog-lbl{display:flex;justify-content:space-between;font-size:10px;color:#514d43;font-family:var(--sans)}
-.club-link{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;color:var(--gold);font-family:var(--sans);text-decoration:none;transition:gap .3s}
-.club-link:hover{gap:14px}
-.club-card .club-name{min-height:2.8em}
-.club-card .club-desc{flex:1;margin-bottom:16px}
-.club-card .club-link{margin-top:18px;min-height:34px;align-items:center;line-height:1.5}
-.club-card .club-meta{font-size:11px;color:var(--sage);font-family:var(--sans);line-height:1.6;margin-top:auto}
-.club-signup{display:flex;align-items:center;gap:22px;margin-top:16px;padding:16px 22px;background:var(--paper-warm);border:1px solid rgba(26,18,9,.08)}
-.club-signup img{width:94px;height:94px;flex:none;border:2px solid var(--paper);border-radius:4px}
-.club-signup .club-name{font-size:14px;margin:0 0 6px}
-.club-signup p{font-size:12px;line-height:1.8;color:var(--sage);font-family:var(--sans)}
-.platform-block{margin:32px 0;scroll-margin-top:76px}
-.platform-block + .platform-block{border-top:1px solid rgba(26,18,9,.1);padding-top:28px}
-.platform-block>.club-name{font-size:19px}
-section[id],#club-signup{scroll-margin-top:76px}
-.hist-item.platform-card{margin:6px 0;padding:12px;line-height:1.7;display:flex;align-items:center;gap:16px}
-.platform-copy{min-width:0;overflow-wrap:anywhere}
-.catalog-cover{display:block;flex:none;width:152px;height:114px;object-fit:contain;background:rgba(82,63,32,.045);border-radius:4px}
-#article-list-dynamic a>div:last-child{min-width:0}
-img[src^="video-qr.png"]{height:auto;max-width:100%}
-@media(max-width:600px){
-  .catalog-cover{width:100px;height:92px}
-  .hist-item.platform-card{gap:12px;padding:10px}
-  #article-list-dynamic a{gap:8px!important}
-}
-@media(max-width:360px){.catalog-cover{width:84px;height:84px}}
-.platform-card .platform-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:5px}
-@media(max-width:900px){.club-grid{grid-template-columns:1fr}.club-card .club-name{min-height:0}.club-card{padding:22px}.club-signup{padding:14px;gap:12px}.club-signup img{width:76px;height:76px}}
-
-
-.view-more{display:block;text-align:center;margin-top:16px;padding:12px;border:1px solid rgba(26,18,9,.15);font-size:11px;letter-spacing:.18em;color:var(--ink-light);text-decoration:none;font-family:var(--sans);transition:all .3s}
-.view-more:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-
-
-/* WECHAT POPUP */
-.wc-popup{display:none;position:fixed;inset:0;background:rgba(26,18,9,.7);z-index:400;align-items:center;justify-content:center}
-.wc-popup.open{display:flex}
-.wc-box{background:var(--paper);padding:40px;text-align:center;max-width:320px;width:90%}
-.wc-box h4{font-size:16px;letter-spacing:.1em;margin-bottom:8px;font-weight:500}
-.wc-box p{font-size:12px;color:#514d43;font-family:var(--sans);margin-bottom:20px;line-height:1.8}
-.wc-qr{width:150px;height:150px;margin:0 auto 14px;border:3px solid rgba(184,144,42,.2)}
-.wc-close{padding:10px 24px;background:var(--ink);color:var(--paper);font-size:11px;letter-spacing:.15em;font-family:var(--sans);border:none;cursor:pointer;transition:background .2s}
-.wc-close:hover{background:var(--gold)}
-
-.mat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.mat-card{display:flex;align-items:center;gap:14px;padding:18px 20px;background:var(--paper-warm);border:1px solid rgba(26,18,9,.08);text-decoration:none;color:inherit;transition:background .2s}
-.mat-card:hover{background:var(--fog)}
-.mat-icon{font-size:20px;line-height:1;flex-shrink:0}
-.mat-title{font-size:13px;margin-bottom:3px;letter-spacing:.04em}
-.mat-meta{font-size:11px;color:#514d43;font-family:var(--sans)}
-.ext-note{font-size:10px;color:var(--sage);font-family:var(--sans);margin-top:3px}
-
-.res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.res-card{display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--paper-warm);border:1px solid rgba(26,18,9,.08);text-decoration:none;color:inherit;transition:background .2s}
-.res-card:hover{background:var(--fog)}
-.res-icon{width:40px;height:40px;background:var(--ink);color:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;font-weight:700;font-family:var(--sans)}
-.res-name{font-size:12.5px;font-weight:400;margin-bottom:2px;letter-spacing:.04em}
-.res-desc{font-size:11px;color:#514d43;font-family:var(--sans)}
-.ext-tag{display:inline-block;font-size:9px;padding:1px 5px;border:1px solid rgba(107,124,90,.4);color:var(--sage);font-family:var(--sans);margin-top:3px;letter-spacing:.05em}
-
-footer{background:var(--ink);color:#f0e8da;text-align:center;padding:44px;font-size:12px;letter-spacing:.15em;font-family:var(--sans);font-weight:400}
-.f-name{font-size:18px;color:var(--gold);letter-spacing:.3em;font-family:var(--serif);font-weight:500;display:block;margin-bottom:14px}
-.qr-area{display:flex;justify-content:center;gap:48px;margin:22px 0 16px}
-.qr-box{text-align:center}
-.qr-box img{width:100px;height:100px;border:2px solid rgba(184,144,42,.25);display:block;margin:0 auto 8px}
-.qr-ph{width:100px;height:100px;border:1px solid rgba(184,144,42,.2);display:flex;align-items:center;justify-content:center;font-size:10px;color:#f0e8da;margin:0 auto 8px;line-height:1.6;text-align:center}
-.qr-lbl{font-size:11px;letter-spacing:.1em;color:#f0e8da}
-
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-section:nth-child(1){animation-delay:.08s}section:nth-child(2){animation-delay:.13s}
-section:nth-child(3){animation-delay:.18s}section:nth-child(4){animation-delay:.23s}section:nth-child(5){animation-delay:.28s}
-@media(max-width:768px){.lang-bar,.hc{padding-left:20px;padding-right:20px}.lang-bar{padding:6px 20px}nav{padding:0 10px}main{padding:36px 16px}.club-grid,.mat-grid,.res-grid{grid-template-columns:1fr}.stats{gap:16px}}
-
-.header-guanyin {
-  position: absolute;
-  right: 60px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  overflow: hidden;
-  opacity: 0.18;
-  z-index: 1;
-  pointer-events: none;
-}
-.header-guanyin img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  filter: sepia(30%) brightness(0.9);
-}
-@media(max-width:768px){}
-
-.res-card-expand {
-  background: var(--paper-warm);
-  border: 1px solid rgba(26,18,9,.08);
-  overflow: hidden;
-  transition: all .3s;
-}
-.res-card-hdr {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 20px;
-  cursor: pointer;
-  transition: background .2s;
-}
-.res-card-hdr:hover { background: var(--fog); }
-.expand-arrow { font-size: 11px; color:#514d43; transition: transform .3s; }
-.expand-arrow.open { transform: rotate(180deg); }
-.hist-sub { padding: 4px 20px 16px 76px; display: grid; gap: 4px; }
-.hist-item { font-size: 12px; color: var(--ink-light); text-decoration: none; padding: 7px 12px; background: rgba(26,18,9,.03); border: 1px solid rgba(26,18,9,.06); display: block; transition: background .2s; letter-spacing: .04em; }
-.hist-item:hover:not(.hist-pending) { background: rgba(184,144,42,.08); color: var(--gold); }
-.hist-pending { opacity: .5; cursor: default; pointer-events: none; }
-.hist-vpn-note { font-size: 10px; color: var(--rust); font-family: var(--sans); margin-top: 8px; opacity: .7; }
-
-.header-gallery{position:absolute;right:0;top:0;bottom:0;left:35%;display:flex;gap:0;align-items:stretch;overflow:hidden;pointer-events:none}
-.hg-slot{overflow:hidden;opacity:.15;filter:sepia(.5)}
-.hg-slot-1{flex:1.2;border-radius:0} 
-.hg-slot-2{flex:1;border-radius:0}
-.hg-slot-3{flex:1;border-radius:0}
-.hg-img{width:100%;height:100%;object-fit:cover}
-@media(max-width:900px){.hg-slot-2,.hg-slot-3{display:none}.hg-slot-1{width:140px;height:140px}}
-@media(max-width:600px){.header-gallery{display:none}}
-@media(max-width:768px){.bio-grid{grid-template-columns:1fr!important;gap:24px!important}}
-
-/* Mobile reading layout: no horizontal navigation, easy-to-tap platform entries. */
-@media(max-width:768px){
-  nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 6px;overflow:visible}
-  nav a{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:anywhere;min-width:0;min-height:44px;padding:8px 2px;font-size:11px;letter-spacing:0;line-height:1.3}
-  section[id],.platform-block,#club-signup,#official-account{scroll-margin-top:108px}
-  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:start}
-  .stats .sdiv{display:none}
-  .stat-num{font-size:22px}
-  .stat-lbl{font-size:10px;letter-spacing:0;overflow-wrap:anywhere}
-  main{padding:30px 16px}
-  section{margin-bottom:48px}
-  .sec-hdr{gap:8px;flex-wrap:wrap;margin-bottom:20px}
-  .sec-title{font-size:17px;letter-spacing:.08em}
-  .club-grid{gap:12px}
-  .club-card{padding:20px;min-width:0}
-  .club-card .club-desc{font-size:14px;line-height:1.85;margin-bottom:14px}
-  .club-card .club-meta{font-size:12px}
-  .club-card .club-link{min-height:44px;font-size:13px;margin-top:10px}
-  .club-signup{align-items:center}
-  .club-signup>div{min-width:0;overflow-wrap:anywhere}
-  .platform-block{margin:24px 0}
-  .platform-block+.platform-block{padding-top:22px}
-  .platform-block>.club-name{font-size:18px}
-  .platform-card,.platform-block .hist-item{font-size:14px;overflow-wrap:anywhere}
-  .platform-links a,.platform-block .view-more{min-height:44px;display:inline-flex!important;align-items:center;justify-content:center}
-  .platform-block .view-more{display:flex!important;width:100%;padding:10px}
-  .platform-links{row-gap:0!important}
-  #article-list-dynamic a{min-width:0;overflow-wrap:anywhere}
-  #video-grid-dynamic button{min-height:44px}
-  .wc-box{padding:24px}
-  .wc-box .wc-qr{max-width:100%;height:auto}
-  footer{padding:32px 16px;overflow-wrap:anywhere}
-  .qr-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-  .qr-box{min-width:0}
-  .qr-box img{width:min(100%,140px)!important;height:auto!important;max-width:100%;margin:0 auto 8px!important}
-}
-
-
-/* Fieldwork atlas: public records only, self-contained geographic base. */
-#fieldwork{font-family:var(--sans)}
-#fieldwork .sec-title{font-family:var(--serif)}
-.fw-intro,.fw-note{font-size:12px;line-height:1.8;color:var(--ink-light);margin:0 0 16px}
-.fw-regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.fw-regions button{border:1px solid rgba(26,18,9,.12);background:var(--paper-warm);color:var(--ink-light);padding:14px 4px;cursor:pointer;font:inherit;line-height:1.45;min-width:0}
-.fw-regions button strong{display:block;color:var(--gold);font-size:25px;font-weight:500}
-.fw-regions button:hover,.fw-regions button:focus-visible{border-color:var(--gold);background:#f4ecd8}
-.fw-controls{display:grid;grid-template-columns:1fr minmax(124px,.35fr) minmax(144px,.45fr);gap:10px;margin-bottom:10px}
-.fw-controls label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--ink-light);min-width:0}
-.fw-controls input,.fw-controls select{width:100%;border:1px solid #c8bcaa;background:#fffdf8;min-width:0;padding:10px;color:var(--ink);font:inherit;font-size:14px;min-height:44px;border-radius:3px}
-.fw-map{height:530px;width:100%;position:relative;overflow:hidden;isolation:isolate;background:#dce8e6;border:1px solid #c2beac;touch-action:pan-y;cursor:grab}
-.fw-map:active{cursor:grabbing}
-.fw-map canvas,.fw-pins{position:absolute;inset:0;width:100%;height:100%}
-.fw-pins{pointer-events:none}
-.fw-pin{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:18px;height:18px;border:2px solid #fffdf6;border-radius:50%;box-shadow:0 1px 4px #3d2f1a80;cursor:pointer;color:#fff;font:600 12px var(--sans)}
-.fw-pin:focus-visible,.fw-pin.fw-selected{outline:3px solid #c99a36;z-index:3}
-.fw-pin.fw-cluster{width:36px;height:36px;font-size:13px}
-.fw-pin-label{position:absolute;top:-6px;left:17px;color:#352b1d;background:#fffdf6e8;border:1px solid #c3bcae;padding:3px 5px;white-space:nowrap;pointer-events:none;border-radius:2px;font-size:11px;font-weight:400}
-.fw-zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:5px;z-index:4}
-.fw-zoom button{border:1px solid #c8bcaa;background:#fffdf8;color:var(--ink);font:500 19px var(--sans);width:44px;height:44px;cursor:pointer;border-radius:3px}
-.fw-zoom button:last-child{font-size:11px}
-.fw-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 15px;font-size:12px;padding:10px;background:#eee7d8;border:1px solid #d4cbbb;border-top:0}
-.fw-legend span{display:inline-flex;align-items:center;gap:5px}
-.fw-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c)}
-.fw-credit{margin-left:auto;color:#5b675f;font-size:10px}
-.fw-credit a{color:inherit}
-#fw-detail{margin-top:12px;border-left:3px solid var(--gold);background:var(--paper-warm);padding:13px 14px;font-size:13px;line-height:1.65;max-height:220px;overflow:auto}
-#fw-detail>strong{display:block;margin-bottom:5px}
-.fw-index-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
-.fw-index-head h3{font-size:16px;font-family:var(--serif);font-weight:500}
-#fw-count{color:var(--sage);font-size:12px}
-.fw-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.fw-result{font-family:var(--sans);text-align:left;display:flex;flex-direction:column;gap:4px;width:100%;min-width:0;min-height:48px;padding:9px 11px;border:1px solid #ded5c6;background:#f9f5ed;color:var(--ink);cursor:pointer;overflow-wrap:anywhere}
-.fw-result strong{font-weight:500;font-size:13px;line-height:1.5}
-.fw-result span{font-size:11px;line-height:1.5;color:#52674e}
-.fw-result:hover,.fw-result:focus-visible{border-color:var(--gold);background:#f2e9d5}
-#fw-detail .fw-result{margin-top:5px}
-#fw-more{width:100%;margin-top:12px;min-height:44px;cursor:pointer;background:var(--paper-warm);color:var(--ink);border:1px solid #c8bcaa;font:inherit;font-size:13px}
-#fw-more[hidden]{display:none}
-.fw-note{font-size:11px;margin:12px 0 0}
-@media(max-width:768px){
- nav{grid-template-columns:repeat(3,minmax(0,1fr))}
- section[id],.platform-block,#club-signup,#official-account{scroll-margin-top:150px}
- .fw-regions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
- .fw-regions button{padding:8px 4px}
- .fw-regions button strong{font-size:22px}
- .fw-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .fw-controls label:first-child{grid-column:1/-1}
- .fw-map{height:400px}
- .fw-list{grid-template-columns:repeat(2,minmax(0,1fr))}
- .fw-credit{margin-left:0;width:100%}
- .fw-pin{width:22px;height:22px}
- .fw-pin.fw-cluster{width:40px;height:40px}
-}
-
-/* Planned fieldwork remains distinct from completed visits. */
-.fw-plan-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 15px;margin:0 0 15px;background:#e9eff2;border:1px solid #bdcbd3;border-left:3px solid #426d91;color:#2c4d67}
-.fw-plan-banner strong{display:block;font-size:15px;font-weight:600;line-height:1.6}
-.fw-plan-banner p{font-size:12px;line-height:1.7}
-#fw-plan-button{padding:10px 14px;min-height:44px;background:#426d91;color:#fff;border:0;border-radius:3px;font:500 13px var(--sans);cursor:pointer;white-space:nowrap}
-.fw-controls{grid-template-columns:minmax(0,1fr) minmax(112px,.32fr) minmax(145px,.42fr) minmax(130px,.38fr)}
-.fw-pin.fw-planned{border:2px dashed #fff;background:#426d91}
-.fw-plan-result{border-left:3px solid #426d91}
-.fw-plan-result span{color:#385b75}
-.fw-plan-source{display:inline-block;margin:5px 0 8px;font-size:12px;color:#265674}
-@media(max-width:768px){.fw-plan-banner{flex-direction:column;align-items:stretch;gap:8px}.fw-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.fw-controls label:last-child{grid-column:1/-1}#fw-plan-button{width:100%}}
-
-
-/* Atlas visual system: real relief, cartographic labels, and geographic browsing. */
-.fw-map-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 0;padding:10px 12px;background:#ede6d6;border:1px solid #d4cbbb;border-bottom:0;border-radius:11px 11px 0 0;font-family:var(--sans)}
-.fw-map-toolbar strong{font-family:var(--serif);font-size:15px;color:#403b2b;font-weight:600}
-.fw-base-controls{display:flex;gap:5px;flex:none}
-.fw-base-controls button{border:1px solid #c6bda9;background:#fffaf0;padding:8px 11px;min-height:36px;color:#554b32;border-radius:5px;font-size:12px;cursor:pointer;font-family:var(--sans)}
-.fw-base-controls button[aria-pressed="true"]{background:#574e35;color:white;border-color:#574e35}
-.fw-map{height:640px;border:1px solid #b9b4a3;border-radius:0;cursor:grab}
-.fw-map canvas{display:block}
-.fw-tile-status{font:12px var(--sans);color:#4c5d53;margin:7px 0 3px}
-.fw-tile-credit{position:absolute;bottom:0;right:0;z-index:5;max-width:75%;padding:3px 5px;background:#fffdf3ec;color:#34463d;font:10px var(--sans);text-align:right;line-height:1.3;cursor:default}
-.fw-tile-credit a{color:inherit;text-decoration:underline}
-.fw-tile-credit[hidden]{display:none}
-.fw-base-controls{flex-wrap:wrap}
-@media(max-width:480px){.fw-base-controls{width:100%}.fw-base-controls button{flex:1;padding:8px 4px}.fw-tile-credit{max-width:65%;font-size:9px}}
-.fw-north{position:absolute;top:10px;left:10px;z-index:2;background:#fffdf2e6;border:1px solid #c7c1b0;padding:6px 9px;border-radius:4px;line-height:1.1;text-align:center;color:#374c46;font:bold 12px var(--sans);pointer-events:none}
-.fw-north span{display:block;font-size:20px;line-height:1}
-.fw-scale-box{position:absolute;left:12px;bottom:12px;z-index:3;background:#fffdf2eb;border-radius:4px;padding:5px 8px;pointer-events:none}
-#fw-scale{display:block;border:solid #43564e;border-width:0 2px 2px;text-align:center;padding:0 2px 3px;white-space:nowrap;min-width:40px;color:#33483d;font:10px var(--sans)}
-.fw-legend{border-radius:0 0 9px 9px}
-.fw-pin{border-color:#fffef6;box-shadow:0 2px 6px #1a120970}
-.fw-pin.fw-cluster{background:#6e5925;border-width:2px}
-.fw-pin-label{background:#fdfbf1f0;box-shadow:0 1px 4px #30352a35}
-.fw-index-head{margin-top:28px}
-.fw-index-help{font-size:12px;color:#6b675a;line-height:1.65;margin:0 0 10px}
-.fw-list{display:flex;flex-direction:column;gap:9px}
-.fw-index-region{background:#f8f4ea;border:1px solid #d2c7b4;border-radius:7px;overflow:hidden}
-.fw-index-region>summary,.fw-index-sub>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;color:var(--ink);font-family:var(--sans)}
-.fw-index-region>summary::-webkit-details-marker,.fw-index-sub>summary::-webkit-details-marker{display:none}
-.fw-index-region>summary{min-height:52px;background:#ede5d4;padding:12px 15px;border-left:3px solid var(--gold)}
-.fw-index-region>summary:before,.fw-index-sub>summary:before{content:'›';font-size:20px;line-height:1;color:#857247;transition:transform .2s}
-.fw-index-region[open]>summary:before,.fw-index-sub[open]>summary:before{transform:rotate(90deg)}
-.fw-index-region>summary strong{font-weight:600;font-size:15px;flex:1}
-.fw-index-region>summary>span,.fw-index-sub>summary>span:last-child{color:#74684b;font-size:12px;white-space:nowrap}
-.fw-index-inside{padding:10px 13px;display:grid;gap:7px}
-.fw-index-sub{border:1px solid #dfd5c3;border-radius:4px}
-.fw-index-sub>summary{min-height:43px;background:#f2ecdf;padding:8px 11px;font-size:13px}
-.fw-index-sub>summary>span:first-of-type{flex:1;font-weight:500}
-.fw-index-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:9px}
-.fw-index-cards .fw-result{height:100%;border:1px solid #ddd2bd}
-.fw-index-cards .fw-plan-result{border-left:3px solid #426d91}
-@media(max-width:768px){
- .fw-map-toolbar{padding:8px;gap:6px;flex-wrap:wrap}
- .fw-map-toolbar strong{font-size:13px}
- .fw-base-controls button{font-size:12px;min-height:38px;padding:7px 9px}
- .fw-map{height:430px}
- .fw-index-cards{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px;gap:6px}
- .fw-index-inside{padding:7px}
- .fw-index-region>summary{min-height:48px;padding:10px}
- .fw-index-cards .fw-result{min-height:57px;padding:8px}
- .fw-index-cards .fw-result strong{font-size:12px}
-}
-@media(max-width:340px){.fw-index-cards{grid-template-columns:1fr}}
-
-
-/* Independently maintained public writing and research catalogs. */
-.pub-profile{display:flex;align-items:center;gap:14px;background:var(--paper-warm);border:1px solid rgba(26,18,9,.1);padding:18px 20px;text-decoration:none;color:var(--ink);margin-bottom:14px}
-.pub-in{background:#0a66c2;color:white;border-radius:4px;padding:5px 9px;font:bold 21px Arial;flex:none}.pub-profile>span:nth-child(2){display:grid;gap:5px;flex:1;min-width:0}.pub-profile>span:nth-child(2)>span{font:12px/1.6 var(--sans);color:var(--sage)}.pub-profile:hover{background:var(--fog)}
-.pub-list{border-top:1px solid rgba(26,18,9,.12)}.pub-row{display:grid;grid-template-columns:124px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid rgba(26,18,9,.1);align-items:start}.pub-row time{font:12px/1.7 var(--sans);color:var(--sage);font-variant-numeric:tabular-nums}.pub-body{min-width:0;overflow-wrap:anywhere}.pub-body h3{font-size:15px;font-weight:500;line-height:1.7;margin-bottom:5px}.pub-body p,.pub-footer{font:12px/1.8 var(--sans);color:var(--ink-light)}.pub-footer{margin-top:14px}.pub-type,.pub-note{font:11px/1.7 var(--sans);color:var(--sage)}.pub-type{display:inline-block;margin-bottom:4px}.pub-action{display:inline-block;color:var(--rust);font:12px/1.8 var(--sans);text-decoration:underline;text-underline-offset:3px;margin-top:4px}.pub-action:hover{color:var(--ink)}
-@media(min-width:769px){nav{padding:0 20px;justify-content:flex-start}nav a{padding:16px 9px;letter-spacing:.035em}}
-@media(min-width:1150px){nav{justify-content:center}}
-@media(max-width:768px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}section[id],.platform-block,#club-signup,#official-account{scroll-margin-top:150px}.pub-row{grid-template-columns:1fr;gap:4px;padding:14px 0}.pub-profile{padding:14px 12px}.pub-body h3{font-size:14px}}
-@media(max-width:400px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}section[id],.platform-block,#club-signup,#official-account{scroll-margin-top:192px}}
-
-
-/* High-contrast reading typography: preserve warm paper, use solid dark ink. */
-body{font-weight:400}
-.eyebrow{color:#e6bd64;opacity:1;font-size:13px;font-weight:600;letter-spacing:.22em}
-.lang-btn{font-size:12px;font-weight:500}
-.site-sub{font-size:15px;color:#f0e8da;font-weight:500;letter-spacing:.13em}
-.stat-lbl{font-size:12px;font-weight:500;color:#f0e8da}
-.stat-num{font-weight:600}
-footer{color:#f0e8da;font-size:13px;font-weight:400}
-.f-name{color:#e6bd64;font-weight:600}.qr-lbl{font-size:13px;color:#f0e8da}
-nav a{font-size:13px;color:#24211b;font-weight:600;letter-spacing:.015em}
-nav a:hover,nav a.active{color:#765410;border-bottom-color:#765410}
-.sec-title{font-size:22px;font-weight:600;letter-spacing:.08em}
-.sec-count{font-size:13px;font-weight:500;color:#765410}
-.club-name{font-size:19px;font-weight:600}
-.club-desc{font-size:14px;line-height:1.85;color:#24211b;font-weight:400}
-.club-tag,.club-meta,.club-link,.club-signup p{font-size:13px;font-weight:500}
-.club-link,.view-more{font-weight:600}
-.club-signup .club-name{font-size:16px}
-.hist-item,.platform-card{font-size:14px;line-height:1.75;color:#24211b}
-.hist-vpn-note{font-size:12px;opacity:1}
-.hist-pending{opacity:1;color:#514d43}
-.view-more{font-size:13px}
-.mat-title,.res-name{font-size:15px;font-weight:600}
-.mat-meta,.res-desc{font-size:13px;color:#514d43}
-.ext-note,.ext-tag{font-size:12px}
-.linkedin-archive>summary{cursor:pointer;padding:14px 16px;margin:10px 0;background:var(--paper-warm);border:1px solid rgba(26,18,9,.12);font:600 14px/1.65 var(--sans);color:#24211b}
-.linkedin-archive>summary:hover{background:var(--fog)}
-.pub-body h3{font-size:16px;font-weight:600;line-height:1.75}
-.pub-row time,.pub-profile>span:nth-child(2)>span,.pub-body p,.pub-footer,.pub-type,.pub-note,.pub-action{font-size:13px;color:#514d43}
-.pub-action{color:#765410;font-weight:600}.pub-action:hover{color:#24211b}
-.fw-intro,.fw-note,.fw-index-help,.fw-tile-status{font-size:13px}
-.fw-index-help{color:#514d43}
-.fw-index-region>summary>span,.fw-index-sub>summary>span:last-child{color:#514d43}
-.fw-result strong{font-weight:600}
-#about-me .bio-grid>div:first-child>div{font-size:15px!important;line-height:1.9!important}
-#article-list-dynamic a,#video-grid-dynamic>div{color:#24211b;font-weight:400}
-#article-list-dynamic a>div:last-child{font-size:15px!important}
-#video-grid-dynamic>div>div:first-child{font-size:15px!important}
-#article-list-dynamic a>div:first-child>span,#video-grid-dynamic>div>div:last-of-type{color:#514d43}
-@media(min-width:769px){nav{padding:0 12px}nav a{padding:16px 8px}}
-@media(max-width:768px){nav a{font-size:12px;line-height:1.3;min-height:46px;padding:8px 3px}.sec-title{font-size:20px}.sec-count{font-size:12px}.pub-body h3{font-size:15px}.stat-lbl{font-size:11px}.site-sub{font-size:14px}.club-card .club-name{font-size:18px}.club-card .club-desc{font-size:14px}.club-card .club-meta{font-size:13px}.fw-intro,.fw-note{font-size:13px}section[id],.platform-block,#club-signup,#official-account{scroll-margin-top:154px}}
-@media(max-width:400px){section[id],.platform-block,#club-signup,#official-account{scroll-margin-top:204px}}
-
-</style>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
-<body>
-
-<!-- LANG BAR -->
-<div class="lang-bar">
-  <button class="lang-btn active" onclick="setLang('zh-TW',this)">繁體</button>
-  <button class="lang-btn" onclick="setLang('zh-CN',this)">简体</button>
-  <button class="lang-btn" onclick="setLang('ja',this)">日本語</button>
-  <button class="lang-btn" onclick="setLang('en',this)">EN</button>
-</div>
-
+<body data-page="home">
+<div data-site-chrome>
+<div data-page-content>
 <header>
   <div class="hbg"></div><div class="ink-ring"></div><div class="header-gallery">
   <div class="hg-slot hg-slot-1"><img src="hero-1.jpg?v=49529d32" class="hg-img" alt="觀音"></div>
@@ -443,557 +45,82 @@ nav a:hover,nav a.active{color:#765410;border-bottom-color:#765410}
     </div>
   </div>
 </header>
-
-<nav>
-  <a href="#clubs" class="active" data-i18n="nav-clubs">讀書會</a>
-  <a href="#linkedin" data-i18n="nav-linkedin">LinkedIn 文章</a>
-  <a href="#publications" data-i18n="nav-publications">學術研究成果</a>
-  <a href="#youtube-videos">YouTube</a>
-  <a href="#wechat-videos" data-i18n="nav-channels">微信視頻號</a>
-  <a href="#bilibili-videos" data-i18n="nav-bilibili">B站</a>
-  <a href="#articles" data-i18n="nav-wechat-articles">公眾號文章</a>
-  <a href="#fieldwork" data-i18n="nav-fieldwork">佛教田野地圖</a>
-  <a href="#materials" data-i18n="nav-materials">學習材料</a>
-  <a href="#resources" data-i18n="nav-resources">推薦資源</a>
-  <a href="#about-me" data-i18n="nav-about">關於</a>
-</nav>
-
+</div>
+</div>
 <main>
-<section id="clubs">
-  <div class="sec-hdr"><h2 class="sec-title" data-i18n="sec-clubs">讀書會</h2><span class="sec-count" data-i18n="clubs-count">3 個讀書會</span></div>
-  <div class="club-grid">
-    <div class="club-card">
-      <span class="club-tag" data-i18n="club1-tag">第二輪進行中</span>
-      <h3 class="club-name" data-i18n="club1-name">印度佛教史讀書會</h3>
-      <p class="club-desc" data-i18n="club1-desc">2026 年 7 月起進入第二輪，雙週線上共讀平川彰《印度佛教史》，成員輪流領讀。系統梳理從原始佛教到大乘興起的歷史脈絡，探討部派分裂與佛陀觀的演變。</p>
-      <p class="club-meta" data-i18n="online">線上進行中</p>
-      <a href="https://pan.baidu.com/s/5sbYXQ9THKGDTMfIGf2i6Ww" target="_blank" rel="noopener noreferrer" class="club-link" data-i18n="download-materials">下載本期材料 →</a>
+<section class="home-entries">
+  <div class="sec-hdr"><h2 class="sec-title" data-i18n="home-start">從這裡開始</h2><span class="sec-count" data-i18n="home-note">七個欄目，各自一頁</span></div>
+  <div class="home-grid">
+    <article class="home-card">
+      <h3 data-i18n="nav-clubs">讀書會</h3>
+      <p data-i18n="home-clubs-desc">三個線上共讀班進行中，雙週一次。</p>
+      <ul>
+        <li data-i18n="club1-name">印度佛教史讀書會</li>
+        <li data-i18n="club2-name">維摩詰經解經班</li>
+        <li data-i18n="club3-name">《大智度論》共讀</li>
+      </ul>
+      <a class="home-link" data-i18n="home-clubs-link" href="/community.html">進入讀書會 →</a>
+    </article>
+    <article class="home-card">
+      <h3 data-i18n="nav-articles">文章</h3>
+      <p data-i18n="home-articles-desc">領導力與佛學的長文寫作。</p>
+      <ul>
+        <li data-i18n="nav-linkedin">LinkedIn 文章</li>
+        <li data-i18n="wechat-article-title">微信公眾號｜原創文章</li>
+      </ul>
+      <a class="home-link" data-i18n="home-articles-link" href="/articles.html">進入文章 →</a>
+    </article>
+    <article class="home-card">
+      <h3 data-i18n="nav-publications">學術研究成果</h3>
+      <p data-i18n="home-research-desc">已核實的公開發表與出版紀錄。</p>
+      <ul>
+        <li>《增修教苑清規》的制度編修網絡</li>
+        <li>《增修教苑清規》的形成脈絡及其對天台宗的影響</li>
+        <li>《宜蘭縣佛寺志》第二集</li>
+      </ul>
+      <a class="home-link" data-i18n="home-research-link" href="/research.html">進入學術研究成果 →</a>
+    </article>
+    <article class="home-card">
+      <h3 data-i18n="nav-videos">影片</h3>
+      <p data-i18n="home-videos-desc">微信視頻號、B站、YouTube 三個平台。</p>
+      <ul>
+        <li data-i18n="home-series-1">漢傳佛教史</li>
+        <li data-i18n="home-series-2">唯識系列</li>
+        <li data-i18n="home-series-3">寺院與石窟</li>
+        <li data-i18n="home-series-4">印度佛教發展史</li>
+      </ul>
+      <a class="home-link" data-i18n="home-videos-link" href="/videos.html">進入影片 →</a>
+    </article>
+    <article class="home-card">
+      <h3 data-i18n="nav-fieldwork">佛教田野地圖</h3>
+      <p data-i18n="home-fieldwork-desc">走訪過的寺院與石窟，在地圖上逐點查看。</p>
+      <ul>
+        <li data-i18n="home-fieldwork-1">佛教寺院</li>
+        <li data-i18n="home-fieldwork-2">石窟石刻</li>
+        <li data-i18n="home-fieldwork-3">博物館與文化遺址</li>
+      </ul>
+      <a class="home-link" data-i18n="home-fieldwork-link" href="/fieldwork.html">進入田野地圖 →</a>
+    </article>
+    <article class="home-card">
+      <h3 data-i18n="nav-materials">學習資源</h3>
+      <p data-i18n="home-resources-desc">讀書會講義與延伸閱讀，一處找齊。</p>
+      <ul>
+        <li data-i18n="sec-materials">學習材料下載</li>
+        <li data-i18n="sec-resources">推薦學習資源</li>
+      </ul>
+      <a class="home-link" data-i18n="home-resources-link" href="/resources.html">進入學習資源 →</a>
+    </article>
+  </div>
+  <div class="home-host">
+    <div>
+      <h2 data-i18n="sec-about">關於主理人</h2>
+      <p class="home-host-name" data-i18n="bio-name">姜登雲 TY Chiang</p>
+      <p data-i18n="bio-role">佛學研究生・領導力教練・組織文化顧問</p>
     </div>
-    <div class="club-card">
-      <span class="club-tag" data-i18n="club-active">進行中</span>
-      <h3 class="club-name" data-i18n="club2-name">維摩詰經解經班</h3>
-      <p class="club-desc" data-i18n="club2-desc">2026 年 9 月 9 日開辦，雙週一次線上共讀。以鳩摩羅什譯本為底，演培法師《講記》為主要參考；成員認領品目、逐段解經，會後整理白話說明。</p>
-      <p class="club-meta" data-i18n="club2-note">📅 雙週一次｜線上形式｜境內外皆可參加</p>
-      <a href="#club-signup" class="club-link" data-i18n="club-signup-link">掃碼報名 →</a>
-    </div>
-    <div class="club-card"><span class="club-tag" data-i18n="club-active">進行中</span><h3 class="club-name" data-i18n="club3-name">《大智度論》共讀</h3><p class="club-desc" data-i18n="club3-desc">2026 年 9 月起，從《大智度論》出發，與《摩訶般若波羅蜜經》對讀，逐段探討文義、論證、空義與菩薩道。</p><p class="club-meta" data-i18n="online">線上進行中</p><a href="https://cbetaonline.dila.edu.tw" class="club-link" target="_blank" rel="noopener noreferrer" data-i18n="club3-source">CBETA 原典（T1509）</a></div>
-  </div>
-  <div class="club-signup" id="club-signup">
-    <img src="video-qr.png?v=d2204056" alt="微信視頻號二維碼" loading="lazy">
-    <div><h3 class="club-name" data-i18n="club2-name">維摩詰經解經班</h3><p data-i18n="signup">報名方式：微信視頻號「金仙羊豆」留言即可</p><p data-i18n="signup-qr-note">掃碼關注視頻號 · 留言報名</p></div>
-  </div>
-</section>
-
-<section id="linkedin">
-  <div class="sec-hdr"><h2 class="sec-title" data-i18n="nav-linkedin">LinkedIn 文章</h2><span class="sec-count" data-i18n="pub-date">按發表日期</span></div>
-  <a class="pub-profile" href="https://cn.linkedin.com/in/tengyunchiang" target="_blank" rel="noopener noreferrer"><span class="pub-in" aria-hidden="true">in</span><span><strong>TY Chiang</strong><span data-i18n="pub-profile">領導力、教練與佛學｜LinkedIn 個人頁</span></span><span aria-hidden="true">↗</span></a>
-  <div class="pub-list" aria-label="LinkedIn articles">
-    <article class="pub-row"><time datetime="2026-10-24">2026-10-24</time><div class="pub-body"><h3>Two Rows Faced the Abbot. Neither Stood Lower. 兩序分列住持左右，沒有一序站得比較低。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/two-rows-faced-abbot-neither-stood-lower-ty-chiang-qxnqc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-10-19">2026-10-19</time><div class="pub-body"><h3>You Gave a Date. They Heard a Promise. 你給的是日期，他們聽到的是承諾。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/you-gave-date-heard-promise-%E4%BD%A0%E7%B5%A6%E7%9A%84%E6%98%AF%E6%97%A5%E6%9C%9F%E4%BB%96%E5%80%91%E8%81%BD%E5%88%B0%E7%9A%84%E6%98%AF%E6%89%BF%E8%AB%BE-ty-chiang-nch6c" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-10-14">2026-10-14</time><div class="pub-body"><h3>The Vinaya Had No Copy in the North. It Had Reciters. 北天竺沒有律本，只有誦者。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/vinaya-had-copy-north-reciters-%E5%8C%97%E5%A4%A9%E7%AB%BA%E6%B2%92%E6%9C%89%E5%BE%8B%E6%9C%AC%E5%8F%AA%E6%9C%89%E8%AA%A6%E8%80%85-ty-chiang-irdvc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-10-09">2026-10-09</time><div class="pub-body"><h3>The Mistake Is Already Gone. The Hand Holding It Is Still There. 錯早已過去，抓著它的手還在。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/mistake-already-gone-hand-holding-still-%E9%8C%AF%E6%97%A9%E5%B7%B2%E9%81%8E%E5%8E%BB%E6%8A%93%E8%91%97%E5%AE%83%E7%9A%84%E6%89%8B%E9%82%84%E5%9C%A8-ty-chiang-kxsgc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-  </div>
-  <details class="linkedin-archive"><summary data-i18n="linkedin-archive">較早文章（48 篇）</summary>
-    <div class="pub-list">
-    <article class="pub-row"><time datetime="2026-10-04">2026-10-04</time><div class="pub-body"><h3>Repent the Act. Leave the Self Alone. 懺錯，不懺我。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/repent-act-leave-self-alone-%E6%87%BA%E9%8C%AF%E4%B8%8D%E6%87%BA%E6%88%91-ty-chiang-2wk4c" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-10-01">2026-10-01</time><div class="pub-body"><h3>Integrity Has Two Roots. Authentic Leadership Named Only One. 真誠有兩個根。真誠領導只講了一個。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/integrity-has-two-roots-authentic-leadership-named-only-ty-chiang-aya3c" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-09-27">2026-09-27</time><div class="pub-body"><h3>Every Reaction Plants the Next One. 每一次反應，都在種下一次。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/every-reaction-plants-next-one-%E6%AF%8F%E4%B8%80%E6%AC%A1%E5%8F%8D%E6%87%89%E9%83%BD%E5%9C%A8%E7%A8%AE%E4%B8%8B%E4%B8%80%E6%AC%A1-ty-chiang-ibqvc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-08-16">2026-08-16</time><div class="pub-body"><h3>The Buddha Never Entered the Debate. He Replaced the Question. 佛陀沒有進入那場辯論。他換掉了問題。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/buddha-never-entered-debate-he-replaced-question-ty-chiang-gqrpc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-08-08">2026-08-08</time><div class="pub-body"><h3>Situational Leadership Diagnoses the Task. Here It Diagnoses the Person. 情境領導診斷的是任務。在這裡，它診斷的是人。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/situational-leadership-diagnoses-task-here-person-ty-chiang-kajxc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-08-05">2026-08-05</time><div class="pub-body"><h3>Four Characters Get Quoted. The Sentence Has Nine. 被引用的是四個字，整句有九個字.</h3><a class="pub-action" href="https://www.linkedin.com/pulse/four-characters-get-quoted-sentence-has-nine-ty-chiang-6ae4c" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-08-01">2026-08-01</time><div class="pub-body"><h3>The Idea Made It Upstairs. The Name Didn't. 主意上去了，名字沒有</h3><a class="pub-action" href="https://www.linkedin.com/pulse/idea-made-upstairs-name-didnt-%E4%B8%BB%E6%84%8F%E4%B8%8A%E5%8E%BB%E4%BA%86%E5%90%8D%E5%AD%97%E6%B2%92%E6%9C%89-ty-chiang-tlurc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-07-28">2026-07-28</time><div class="pub-body"><h3>Every Executive Knows the Five Modes. Almost None Can Tell You Where They Were Standing When They Chose. 每個高管都背得出五種衝突模式。 做選擇的那一刻,你站在哪裡。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/every-executive-knows-five-modes-almost-none-can-tell-ty-chiang-6zdoc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-07-25">2026-07-25</time><div class="pub-body"><h3>What No Manual Can Hold. 手冊裝不下的那一部分。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/what-manual-can-hold-%E6%89%8B%E5%86%8A%E8%A3%9D%E4%B8%8D%E4%B8%8B%E7%9A%84%E9%82%A3%E4%B8%80%E9%83%A8%E5%88%86-ty-chiang-1o1rc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-07-21">2026-07-21</time><div class="pub-body"><h3>One Rulebook, Four Cultures: How a Monastery Out-Governs Most Corporations. 一部清規，四種文化：叢林如何治理得比多數企業更好</h3><a class="pub-action" href="https://www.linkedin.com/pulse/one-rulebook-four-cultures-how-monastery-out-governs-most-ty-chiang-qiycc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-07-18">2026-07-18</time><div class="pub-body"><h3>The Real Work of GROW Happens When No One Is Watching GROW 真正的功夫，發生在沒人看著的那段空白</h3><a class="pub-action" href="https://www.linkedin.com/pulse/real-work-grow-happens-when-one-watching-ty-chiang-6sztc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-07-15">2026-07-15</time><div class="pub-body"><h3>Difficult Conversations. 不是難對話，是不講清就更難。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/difficult-conversations-%E4%B8%8D%E6%98%AF%E9%9B%A3%E5%B0%8D%E8%A9%B1%E6%98%AF%E4%B8%8D%E8%AC%9B%E6%B8%85%E5%B0%B1%E6%9B%B4%E9%9B%A3-ty-chiang-buwbc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-07-10">2026-07-10</time><div class="pub-body"><h3>Authority That Never Needed a Boss. 四個職位，四種權力，沒有誰管誰。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/authority-never-needed-boss-%E5%9B%9B%E5%80%8B%E8%81%B7%E4%BD%8D%E5%9B%9B%E7%A8%AE%E6%AC%8A%E5%8A%9B%E6%B2%92%E6%9C%89%E8%AA%B0%E7%AE%A1%E8%AA%B0-ty-chiang-ezglc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-07-07">2026-07-07</time><div class="pub-body"><h3>He Came to Prepare His Exit. He Left Deciding to Return. 他來，是為了準備退場。離開時，他決定回到現場。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/he-came-prepare-his-exit-left-deciding-return-ty-chiang-oz5uc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-07-03">2026-07-03</time><div class="pub-body"><h3>The Burden Has Many Names. Stress Is Only the Coarsest One.負荷有很多名字。「壓力」只是最粗的那一個。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/burden-has-many-names-stress-only-coarsest-ty-chiang-ffe7c" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-06-30">2026-06-30</time><div class="pub-body"><h3>The Root of a Coach. 教練的根</h3><a class="pub-action" href="https://www.linkedin.com/pulse/root-coach-%E6%95%99%E7%B7%B4%E7%9A%84%E6%A0%B9-ty-chiang-4h3qc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-06-26">2026-06-26</time><div class="pub-body"><h3>Presence Is a Noun in English. In the East, It's Two Verbs. 英文裡，臨在是個名詞。在東方，它是兩個動作。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/presence-noun-english-east-its-two-verbs-ty-chiang-durhc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-06-23">2026-06-23</time><div class="pub-body"><h3>The Team Was Reading Him. He Didn't Know the Reading Had a Deadline. 團隊一直在讀他，他卻不知道，這場閱讀有期限。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/team-reading-him-he-didnt-know-had-deadline-ty-chiang-ch1jc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-06-20">2026-06-20</time><div class="pub-body"><h3>The Curve We Borrowed Was Built for the Dying 我們借來的理論原來是面對死亡。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/curve-we-borrowed-built-dying-%E6%88%91%E5%80%91%E5%80%9F%E4%BE%86%E7%9A%84%E7%90%86%E8%AB%96%E5%8E%9F%E4%BE%86%E6%98%AF%E9%9D%A2%E5%B0%8D%E6%AD%BB%E4%BA%A1-ty-chiang-jvgkc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-06-17">2026-06-17</time><div class="pub-body"><h3>Secure Base Leadership Travels to Shanghai. The Word Arrives. The Concept Doesn't. 安全堡壘領導力來到上海。詞到了，概念沒到。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/secure-base-leadership-travels-shanghai-word-arrives-concept-chiang-57b0c" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-06-13">2026-06-13</time><div class="pub-body"><h3>Western Conflict Training Starts With Your Style. We Start by Naming the Dispute. 西方教衝突管理，第一步看風格。我們這一脈，第一步辨諍。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/western-conflict-training-starts-your-style-we-start-naming-ty-chiang-r5wgc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-06-10">2026-06-10</time><div class="pub-body"><h3>Feedback Was Never a Neutral Act Here Feedback 在中華區從來不是中性動作</h3><a class="pub-action" href="https://www.linkedin.com/pulse/feedback-never-neutral-act-here-%E5%9C%A8%E4%B8%AD%E8%8F%AF%E5%8D%80%E5%BE%9E%E4%BE%86%E4%B8%8D%E6%98%AF%E4%B8%AD%E6%80%A7%E5%8B%95%E4%BD%9C-ty-chiang-t80gc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-06-05">2026-06-05</time><div class="pub-body"><h3>Self-Awareness Has Two Layers. Yogācāra Mapped Eight. 自我覺察只有兩層。唯識畫了八層。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/self-awareness-has-two-layers-yog%C4%81c%C4%81ra-mapped-eight-ty-chiang-jdawc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-06-02">2026-06-02</time><div class="pub-body"><h3>They Asked How Tightly to Hold On. That Was Already the Wrong Question. 他們問該抓多緊。這問題本身就問錯了</h3><a class="pub-action" href="https://www.linkedin.com/pulse/asked-how-tightly-hold-already-wrong-question-ty-chiang-3bcgc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-05-29">2026-05-29</time><div class="pub-body"><h3>Coach. A Word I Assumed They Already Knew. Coach。一個我以為他們早就懂的詞。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/coach-word-i-assumed-already-knew-coach%E4%B8%80%E5%80%8B%E6%88%91%E4%BB%A5%E7%82%BA%E4%BB%96%E5%80%91%E6%97%A9%E5%B0%B1%E6%87%82%E7%9A%84%E8%A9%9E-ty-chiang-sngsc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-05-26">2026-05-26</time><div class="pub-body"><h3>He Scored High on Self-Awareness. He Still Couldn't Stop Himself. 他自我覺察測得高分，還是攔不住自己</h3><a class="pub-action" href="https://www.linkedin.com/pulse/he-scored-high-self-awareness-still-couldnt-stop-himself-ty-chiang-wnakc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-05-23">2026-05-23</time><div class="pub-body"><h3>I Stopped Reminding Myself to Be Present. The Presence Was Already There. 我不再提醒自己要臨在。臨在已經在那裡。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/i-stopped-reminding-myself-present-presence-already-ty-chiang-klntc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-05-16">2026-05-16</time><div class="pub-body"><h3>ICF Changed Two Words. The Coach's Role Quietly Moved. ICF 改了兩個字。教練的角色悄悄動了。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/icf-changed-two-words-coachs-role-quietly-moved-ty-chiang-3sajc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-05-12">2026-05-12</time><div class="pub-body"><h3>The Chairman Saw It Coming. His Top Twenty Hadn't. 董事長已經看見了。他的二十位高管還沒。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/chairman-saw-coming-his-top-twenty-hadnt-ty-chiang-tarjc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-05-08">2026-05-08</time><div class="pub-body"><h3>Two HR Heads Pulled Me Aside Mid-Session. I Didn't Adjust. 兩位 HR Heads 在中場把我拉到一邊，我沒有調整。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/two-hr-heads-pulled-me-aside-mid-session-i-didnt-adjust-ty-chiang-gwggc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-05-05">2026-05-05</time><div class="pub-body"><h3>We All Saw It. None of Us Could Fix It Alone. 我們都看見了。沒有人可以一個人把它修好。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/we-all-saw-none-us-could-fix-alone-%E6%88%91%E5%80%91%E9%83%BD%E7%9C%8B%E8%A6%8B%E4%BA%86%E6%B2%92%E6%9C%89%E4%BA%BA%E5%8F%AF%E4%BB%A5%E4%B8%80%E5%80%8B%E4%BA%BA%E6%8A%8A%E5%AE%83%E4%BF%AE%E5%A5%BD-ty-chiang-iadtc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-05-01">2026-05-01</time><div class="pub-body"><h3>Two Years Later, He Wrote Back. I'd Stopped Waiting for It. 兩年後他回信了，我已適應結果無關緊。</h3><a class="pub-action" href="https://www.linkedin.com/pulse/two-years-later-he-wrote-back-id-stopped-waiting-ty-chiang-wfuyc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-04-22">2026-04-22</time><div class="pub-body"><h3>He Kept Coming Back. I Still Don't Know Why.</h3><a class="pub-action" href="https://www.linkedin.com/pulse/he-kept-coming-back-i-still-dont-know-why-ty-chiang-oqemc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-04-17">2026-04-17</time><div class="pub-body"><h3>He Kept Talking. I Kept Quiet. That's When It Happened.</h3><a class="pub-action" href="https://www.linkedin.com/pulse/he-kept-talking-i-quiet-thats-when-happened-ty-chiang-xyt9c" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-04-14">2026-04-14</time><div class="pub-body"><h3>He Said Three Minutes. I Had Five Seconds.</h3><a class="pub-action" href="https://www.linkedin.com/pulse/he-said-three-minutes-i-had-five-seconds-ty-chiang-jhyac" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-04-11">2026-04-11</time><div class="pub-body"><h3>She Said She Didn't Want to Jump Out. She Wanted to Make It Bigger.</h3><a class="pub-action" href="https://www.linkedin.com/pulse/she-said-didnt-want-jump-out-wanted-make-bigger-ty-chiang-krx4c" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-04-08">2026-04-08</time><div class="pub-body"><h3>They Said the German Team Was Inefficient. Then I Asked How the Meetings Were Run.</h3><a class="pub-action" href="https://www.linkedin.com/pulse/said-german-team-inefficient-i-asked-how-meetings-were-ty-chiang-e7lrc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-04-04">2026-04-04</time><div class="pub-body"><h3>Before Coaching, There's Groundwork. Most Organizations Skip It.</h3><a class="pub-action" href="https://www.linkedin.com/pulse/before-coaching-theres-groundwork-most-organizations-skip-ty-chiang-agyhc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-03-31">2026-03-31</time><div class="pub-body"><h3>I Thought I'd Learned Not to Judge. Then I Learned What Judgment Actually Is.</h3><a class="pub-action" href="https://www.linkedin.com/pulse/i-thought-id-learned-judge-what-judgment-actually-ty-chiang-ghj1c" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-03-27">2026-03-27</time><div class="pub-body"><h3>They Didn't Start With Coaching. That's Why It Worked.</h3><a class="pub-action" href="https://www.linkedin.com/pulse/didnt-start-coaching-thats-why-worked-ty-chiang-veyfc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-03-24">2026-03-24</time><div class="pub-body"><h3>My Client Said He'd Already Asked ChatGPT. I Said: &quot;Did It Help?&quot;</h3><a class="pub-action" href="https://www.linkedin.com/pulse/my-client-said-hed-already-asked-chatgpt-i-did-help-ty-chiang-hhewc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-03-20">2026-03-20</time><div class="pub-body"><h3>I Asked Him to Be Honest with Himself. Then I Heard My Own Question.</h3><a class="pub-action" href="https://www.linkedin.com/pulse/i-asked-him-honest-himself-heard-my-own-question-ty-chiang-olcec" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-03-18">2026-03-18</time><div class="pub-body"><h3>The Coach Serves the Coachee. But That's Not the Whole Job.</h3><a class="pub-action" href="https://www.linkedin.com/pulse/coach-serves-coachee-thats-whole-job-ty-chiang-chi1c" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-03-14">2026-03-14</time><div class="pub-body"><h3>He Didn't Admire His Boss. Then He Realized Why.</h3><a class="pub-action" href="https://www.linkedin.com/pulse/he-didnt-admire-his-boss-realized-why-ty-chiang-rrw3c" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-03-10">2026-03-10</time><div class="pub-body"><h3>Alibaba Lost a Leader. Most Companies Don't See It Coming.</h3><a class="pub-action" href="https://www.linkedin.com/pulse/alibaba-lost-leader-most-companies-dont-see-coming-ty-chiang-2yxic" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-03-07">2026-03-07</time><div class="pub-body"><h3>When I Forget I Have a Model</h3><a class="pub-action" href="https://www.linkedin.com/pulse/when-i-forget-have-model-ty-chiang-3ocrc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2026-03-04">2026-03-04</time><div class="pub-body"><h3>When Leaders Finally Hear Themselves — 當領導者第一次聽見自己</h3><a class="pub-action" href="https://www.linkedin.com/pulse/when-leaders-finally-hear-themselves-%E7%95%B6%E9%A0%98%E5%B0%8E%E8%80%85%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%81%BD%E8%A6%8B%E8%87%AA%E5%B7%B1-ty-chiang-egzrc" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2021-08-22">2021-08-22</time><div class="pub-body"><h3>ICF国际专业教练职能标准</h3><a class="pub-action" href="https://www.linkedin.com/pulse/icf%E5%9B%BD%E9%99%85%E4%B8%93%E4%B8%9A%E6%95%99%E7%BB%83%E8%81%8C%E8%83%BD%E6%A0%87%E5%87%86-ty-chiang" target="_blank" rel="noopener noreferrer" data-i18n="pub-read">閱讀原文 ↗</a></div></article>
-    </div>
-  </details>
-  <a class="view-more" href="https://cn.linkedin.com/in/tengyunchiang" target="_blank" rel="noopener noreferrer" data-i18n="pub-more">前往 LinkedIn 個人頁瀏覽更多文章 →</a>
-</section>
-
-<section id="publications">
-  <div class="sec-hdr"><h2 class="sec-title" data-i18n="nav-publications">學術研究成果</h2><span class="sec-count" data-i18n="pub-verified">已核實公開紀錄</span></div>
-  <div class="pub-list" aria-label="Academic research">
-    <article class="pub-row"><time datetime="2026-06-17">2026-06-17</time><div class="pub-body"><span class="pub-type" data-i18n="pub-type0">研討會發表</span><h3>《增修教苑清規》的制度編修網絡</h3><p>2026 佛光大學佛學論文發表會｜姜登雲（公開報導所載研究主題，非正式論文題名）</p><a class="pub-action" href="https://buddhist.fgu.edu.tw/zh_tw/News/2026%E4%BD%9B%E5%85%89%E5%A4%A7%E5%AD%B8%E4%BD%9B%E5%AD%B8%E8%AB%96%E6%96%87%E7%99%BC%E8%A1%A8%E6%9C%83%E5%9C%93%E6%BB%BF%E8%88%89%E8%A1%8C%C2%A0-%E5%B1%95%E7%8F%BE%E4%BD%9B%E6%95%99%E5%AD%B8%E5%A4%9A%E5%85%83%E8%A6%96%E9%87%8E-98533381" target="_blank" rel="noopener noreferrer" data-i18n="pub-source0">發表會報導 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2024-08-31">2024-08-31 – 09-01</time><div class="pub-body"><span class="pub-type" data-i18n="pub-type1">會議研究計畫</span><h3>《增修教苑清規》的形成脈絡及其對天台宗的影響</h3><p>第三屆漢傳佛教青年學者論壇｜會議手冊，頁52（研究主題描述，非正式論文題名）</p><a class="pub-action" href="https://www.chibs.edu.tw/_i/assets/upload/files/2024%E9%9D%92%E5%B9%B4%E5%AD%B8%E8%80%85%E8%AB%96%E5%A3%87%E6%9C%83%E8%AD%B0%E6%89%8B%E5%86%8A%281%29.pdf#page=55" target="_blank" rel="noopener noreferrer" data-i18n="pub-source1">會議手冊 ↗</a></div></article>
-    <article class="pub-row"><time datetime="2024-06-01">2024-06-01</time><div class="pub-body"><span class="pub-type" data-i18n="pub-type2">共同編寫著作</span><h3>《宜蘭縣佛寺志》第二集</h3><p>闞正宗主編；姜登雲等編寫｜佛光文化｜ISBN 9789574577705</p><a class="pub-action" href="https://www.fgsbooks.com.tw/product/521" target="_blank" rel="noopener noreferrer" data-i18n="pub-source2">出版社資訊 ↗</a></div></article>
-  </div>
-  <p class="pub-footer" data-i18n="pub-disclaimer">目前僅列可查證的公開發表與出版紀錄；未經確認的全文、未發表稿件不公開。</p>
-</section>
-
-<section id="videos">
-  <div class="sec-hdr"><h2 class="sec-title" data-i18n="sec-videos">短視頻</h2><span class="sec-count" id="vid-label">共 130 部</span></div>
-  <p style="font-size:11px;color:var(--sage);font-family:var(--sans);margin:-14px 0 18px;letter-spacing:.05em" data-i18n="vid-series">🎬 系列：漢傳佛教史｜唯識系列｜寺院與石窟｜印度佛教發展史</p>
-<div class="platform-block" id="youtube-videos"><h3 class="club-name" data-i18n="youtube-highlights">YouTube｜佛學影片精選</h3><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.youtube.com/watch?v=TLkvuOOsgR0" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-12-20 · YouTube</span><br>唯識：不是「世界只在我心裡」｜30天讀懂唯識 D01 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.youtube.com/watch?v=2p9ZY4-QDJA" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-12-19 · YouTube</span><br>一念物理學：佛教如何把「因果」拆成精密的六因系統？｜印度佛教史 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.youtube.com/watch?v=UB4I6h38SBw" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-12-19 · YouTube</span><br>唯識到底是什麼？從彌勒到玄奘，瑜伽行派的四百年譜系｜30天讀懂唯識 D00 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.youtube.com/watch?v=JulFSvyq2CI" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-02-17 · YouTube</span><br>古佛洞高峰寺 ↗</a><a class="hist-item" style="margin:10px 0;padding:12px" href="https://www.youtube.com/playlist?list=PLPQEtkFtZTiM" target="_blank" rel="noopener noreferrer" data-i18n="youtube-playlist">唯識思想｜完整播放清單 →</a><a href="https://www.youtube.com/channel/UCgW1MX14TboPAfY0lKBLNFg" target="_blank" rel="noopener noreferrer" class="view-more" data-i18n="youtube-channel">前往 TY Chiang 的 YouTube 頻道 →</a></div><div class="platform-block" id="wechat-videos"><h3 class="club-name" data-i18n="wechat-highlights">微信視頻號精選</h3><div id="channel-catalog"></div><div id="video-grid-dynamic"></div>
-  <div style="margin-top:14px;padding:14px;background:rgba(107,124,90,.08);border-left:3px solid var(--sage)">
-    <p style="font-size:11px;color:#514d43;font-family:var(--sans);line-height:1.8" data-i18n="video-note">💡 視頻號連結只能在微信App內打開。請在手機微信搜尋「金仙羊豆」或掃描下方二維碼，直接在視頻號觀看。</p>
-    <button type="button" onclick="showWcPopup()" class="view-more" style="width:100%;background:transparent;cursor:pointer" data-i18n="scan-watch">掃碼觀看</button>
-  </div>
-</div><div class="platform-block" id="bilibili-videos"><h3 class="club-name" data-i18n="bilibili-title">B站｜佛學影片</h3><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1JkUYzYE2Q/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-12-21 · Bilibili</span><br>十二支缘起如何解释生命的形成？从早期佛教到阿毘达磨的胎生学 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1imUYzFEkC/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-12-20 · Bilibili</span><br>「业力」的五种结果：阿毘达磨如何把「因果」拆成精密的五果九果体系？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1NKwrz7EdH/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-04-12 · Bilibili</span><br>佛教的「底层架构」大重写：无着与世亲如何用一套「唯识系统」拯救了大乘？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1MkwrzXEp4/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-04-08 · Bilibili</span><br>佛教2.0突围战：大乘佛教如何用「空性」破局，又用「类似灵魂」的模块救火？ ↗</a><details style="margin:12px 0"><summary style="cursor:pointer;color:var(--gold);font-size:14px;padding:8px 0" data-i18n="bili-more">查看其餘 10 部影片</summary><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1RbwrzhEVz/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-04-03 · Bilibili</span><br>佛教的「流量密码」：咒术如何从被封杀的「外挂」变成成佛的「核心算法」？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1ppwizcESq/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-31 · Bilibili</span><br>真正的「元宇宙」架构：佛教如何用三界、六道、劫数搭建一套完整宇宙论？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV197wvzyE4C/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-27 · Bilibili</span><br>佛教的「版本迭代」史：四次结集如何塑造你读到的经典 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1PzwvzhErD/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-24 · Bilibili</span><br>佛陀灭度后的「诸神之战」：阿毘达磨到底在干什么？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1Xpwvz3Euw/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-21 · Bilibili</span><br>六道轮回：其实是少数派报告 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1bywaz8EqM/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-18 · Bilibili</span><br>「名相车祸」：破解两套「四种缘起」 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV15jwZzyEUt/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-18 · Bilibili</span><br>「劫」到底是什么？佛教宇宙观里「成住坏空」的时间架构，比NASA还早两千五百年 ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1jEPKzuEBB/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-04 · Bilibili</span><br>【硬核科普】佛经已经够多了，为什么还要有「阿毘达磨」？这本「佛教百科全书」到底在讲什么？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV1nDPKz7EPD/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-04 · Bilibili</span><br>一念物理学：佛教如何把「因果」从哲学概念变成精密的六因系统？ ↗</a><a class="hist-item" style="margin:6px 0;padding:12px;line-height:1.7" href="https://www.bilibili.com/video/BV13sPPz4EAi/" target="_blank" rel="noopener noreferrer"><span style="color:var(--sage);font-size:11px">2026-03-04 · Bilibili</span><br>佛经里明明没有「十八层地狱」？从八热八寒到民间再造的千年演变 ↗</a></details><a href="https://space.bilibili.com/1749988213" target="_blank" rel="noopener noreferrer" class="view-more" data-i18n="bilibili-channel">前往金仙羊豆 B站主頁 →</a></div>
-</section>
-
-<section id="articles">
-  <div class="sec-hdr"><h2 class="sec-title" data-i18n="wechat-article-title">微信公眾號｜原創文章</h2><span class="sec-count" id="art-label">共 49 篇</span></div>
-<div id="article-list-dynamic"></div>
-  <a href="#official-account" class="view-more" data-i18n="view-all-articles">掃碼關注微信公眾號，閱讀更多文章 →</a>
-</section>
-
-
-
-
-<section id="fieldwork">
-  <div class="sec-hdr"><h2 class="sec-title" data-i18n="nav-fieldwork">佛教田野地圖</h2><span class="sec-count">2014–2026 · 已到訪 329 處</span></div>
-  <p class="fw-intro" data-i18n="fw-intro">從佛教寺院、石窟石刻到博物館與文化遺址，探索歷年田野考察的地理分布。點選地區、拖曳地圖、使用＋／−縮放或搜尋地名，即可查看個別地點。</p>
-  <div class="fw-regions" aria-label="按地區瀏覽">
-    <button type="button" data-fw-region="中國大陸"><strong>278</strong><span>中國大陸</span></button>
-    <button type="button" data-fw-region="台灣"><strong>7</strong><span>台灣</span></button>
-    <button type="button" data-fw-region="日本"><strong>38</strong><span>日本</span></button>
-    <button type="button" data-fw-region="泰國"><strong>6</strong><span>泰國</span></button>
-  </div>
-  <div class="fw-plan-banner"><div><strong>新疆佛教田野計畫 · 2027 年春季（4–5 月暫定）</strong><p>尚未到訪。23 組研究地點（22 組已標示約略位置，1 組座標待核）。不計入已到訪統計。</p></div><button id="fw-plan-button" type="button">查看新疆田野計畫 →</button></div>
-  <div class="fw-controls">
-    <label><span data-i18n="fw-search">搜尋寺院或地名</span><input id="fw-search" type="search" placeholder="例：京都、五臺山、靈隱寺"></label>
-    <label><span data-i18n="fw-region">地區</span><select id="fw-region"><option value="all">全部地區</option><option>中國大陸</option><option>台灣</option><option>日本</option><option>泰國</option></select></label>
-    <label><span data-i18n="fw-category">分類</span><select id="fw-category"><option value="core">寺院與石窟石刻</option><option value="all">全部地點</option><option>寺院</option><option>石窟石刻</option><option>博物館</option><option value="other">其他文化遺址</option></select></label>
-    <label><span>考察狀態</span><select id="fw-status"><option value="visited">已到訪</option><option value="planned">計畫中</option><option value="all">全部狀態</option></select></label>
-  </div>
-  <div class="fw-map-toolbar"><strong>東亞與絲綢之路｜真實地貌</strong><div class="fw-base-controls" role="group" aria-label="底圖類型"><button type="button" data-fw-base="terrain" aria-pressed="true">地形全覽</button><button type="button" data-fw-base="satellite" aria-pressed="false">衛星全覽</button><button type="button" data-fw-base="detail" aria-pressed="false">詳細地圖</button></div></div>
-  <div id="fw-map" class="fw-map" tabindex="0" role="region" aria-label="佛教田野互動地圖，可使用方向鍵、加號及減號操作">
-    <canvas id="fw-canvas" aria-hidden="true"></canvas><div id="fw-pins" class="fw-pins"></div><div class="fw-north" aria-label="指北方向">N<span>↑</span></div><div class="fw-scale-box"><span id="fw-scale"></span></div><div id="fw-tile-credit" class="fw-tile-credit" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">回報地圖問題</a></div>
-    <div class="fw-zoom"><button id="fw-plus" type="button" aria-label="放大">＋</button><button id="fw-minus" type="button" aria-label="縮小">−</button><button id="fw-reset" type="button" aria-label="重設視野">全覽</button></div>
-  </div>
-  <p id="fw-tile-status" class="fw-tile-status" role="status" aria-live="polite">放大時自動切換詳細地圖</p><div class="fw-legend"><span><i style="--c:#987720"></i>寺院</span><span><i style="--c:#8b4513"></i>石窟石刻</span><span><i style="--c:#47745d"></i>博物館</span><span><i style="--c:#778180"></i>其他</span><span><i style="--c:#426d91"></i>計畫中（藍色）</span><span class="fw-credit">底圖：<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth II</a>、<a href="https://www.earthdata.nasa.gov/gibs" target="_blank" rel="noopener noreferrer">NASA Blue Marble</a>（地貌概覽）</span></div>
-  <div id="fw-detail" aria-live="polite">地圖載入中；若無法顯示，請重新整理頁面。</div>
-  <div class="fw-index-head"><h3 data-i18n="fw-index">田野地點索引</h3><span id="fw-count" aria-live="polite"></span></div>
-  <p class="fw-index-help">依中國大陸、台灣、日本、泰國及新疆田野計畫分組，展開地區後可按省市瀏覽個別寺院與遺址。</p><div id="fw-list" class="fw-list"></div>
-  <button id="fw-more" type="button" hidden>顯示更多</button>
-  <p class="fw-note">資料：TY 田野考察紀錄（截至 2026 年 11 月，339 筆到訪紀錄整合為 329 處地點）；新疆研究地點另列為 2027 年春季（4–5 月暫定）計畫，不列入考察成果；座標來源包括公開地理資料及文化遺產資料，為約略位置，不作導航用途。</p>
-  <noscript><p>請開啟 JavaScript 以使用田野地圖及索引。</p></noscript>
-</section>
-
-
-
-<section id="materials">
-  <div class="sec-hdr"><h2 class="sec-title" data-i18n="sec-materials">學習材料下載</h2><span class="sec-count" data-i18n="materials-sub">百度網盤</span></div>
-  <div class="mat-grid">
-    <a href="https://pan.baidu.com/s/5sbYXQ9THKGDTMfIGf2i6Ww" target="_blank" rel="noopener noreferrer" class="mat-card">
-      <span class="mat-icon">📂</span><div><p class="mat-title" data-i18n="mat1">印度佛教史讀書會</p><p class="mat-meta" data-i18n="mat1-meta">閱讀材料｜討論問題｜會後短文</p><p class="ext-note">↗ 百度網盤（境內外可用）</p></div>
-    </a>
-    <a href="https://pan.baidu.com/s/1gBwBD3OwlKj3VOlU856JCg?pwd=1111" target="_blank" rel="noopener noreferrer" class="mat-card">
-      <span class="mat-icon">📖</span><div><p class="mat-title" data-i18n="mat2">維摩詰經解經班</p><p class="mat-meta" data-i18n="mat2-meta">閱讀材料｜會次記錄</p><p class="ext-note">↗ 百度網盤（境內外可用）・提取碼 1111</p></div>
-    </a>
-    <a href="https://pan.baidu.com/s/5sbYXQ9THKGDTMfIGf2i6Ww" target="_blank" rel="noopener noreferrer" class="mat-card">
-      <span class="mat-icon">📝</span><div><p class="mat-title" data-i18n="mat3">讀書會短文合集</p><p class="mat-meta" data-i18n="mat3-meta">歷期生成短文｜PDF格式</p><p class="ext-note">↗ 百度網盤（境內外可用）</p></div>
-    </a>
-    <a href="https://pan.baidu.com/s/5sbYXQ9THKGDTMfIGf2i6Ww" target="_blank" rel="noopener noreferrer" class="mat-card">
-      <span class="mat-icon">📚</span><div><p class="mat-title" data-i18n="mat4">推薦書單</p><p class="mat-meta" data-i18n="mat4-meta">印度佛教史・般若思想・佛教發展史</p><p class="ext-note">↗ 百度網盤（境內外可用）</p></div>
-    </a>
-    <a href="https://cbetaonline.dila.edu.tw" target="_blank" rel="noopener noreferrer" class="mat-card"><span class="mat-icon">藏</span><div><p class="mat-title" data-i18n="research-title">原典與典籍檢索</p><p class="mat-meta" data-i18n="research-desc">《大智度論》T1509｜CBETA 線上閱讀</p><p class="ext-note">↗ CBETA · T1509</p></div></a>
-  </div>
-</section>
-
-<section id="resources">
-  <div class="sec-hdr"><h2 class="sec-title" data-i18n="sec-resources">推薦學習資源</h2><span class="sec-count" data-i18n="resources-sub">精選外部連結</span></div>
-  <div class="res-grid">
-    <div class="res-card-expand" id="bili-card">
-      <div class="res-card-hdr" onclick="toggleBili()">
-        <div class="res-icon">B</div>
-        <div style="flex:1"><p class="res-name" data-i18n="res1">B站｜佛學精選視頻</p><p class="res-desc" data-i18n="res1-desc">優質佛學課程與講座合集</p><span class="ext-tag">↗ bilibili.com（境內外可用）</span></div>
-        <span class="expand-arrow" id="bili-arrow">▼</span>
-      </div>
-      <div class="hist-sub" id="bili-sub" style="display:none">
-        <a href="https://search.bilibili.com/all?keyword=宽谦法师+印度佛教思想史" target="_blank" rel="noopener noreferrer" class="hist-item">📺 印度佛教思想史（宽谦法師）</a>
-        <a href="https://www.bilibili.com/video/BV1zFm7BAEN5/" target="_blank" rel="noopener noreferrer" class="hist-item">📺 中国佛教史（复旦公开课）</a>
-        <a href="https://search.bilibili.com/all?keyword=藏传佛教简史+佛教的兴起" target="_blank" rel="noopener noreferrer" class="hist-item">📺 藏传佛教简史</a>
-        <a href="https://search.bilibili.com/all?keyword=蘭爸爸说故事+日本佛教史" target="_blank" rel="noopener noreferrer" class="hist-item">📺 日本佛教史（蘭爸爸说故事）</a>
-      </div>
-    </div>
-    <a href="https://cbetaonline.dila.edu.tw" target="_blank" rel="noopener noreferrer" class="res-card">
-      <div class="res-icon">藏</div><div><p class="res-name" data-i18n="res2">CBETA 漢文佛典</p><p class="res-desc" data-i18n="res2-desc">中華電子佛典協會線上查經</p><span class="ext-tag">↗ cbetaonline.dila.edu.tw</span></div>
-    </a>
-    <div class="res-card-expand" id="art-card">
-      <div class="res-card-hdr" onclick="toggleArt()">
-        <div class="res-icon">🎨</div>
-        <div style="flex:1"><p class="res-name" data-i18n="res3">佛教藝術</p><p class="res-desc" data-i18n="res3-desc">佛像・寺院・石窟石刻・梵文古跡</p><span class="ext-tag">精選圖像與影音連結</span></div>
-        <span class="expand-arrow" id="art-arrow">▼</span>
-      </div>
-      <div class="hist-sub" id="art-sub" style="display:none">
-        <a href="#" class="hist-item hist-pending">🏛️ 佛像 <span style="font-size:9px;color:var(--sage)">（連結待更新）</span></a>
-        <a href="#" class="hist-item hist-pending">⛩️ 寺院 <span style="font-size:9px;color:var(--sage)">（連結待更新）</span></a>
-        <a href="#" class="hist-item hist-pending">🪨 石窟・石刻 <span style="font-size:9px;color:var(--sage)">（連結待更新）</span></a>
-        <a href="#" class="hist-item hist-pending">📜 梵文古跡 <span style="font-size:9px;color:var(--sage)">（連結待更新）</span></a>
-      </div>
-    </div>
-    <div class="res-card-expand" id="hist-card">
-      <div class="res-card-hdr" onclick="toggleHist()">
-        <div class="res-icon">史</div>
-        <div style="flex:1"><p class="res-name" data-i18n="res4">佛教史學習資源</p><p class="res-desc" data-i18n="res4-desc">四大傳承佛教史課程精選</p><span class="ext-tag">↗ YouTube</span></div>
-        <span class="expand-arrow" id="hist-arrow">▼</span>
-      </div>
-      <div class="hist-sub" id="hist-sub" style="display:none">
-        <a href="https://www.youtube.com/playlist?list=PLf0HGAARBa2Cb8q27OK5hbW5ibd6XYtMI" target="_blank" rel="noopener noreferrer" class="hist-item">📖 印度佛教發展史</a>
-        <a href="https://youtube.com/playlist?list=PL5Q-zzXiZf9RJgxWrGAovDaG71EpuCJpM" target="_blank" rel="noopener noreferrer" class="hist-item">📖 漢傳佛教史</a>
-        <a href="https://youtu.be/zxLI4Ba4ZzA?si=b571eqp97u5RhCkY" target="_blank" rel="noopener noreferrer" class="hist-item">📖 藏傳佛教史</a>
-        <a href="https://youtu.be/8hfePOCIGug?si=JAQrQZy-9svgILrx" target="_blank" rel="noopener noreferrer" class="hist-item">📖 日本佛教史</a>
-        
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="about-me" style="background:var(--paper-warm);padding:60px 0;border-top:1px solid rgba(26,18,9,.08)">
-  <div style="max-width:780px;margin:0 auto;padding:0 24px">
-
-    <!-- Section header -->
-    <div class="sec-hdr" style="margin-bottom:36px">
-      <h2 class="sec-title" data-i18n="sec-about">關於主理人</h2>
-    </div>
-
-    <!-- Two-column: bio + video -->
-    <div class="bio-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
-
-      <!-- Bio text -->
-      <div>
-        <h3 style="font-family:var(--serif);font-size:18px;color:var(--ink);margin-bottom:4px">姜登雲 TY Chiang</h3>
-        <p style="font-size:11px;color:var(--gold);letter-spacing:.15em;margin-bottom:20px">佛學研究生・領導力教練・組織文化顧問</p>
-        <div style="font-size:13px;line-height:1.9;color:var(--ink-light)">
-          <p style="margin-bottom:14px">從安全帽工地到禪堂案桌，我的生命是一場持續的轉化旅程。</p>
-          <p style="margin-bottom:14px">職涯起點是「建設」——土木工程出身，早年在菲律賓、印尼、馬來西亞主持跨國工程項目；後加入喜利得（Hilti）逾十年，從銷售前線轉至大中華區人才發展。我發現，「建設人」遠比「建設樓」更具挑戰，也更有意義。</p>
-          <p style="margin-bottom:14px">2012年創辦道窮企業諮詢，擔任中歐國際工商學院（CEIBS）領導力教練，服務福特汽車、中國銀行等企業高管。然而愈深入教練實踐，愈意識到績效背後有更幽微的力量在運作——那不是工具能觸及的，而是人對生命本身的理解。</p>
-          <p style="margin-bottom:14px">這份追問，把我帶向了佛學。目前於台灣佛光大學從事佛教學研究，系統探究佛教思想與制度的歷史脈絡。我逐漸看見：佛學的緣起觀與管理學的系統思考，在本質上是同一種洞見——萬象皆因緣交織，改變必須從根本動機處著手。</p>
-          <p style="margin-bottom:14px" data-i18n="bio-research">研究方向：漢傳佛教寺院制度、清規與戒律，並關注佛教思想史與佛典詮釋。</p>
-          <p>這也重塑了我的教練哲學：與其直線追求目標，不如「伴隨」客戶辨別行為背後的動因。成長常是「進三步、退兩步」，里程碑不是終點。在喧囂的商業世界裡，我試圖保有一份清明——用文字與讀書會，將晦澀的義理還原成現代人能讀懂的語言。</p>
-        </div>
-      </div>
-
-      <!-- Video column -->
-      <div>
-        <p style="font-size:11px;color:var(--sage);letter-spacing:.12em;margin-bottom:12px">▶ 自我介紹短視頻</p>
-        <!-- YouTube embed - click once to play -->
-        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:4px;border:1px solid rgba(26,18,9,.1)">
-          <iframe
-            src="https://www.youtube.com/embed/54HUarO-y58"
-            style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-            loading="lazy"
-            title="姜登雲自我介紹">
-          </iframe>
-        </div>
-        <!-- YouTube for overseas users -->
-        <div style="margin-top:12px;padding:10px 14px;background:var(--paper);border:1px solid rgba(26,18,9,.08);border-radius:3px;display:flex;align-items:center;justify-content:space-between">
-          <span style="font-size:11px;color:var(--ink-light)">🌐 境外用戶｜YouTube 觀看</span>
-          <a href="https://www.youtube.com/watch?v=54HUarO-y58" target="_blank" rel="noopener noreferrer"
-             style="font-size:10px;color:var(--gold);letter-spacing:.1em;text-decoration:none;border:1px solid var(--gold);padding:3px 10px">
-            ▶ YouTube →
-          </a>
-        </div>
-        <!-- Baidu Pan for China users -->
-        <div style="margin-top:12px;padding:10px 14px;background:var(--paper);border:1px solid rgba(26,18,9,.08);border-radius:3px;display:flex;align-items:center;justify-content:space-between">
-          <span style="font-size:11px;color:var(--ink-light)">🇨🇳 境內用戶｜百度網盤觀看</span>
-          <a href="https://pan.baidu.com/s/1tFKxLURKsga29KhQtalPgg" target="_blank" rel="noopener noreferrer"
-             style="font-size:10px;color:var(--gold);letter-spacing:.1em;text-decoration:none;border:1px solid var(--gold);padding:3px 10px">
-            提取碼 tyeg →
-          </a>
-        </div>
-      </div>
-
-    </div>
+    <a class="home-host-link" data-i18n="home-about-link" href="/about.html">認識主理人 →</a>
   </div>
 </section>
 </main>
-
-<footer id="about">
-  <span class="f-name">金仙羊豆</span>
-  <div class="qr-area" id="official-account">
-    <div class="qr-box">
-      <img src="footer-qr.jpg" alt="微信公眾號二維碼">
-      <span class="qr-lbl" data-i18n="qr-official">微信公眾號</span>
-    </div>
-    <div class="qr-box">
-<img src="video-qr.png?v=d2204056" style="width:180px;display:block;margin:1rem auto" alt="微信視頻號二維碼">      <span class="qr-lbl" data-i18n="qr-video">視頻號</span>
-    </div>
-  </div>
-  <p data-i18n="footer-desc">以文字探問佛法，以讀書會共修學習</p>
-  <p style="margin-top:5px;font-size:12px" data-i18n="footer-vid-id">視頻號ID：sphmcM0Azle92QX</p>
-  <p style="margin-top:4px;font-size:12px">📧 111261008@mail.fgu.edu.tw</p>
-  <p style="margin-top:14px;font-size:12px;opacity:1" data-i18n="footer-clubs">印度佛教史讀書會 ｜ 維摩詰經解經班 ｜ 大智度論共讀</p>
-</footer>
-
-<!-- WeChat popup -->
-<div class="wc-popup" id="wcPopup" onclick="if(event.target===this)this.classList.remove('open')">
-  <div class="wc-box">
-    <h4 data-i18n="wc-title">在微信中觀看</h4>
-    <p data-i18n="wc-desc">視頻號只能在微信App內觀看。<br>請掃描二維碼關注「金仙羊豆」視頻號，或在微信搜尋「金仙羊豆」。</p>
-    <img class="wc-qr" src="video-qr.png?v=d2204056" style="width:180px;display:block;margin:1rem auto" alt="QR Code">
-    <button class="wc-close" onclick="document.getElementById('wcPopup').classList.remove('open')" data-i18n="wc-close">關閉</button>
-  </div>
-</div>
-
-<script>
-// ===== I18N =====
-const LANGS = {
-  'zh-TW':{eyebrow:'佛學讀書會平台',tagline:'以文字探問，以讀書會共修','stat-articles':'原創文章','stat-videos':'短視頻','stat-clubs':'讀書會','stat-followers':'關注者','nav-clubs':'讀書會','nav-articles':'原創文章','nav-videos':'短視頻','nav-materials':'學習材料','nav-resources':'推薦資源','nav-about':'關於','sec-clubs':'讀書會','clubs-count':"3 個讀書會",'club-active':'進行中','club1-name':'印度佛教史讀書會','club1-tag':'第二輪進行中','club1-desc':'2026 年 7 月起進入第二輪，雙週線上共讀平川彰《印度佛教史》，成員輪流領讀。系統梳理從原始佛教到大乘興起的歷史脈絡，探討部派分裂與佛陀觀的演變。',online:'線上進行中','download-materials':'下載本期材料 →','club-upcoming':'即將開辦','club2-name':'維摩詰經解經班','club2-desc':'2026 年 9 月 9 日開辦，雙週一次線上共讀。以鳩摩羅什譯本為底，演培法師《講記》為主要參考；成員認領品目、逐段解經，會後整理白話說明。','club2-note':'📅 雙週一次｜線上形式｜境內外皆可參加',signup:'報名方式：微信視頻號「金仙羊豆」留言即可','signup-qr-note':'掃碼關注視頻號 · 留言報名','vid-series':'🎬 系列：漢傳佛教史｜唯識系列｜寺院與石窟｜印度佛教發展史','sec-about':'關於主理人','sec-articles':'原創文章','view-all-articles':"掃碼關注微信公眾號，閱讀更多文章 →",'sec-videos':'短視頻','video-note':'💡 視頻號連結只能在微信App內打開。請在手機微信搜尋「金仙羊豆」或掃描下方二維碼，直接在視頻號觀看。','sec-materials':'學習材料下載','materials-sub':'百度網盤',mat1:'印度佛教史讀書會','mat1-meta':'閱讀材料｜討論問題｜會後短文',mat2:'維摩詰經解經班','mat2-meta':'閱讀材料｜會次記錄',mat3:'讀書會短文合集','mat3-meta':'歷期生成短文｜PDF格式',mat4:'推薦書單','mat4-meta':'印度佛教史・般若思想・佛教發展史','sec-resources':'推薦學習資源','resources-sub':'精選外部連結',res1:'B站｜佛學精選視頻','res1-desc':'優質佛學課程與講座合集',res2:'CBETA 漢文佛典','res2-desc':'中華電子佛典協會線上查經',res3:'佛教藝術','res3-desc':'佛像・寺院・石窟石刻・梵文古跡',res4:'佛教發展史學習資源','res4-desc':'印度・中國・藏傳・日本佛教史','qr-official':'微信公眾號','qr-video':'視頻號','footer-desc':'以文字探問佛法，以讀書會共修學習','footer-vid-id':'視頻號ID：sphmcM0Azle92QX','footer-clubs':"印度佛教史讀書會 ｜ 維摩詰經解經班 ｜ 大智度論共讀",'wc-title':'在微信中觀看','wc-desc':'視頻號只能在微信App內觀看。\n請掃描二維碼關注「金仙羊豆」視頻號，或在微信搜尋「金仙羊豆」。','wc-close':'關閉','badge-upcoming':'即將發表' ,"club3-name":"《大智度論》共讀","club3-desc":"2026 年 9 月起，從《大智度論》出發，與《摩訶般若波羅蜜經》對讀，逐段探討文義、論證、空義與菩薩道。","club3-source":"CBETA 原典（T1509）","bili-published":"B站｜已公開影片（13 部）","bili-more":"查看其餘 10 部影片","wechat-highlights":"微信視頻號精選","research-title":"原典與典籍檢索","research-desc":"《大智度論》T1509｜CBETA 線上閱讀","bio-research":"研究方向：漢傳佛教寺院制度、清規與戒律，並關注佛教思想史與佛典詮釋。","youtube-highlights":"YouTube｜佛學影片精選","youtube-playlist":"唯識思想｜完整播放清單 →","youtube-channel":"前往 TY Chiang 的 YouTube 頻道 →"},
-  'zh-CN':{eyebrow:'佛学读书会平台',tagline:'以文字探问，以读书会共修','stat-articles':'原创文章','stat-videos':'短视频','stat-clubs':'读书会','stat-followers':'关注者','nav-clubs':'读书会','nav-articles':'原创文章','nav-videos':'短视频','nav-materials':'学习材料','nav-resources':'推荐资源','nav-about':'关于','sec-clubs':'读书会','clubs-count':"3 个读书会",'club-active':'进行中','club1-name':'印度佛教史读书会','club1-tag':'第二轮进行中','club1-desc':'2026 年 7 月起进入第二轮，双周线上共读平川彰《印度佛教史》，成员轮流领读。系统梳理从原始佛教到大乘兴起的历史脉络，探讨部派分裂与佛陀观的演变。',online:'线上进行中','download-materials':'下载本期材料 →','club-upcoming':'即将开办','club2-name':'维摩诘经解经班','club2-desc':'2026 年 9 月 9 日开办，双周一次线上共读。以鸠摩罗什译本为底，演培法师《讲记》为主要参考；成员认领品目、逐段解经，会后整理白话说明。','club2-note':'📅 双周一次｜线上形式｜境内外皆可参加',signup:'报名方式：微信视频号「金仙羊豆」留言即可','signup-qr-note':'扫码关注视频号 · 留言报名','vid-series':'🎬 系列：汉传佛教史｜唯识系列｜寺院与石窟｜印度佛教发展史','sec-about':'关于主理人','sec-articles':'原创文章','view-all-articles':"扫码关注微信公众号，阅读更多文章 →",'sec-videos':'短视频','video-note':'💡 视频号链接只能在微信App内打开。请在手机微信搜索「金仙羊豆」或扫描下方二维码，直接在视频号观看。','sec-materials':'学习材料下载','materials-sub':'百度网盘',mat1:'印度佛教史读书会','mat1-meta':'阅读材料｜讨论问题｜会后短文',mat2:'维摩诘经解经班','mat2-meta':'阅读材料｜会次记录',mat3:'读书会短文合集','mat3-meta':'历期生成短文｜PDF格式',mat4:'推荐书单','mat4-meta':'印度佛教史・般若思想・佛教发展史','sec-resources':'推荐学习资源','resources-sub':'精选外部链接',res1:'B站｜佛学精选视频','res1-desc':'优质佛学课程与讲座合集',res2:'CBETA 汉文佛典','res2-desc':'中华电子佛典协会线上查经',res3:'佛教艺术','res3-desc':'佛像・寺院・石窟石刻・梵文古跡',res4:'佛教发展史学习资源','res4-desc':'印度・中国・藏传・日本佛教史','qr-official':'微信公众号','qr-video':'视频号','footer-desc':'以文字探问佛法，以读书会共修学习','footer-vid-id':'视频号ID：sphmcM0Azle92QX','footer-clubs':"印度佛教史读书会 ｜ 维摩诘经解经班 ｜ 大智度论共读",'wc-title':'在微信中观看','wc-desc':'视频号只能在微信App内观看。\n请扫描二维码关注「金仙羊豆」视频号，或在微信搜索「金仙羊豆」。','wc-close':'关闭','badge-upcoming':'即将发表' ,"club3-name":"《大智度论》共读","club3-desc":"2026 年 9 月起，从《大智度论》出发，与《摩诃般若波罗蜜经》对读，逐段探讨文义、论证、空义与菩萨道。","club3-source":"CBETA 原典（T1509）","bili-published":"B站｜已公开视频（13 部）","bili-more":"查看其余 10 部视频","wechat-highlights":"微信视频号精选","research-title":"原典与典籍检索","research-desc":"《大智度论》T1509｜CBETA 在线阅读","bio-research":"研究方向：汉传佛教寺院制度、清规与戒律，并关注佛教思想史与佛典诠释。","youtube-highlights":"YouTube｜佛学视频精选","youtube-playlist":"唯识思想｜完整播放列表 →","youtube-channel":"前往 TY Chiang 的 YouTube 频道 →"},
-  ja:{eyebrow:'仏教読書会プラットフォーム',tagline:'文字で探究し、読書会で共修する','stat-articles':'オリジナル記事','stat-videos':'動画','stat-clubs':'読書会','stat-followers':'フォロワー','nav-clubs':'読書会','nav-articles':'記事','nav-videos':'動画','nav-materials':'学習資料','nav-resources':'おすすめ','nav-about':'について','sec-clubs':'読書会','clubs-count':"3つの読書会",'club-active':'開催中','club1-name':'インド仏教史読書会','club1-tag':'第2期開催中','club1-desc':'2026年7月より第2期。隔週オンラインで平川彰『インド仏教史』を輪読し、メンバーが交代で導読を担当。原始仏教から大乗成立までの歴史的脈絡を体系的に整理します。',online:'オンライン開催中','download-materials':'今期の資料をダウンロード →','club-upcoming':'近日開催','club2-name':'維摩経 解経クラス','club2-desc':'2026年9月9日開講、隔週オンライン。鳩摩羅什訳を底本とし、演培法師『講記』を主要参考書として、メンバーが章を分担し逐段解読、会後に現代語による説明をまとめます。','club2-note':'📅 隔週開催｜オンライン形式｜国内外参加可',signup:'参加申込：WeChat動画チャンネル「金仙羊豆」へメッセージ','signup-qr-note':'QRコードで動画チャンネルをフォローし、メッセージで申込','vid-series':'🎬 シリーズ：漢伝仏教史｜唯識シリーズ｜寺院と石窟｜インド仏教発展史','sec-about':'ホストについて','sec-articles':'オリジナル記事','view-all-articles':"WeChat公式アカウントをフォローして記事を読む →",'sec-videos':'動画','video-note':'💡 動画はWeChatアプリ内でのみ視聴可能です。WeChatで「金仙羊豆」を検索するか、QRコードをスキャンしてください。','sec-materials':'学習資料ダウンロード','materials-sub':'百度网盘',mat1:'インド仏教史読書会','mat1-meta':'読書資料｜討論テーマ｜読後レポート',mat2:'維摩経 解経クラス','mat2-meta':'読書資料｜各回記録',mat3:'読書会レポート集','mat3-meta':'各期生成レポート｜PDF形式',mat4:'推薦図書リスト','mat4-meta':'インド仏教史・般若思想・アビダルマ','sec-resources':'おすすめ学習リソース','resources-sub':'厳選外部リンク',res1:'Bilibili｜仏教動画精選','res1-desc':'優良な仏教講座・講義集',res2:'CBETA 漢文仏典','res2-desc':'中華電子仏典協会オンライン検索',res3:'仏教美術','res3-desc':'仏像・寺院・石窟・碑刻',res4:'仏教史学習リソース','res4-desc':'インド・中国・チベット・日本の仏教史','qr-official':'WeChat公式','qr-video':'動画チャンネル','footer-desc':'文字で仏法を探究し、読書会で共に学ぶ','footer-vid-id':'動画チャンネルID：sphmcM0Azle92QX','footer-clubs':"インド仏教史読書会 ｜ 維摩経解経クラス ｜ 大智度論輪読会",'wc-title':'WeChatで視聴','wc-desc':'動画チャンネルはWeChatアプリ内でのみ視聴可能です。\nQRコードをスキャンして「金仙羊豆」をフォローしてください。','wc-close':'閉じる','badge-upcoming':'公開予定' ,"club3-name":"『大智度論』輪読会","club3-desc":"2026年9月から『大智度論』と『摩訶般若波羅蜜経』を対読し、文意、論証、空の思想、菩薩道を学びます。","club3-source":"CBETA 原典（T1509）","bili-published":"Bilibili｜公開済み動画（13本）","bili-more":"残り10本の動画を見る","wechat-highlights":"WeChat動画チャンネル特選","research-title":"原典・文献検索","research-desc":"『大智度論』T1509｜CBETA オンライン閲覧","bio-research":"研究分野：漢伝仏教の寺院制度、清規と戒律、仏教思想史および仏典解釈。","youtube-highlights":"YouTube｜仏教動画特選","youtube-playlist":"唯識思想｜再生リスト →","youtube-channel":"TY Chiang の YouTube チャンネルへ →"},
-  en:{eyebrow:'Buddhist Study Platform',tagline:'Explore through words, cultivate through reading','stat-articles':'Articles','stat-videos':'Videos','stat-clubs':'Study Clubs','stat-followers':'Followers','nav-clubs':'Clubs','nav-articles':'Articles','nav-videos':'Videos','nav-materials':'Materials','nav-resources':'Resources','nav-about':'About','sec-clubs':'Reading Clubs','clubs-count':"3 Clubs",'club-active':'Active','club1-name':'History of Indian Buddhism','club1-tag':'Round 2 in Progress','club1-desc':'Round 2 since July 2026: a biweekly online reading of Hirakawa Akira\'s History of Indian Buddhism, with members taking turns to lead. A systematic survey from early Buddhism to the rise of Mahayana, covering sectarian divisions and evolving views of the Buddha.',online:'Online Session','download-materials':'Download This Session →','club-upcoming':'Coming Soon','club2-name':'Vimalakirti Sutra Study Class','club2-desc':'Launched 9 Sept 2026, biweekly online. Based on Kumarajiva\'s translation with Ven. Yanpei\'s commentary as the main reference; members claim chapters, read passage by passage, and compile plain-language notes after each session.','club2-note':'📅 Biweekly｜Online｜Open to all regions',signup:'To join: leave a message on the WeChat Video Channel "金仙羊豆"','signup-qr-note':'Scan to follow the Video Channel, then message to register','vid-series':'🎬 Series: Chinese Buddhist History｜Yogacara Series｜Temples and Grottoes｜Development of Indian Buddhism','sec-about':'About the Host','sec-articles':'Original Articles','view-all-articles':"Scan to follow our WeChat official account and read more →",'sec-videos':'Short Videos','video-note':'💡 Video Channel links can only be opened within the WeChat app. Search "金仙羊豆" on WeChat or scan the QR code below.','sec-materials':'Study Materials','materials-sub':'Baidu Netdisk',mat1:'Indian Buddhism History Club','mat1-meta':'Reading Materials｜Discussion Questions｜Session Essays',mat2:'Vimalakirti Sutra Study Class','mat2-meta':'Reading materials｜Session records',mat3:'Essay Collection','mat3-meta':'Session essays in PDF format',mat4:'Recommended Reading List','mat4-meta':'Indian Buddhism · Prajnaparamita · Abhidharma','sec-resources':'Recommended Resources','resources-sub':'Curated External Links',res1:'Bilibili｜Buddhist Videos','res1-desc':'Quality lectures and courses on Buddhism',res2:'CBETA Chinese Buddhist Canon','res2-desc':'Online Tripitaka database (Chinese)',res3:'Buddhist Art','res3-desc':'Buddhist sculpture, temples, caves, and inscriptions',res4:'Buddhist History Resources','res4-desc':'Indian, Chinese, Tibetan and Japanese Buddhism','qr-official':'WeChat Official','qr-video':'Video Channel','footer-desc':'Exploring Dharma through words, cultivating wisdom through reading','footer-vid-id':'Video Channel ID: sphmcM0Azle92QX','footer-clubs':"Indian Buddhism History Club | Vimalakīrti Sūtra Study Class | Mahāprajñāpāramitāśāstra Reading Group",'wc-title':'Watch on WeChat','wc-desc':'Video Channel is only accessible within WeChat.\nScan the QR code or search "金仙羊豆" on WeChat.','wc-close':'Close','badge-upcoming':'Coming Soon' ,"club3-name":"Mahāprajñāpāramitāśāstra Reading Group","club3-desc":"Since September 2026, reading the Mahāprajñāpāramitāśāstra alongside the Larger Prajñāpāramitā Sūtra, examining textual meaning, argumentation, emptiness, and the bodhisattva path.","club3-source":"CBETA source text (T1509)","bili-published":"Bilibili | Published Videos (13)","bili-more":"View 10 more videos","wechat-highlights":"WeChat Video Channel Highlights","research-title":"Primary Texts and Research","research-desc":"Mahāprajñāpāramitāśāstra T1509 | CBETA","bio-research":"Research interests: Chinese Buddhist monastic institutions, monastic regulations and Vinaya, Buddhist intellectual history, and textual interpretation.","youtube-highlights":"YouTube | Buddhist Video Highlights","youtube-playlist":"Yogācāra Thought | Playlist →","youtube-channel":"Visit TY Chiang’s YouTube channel →"}
-};
-
-Object.assign(LANGS["zh-TW"], {"article-more":"查看更多文章","catalog-title":"B站、YouTube 及視頻號｜已公開影片","catalog-more":"查看更多影片","platform-wechat":"微信公眾號","platform-channels":"微信視頻號","scan-watch":"掃碼觀看"});
-Object.assign(LANGS["zh-CN"], {"article-more":"查看更多文章","catalog-title":"B站、YouTube 及视频号｜已公开影片","catalog-more":"查看更多影片","platform-wechat":"微信公众号","platform-channels":"微信视频号","scan-watch":"扫码观看"});
-Object.assign(LANGS["ja"], {"article-more":"他の記事を見る","catalog-title":"Bilibili・YouTube・WeChat｜公開済み動画","catalog-more":"もっと見る","platform-wechat":"WeChat公式","platform-channels":"WeChat動画","scan-watch":"QRコードで視聴"});
-Object.assign(LANGS["en"], {"article-more":"More articles","catalog-title":"Bilibili, YouTube & WeChat | Published videos","catalog-more":"More videos","platform-wechat":"WeChat Official","platform-channels":"WeChat Video Channel","scan-watch":"Scan to watch"});
-Object.assign(LANGS["zh-TW"],{"club-signup-link":"掃碼報名 →","nav-channels":"微信視頻號","nav-bilibili":"B站","nav-wechat-articles":"公眾號文章","wechat-article-title":"微信公眾號｜原創文章","bilibili-title":"B站｜佛學影片","bilibili-channel":"前往金仙羊豆 B站主頁 →"});
-Object.assign(LANGS["zh-CN"],{"club-signup-link":"扫码报名 →","nav-channels":"微信视频号","nav-bilibili":"B站","nav-wechat-articles":"公众号文章","wechat-article-title":"微信公众号｜原创文章","bilibili-title":"B站｜佛学视频","bilibili-channel":"前往金仙羊豆 B站主页 →"});
-Object.assign(LANGS["ja"],{"club-signup-link":"QRコードで申込 →","nav-channels":"WeChat動画","nav-bilibili":"Bilibili","nav-wechat-articles":"WeChat記事","wechat-article-title":"WeChat公式｜オリジナル記事","bilibili-title":"Bilibili｜仏教動画","bilibili-channel":"金仙羊豆のBilibiliページへ →"});
-Object.assign(LANGS["en"],{"club-signup-link":"Scan to register →","nav-channels":"WeChat Videos","nav-bilibili":"Bilibili","nav-wechat-articles":"WeChat Articles","wechat-article-title":"WeChat Official | Original Articles","bilibili-title":"Bilibili | Buddhist Videos","bilibili-channel":"Visit Jin Xian Yang Dou on Bilibili →"});
-Object.assign(LANGS["zh-TW"],{"nav-fieldwork":"佛教田野地圖","fw-intro":"從佛教寺院、石窟石刻到博物館與文化遺址，探索歷年田野考察的地理分布。點選地區、縮放地圖或搜尋地名，即可查看個別地點。","fw-search":"搜尋寺院或地名","fw-region":"地區","fw-category":"分類","fw-index":"田野地點索引"});
-Object.assign(LANGS["zh-CN"],{"nav-fieldwork":"佛教田野地图","fw-intro":"探索历年佛教寺院、石窟石刻、博物馆与文化遗址的地理分布。点击地区、缩放地图或搜索地名。","fw-search":"搜索寺院或地名","fw-region":"地区","fw-category":"分类","fw-index":"田野地点索引"});
-Object.assign(LANGS["ja"],{"nav-fieldwork":"仏教フィールドワーク地図","fw-intro":"寺院・石窟・博物館・文化遺産の分布をご覧ください。地域選択、拡大縮小、地名検索が可能です。","fw-search":"寺院・地名検索","fw-region":"地域","fw-category":"分類","fw-index":"調査地点一覧"});
-Object.assign(LANGS["en"],{"nav-fieldwork":"Fieldwork Map","fw-intro":"Explore Buddhist temples, grottoes, museums and heritage sites from past field research. Filter by region, zoom or search by name.","fw-search":"Search temple or place","fw-region":"Region","fw-category":"Category","fw-index":"Fieldwork site index"});
-Object.assign(LANGS["zh-TW"],{"linkedin-archive":"較早文章（48 篇）","nav-linkedin":"LinkedIn 文章","nav-publications":"學術研究成果","pub-date":"按發表日期","pub-profile":"領導力、教練與佛學｜LinkedIn 個人頁","pub-read":"閱讀原文 ↗","pub-pending":"逐篇連結待補，請由個人頁查閱","pub-more":"前往 LinkedIn 個人頁瀏覽更多文章 →","pub-verified":"已核實公開紀錄","pub-type0":"研討會發表","pub-type1":"會議研究計畫","pub-type2":"共同編寫著作","pub-source0":"發表會報導 ↗","pub-source1":"會議手冊 ↗","pub-source2":"出版社資訊 ↗","pub-disclaimer":"目前僅列可查證的公開發表與出版紀錄；未經確認的全文、未發表稿件不公開。"});
-Object.assign(LANGS["zh-CN"],{"linkedin-archive":"较早文章（48 篇）","nav-linkedin":"LinkedIn 文章","nav-publications":"学术研究成果","pub-date":"按发表日期","pub-profile":"领导力、教练与佛学｜LinkedIn 个人页","pub-read":"阅读原文 ↗","pub-pending":"逐篇链接待补，请由个人页查阅","pub-more":"前往 LinkedIn 个人页浏览更多文章 →","pub-verified":"已核实公开记录","pub-type0":"研讨会发表","pub-type1":"会议研究计划","pub-type2":"共同编写著作","pub-source0":"发表会报道 ↗","pub-source1":"会议手册 ↗","pub-source2":"出版社信息 ↗","pub-disclaimer":"目前仅列可查证的公开发表与出版记录；未经确认的全文、未发表稿件不公开。"});
-Object.assign(LANGS["en"],{"linkedin-archive":"Earlier articles (48)","nav-linkedin":"LinkedIn Articles","nav-publications":"Academic Research","pub-date":"By publication date","pub-profile":"Leadership, coaching & Buddhism | LinkedIn profile","pub-read":"Read article ↗","pub-pending":"Direct article link pending; see profile","pub-more":"Browse more articles on LinkedIn →","pub-verified":"Verified public records","pub-type0":"Conference presentation","pub-type1":"Conference research proposal","pub-type2":"Co-authored compilation","pub-source0":"Conference report ↗","pub-source1":"Conference programme ↗","pub-source2":"Publisher information ↗","pub-disclaimer":"Only verifiable public publication and presentation records are listed. Unapproved full texts and unpublished drafts are not displayed."});
-Object.assign(LANGS["ja"],{"linkedin-archive":"過去の記事（48 件）","nav-linkedin":"LinkedIn 記事","nav-publications":"学術研究成果","pub-date":"発表日順","pub-profile":"リーダーシップ・コーチング・仏教学｜プロフィール","pub-read":"原文を読む ↗","pub-pending":"個別リンク確認中。プロフィールをご覧ください","pub-more":"LinkedInで他の記事を読む →","pub-verified":"確認済み公開記録","pub-type0":"研究発表","pub-type1":"会議研究計画","pub-type2":"共同編纂","pub-source0":"発表会報告 ↗","pub-source1":"会議資料 ↗","pub-source2":"出版社情報 ↗","pub-disclaimer":"公開記録のみ掲載。未確認の全文・未発表原稿は公開しません。"});
-let curLang = 'zh-TW';
-function setLang(lang, btn) {
-  curLang = lang;
-  document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.remove('active');});
-  btn.classList.add('active');
-  document.body.className = 'lang-' + lang;
-  var T = LANGS[lang];
-  if(!T) return;
-  document.querySelectorAll('[data-i18n]').forEach(function(el) {
-    var k = el.getAttribute('data-i18n');
-    if(T[k] !== undefined) el.textContent = T[k];
-  });
-  if(lang === 'en') document.title = 'Jin Xian Yang Dou | Buddhist Study Platform';
-  else if(lang === 'ja') document.title = '金仙羊豆｜仏教読書会';
-  else document.title = '金仙羊豆｜佛學讀書會';
-}
-
-function showWcPopup(){document.getElementById('wcPopup').classList.add('open')}
-function toggleSub(subId,arrowId){
-  var sub=document.getElementById(subId),arrow=document.getElementById(arrowId);
-  if(!sub||!arrow)return;
-  var isOpen=sub.style.display!=='none';
-  sub.style.display=isOpen?'none':'grid';
-  arrow.classList.toggle('open',!isOpen);
-}
-function toggleArt(){toggleSub('art-sub','art-arrow')}
-function toggleBili(){toggleSub('bili-sub','bili-arrow')}
-function toggleHist(){toggleSub('hist-sub','hist-arrow')}
-
-function textNode(tag, text, style, cls){
-  var el=document.createElement(tag);
-  if(text!=null)el.textContent=text;
-  if(style)el.style.cssText=style;
-  if(cls)el.className=cls;
-  return el;
-}
-function trNode(tag,key,style,cls){
-  var el=textNode(tag,LANGS[curLang][key]||LANGS['zh-TW'][key],style,cls);
-  el.setAttribute('data-i18n',key);return el;
-}
-function publicLink(url,label,style,cls,key){
-  try{var u=new URL(url);if(u.protocol!=='https:')return null;}catch(e){return null;}
-  var a=key?trNode('a',key,style,cls):textNode('a',label,style,cls);
-  a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;
-}
-function addCover(el,item){
-  if(!item.cover||!/^[-a-zA-Z0-9_]+\.(?:png|jpe?g|webp)$/i.test(item.cover))return;
-  var img=document.createElement('img');
-  // Small local copies keep the original article images and metadata intact.
-  var thumbs={'art-001.png':'thumb-art-001.jpg','art-004.jpg':'thumb-art-004.jpg','art-005.jpg':'thumb-art-005.jpg'};
-  img.className='catalog-cover';img.alt='';img.loading='lazy';
-  var coverVersions={"cover-2Y4jDSjTYo0.jpg":"4c6367e6","cover-TLkvuOOsgR0.jpg":"3bc992cc","cover-UB4I6h38SBw.jpg":"0aac50c5","wc-20261202-dilun.jpg":"7a1e1619","wc-20261207-nanyi.jpg":"dd2d56fc","wc-20261212-suiwen.jpg":"f98d0dd1","wc-20261217-jinwang.jpg":"585c014f","wc-20261222-tiantai.jpg":"bde525d2"};
-  var coverPath=thumbs[item.cover]||item.cover;
-  img.src=coverPath+(coverVersions[coverPath]?'?v='+coverVersions[coverPath]:'');
-  el.appendChild(img);
-}
-function platformLink(link){
-  var labels={youtube:'YouTube',bilibili:'Bilibili',wechat:'WeChat',channels:'WeChat'};
-  if(!labels[link.platform])return null;
-  return publicLink(link.url,labels[link.platform]+' ↗','display:inline-block;margin:4px 12px 0 0;color:var(--gold);font-size:13px;text-decoration:underline',null,link.platform==='channels'?'platform-channels':link.platform==='wechat'?'platform-wechat':null);
-}
-function renderCatalog(data){
-  if(!Array.isArray(data.published))return;
-  var priority=['youtube','channels','bilibili'];
-  var groups={youtube:[],channels:[],bilibili:[]};
-  data.published.forEach(function(item){
-    var links=Array.isArray(item.links)?item.links:[];
-    priority.forEach(function(p){
-      var link=links.find(function(l){return l.platform===p;});
-      if(link)groups[p].push(Object.assign({},item,{date:link.date||item.date,title:link.title||item.title,cover:link.cover||item.cover}));
-    });
-  });
-  // Combine verified channel highlights and catalog records before applying the four-card limit.
-  (Array.isArray(data.videos)?data.videos:[]).forEach(function(item){
-    var url=item.links&&item.links.wechat;
-    var duplicate=groups.channels.find(function(v){
-      return v.id===item.id||(v.date===item.date&&v.title===item.title)||(url&&v.links.some(function(l){return l.platform==='channels'&&l.url===url;}));
-    });
-    if(duplicate){if(!duplicate.cover&&item.cover)duplicate.cover=item.cover;return;}
-    groups.channels.push(Object.assign({},item,{links:url?[{platform:'channels',url:url,date:item.date}]:[]}));
-  });
-  priority.forEach(function(p){groups[p].sort(function(a,b){return String(b.date).localeCompare(String(a.date));});});
-  function fill(el,items,limit,platform){
-    var list=textNode('div');
-    var more=textNode('details',null,'margin:12px 0');
-    more.appendChild(trNode('summary','catalog-more','cursor:pointer;color:var(--gold);font-size:14px;padding:8px 0'));
-    items.forEach(function(item,i){
-      var card=textNode('div',null,null,'hist-item platform-card');
-      addCover(card,item);
-      var copy=textNode('div',null,null,'platform-copy');
-      copy.appendChild(textNode('div',item.date||'','color:var(--sage);font-size:12px'));
-      copy.appendChild(textNode('div',item.title||''));
-      var links=textNode('div',null,null,'platform-links');
-      item.links.slice().sort(function(a,b){return (a.platform===platform?-1:priority.indexOf(a.platform))-(b.platform===platform?-1:priority.indexOf(b.platform));}).forEach(function(link){var a=platformLink(link);if(a)links.appendChild(a);});
-      if(platform==='channels'&&!item.links.some(function(l){return l.platform==='channels'&&publicLink(l.url,'');})){
-        var btn=trNode('button','scan-watch','cursor:pointer;border:0;background:none;padding:0;color:var(--gold);font-size:13px');btn.type='button';btn.addEventListener('click',showWcPopup);links.appendChild(btn);
-      }
-      copy.appendChild(links);card.appendChild(copy);
-      (i<limit?list:more).appendChild(card);
-    });
-    if(items.length>limit)list.appendChild(more);
-    el.appendChild(list);
-  }
-  var yt=document.getElementById('youtube-videos');
-  if(yt){
-    yt.replaceChildren(trNode('h3','youtube-highlights',null,'club-name'));
-    fill(yt,groups.youtube,4,'youtube');
-    yt.appendChild(publicLink('https://www.youtube.com/playlist?list=PLPQEtkFtZTiM','','margin:10px 0;padding:12px','hist-item','youtube-playlist'));
-    yt.appendChild(publicLink('https://www.youtube.com/channel/UCgW1MX14TboPAfY0lKBLNFg','',null,'view-more','youtube-channel'));
-  }
-  var wc=document.getElementById('channel-catalog');
-  if(wc)wc.replaceChildren();
-  var vidEl=document.getElementById('video-grid-dynamic');
-  if(vidEl){vidEl.replaceChildren();fill(vidEl,groups.channels,4,'channels');}
-  var bili=document.getElementById('bilibili-videos');
-  if(bili){
-    bili.replaceChildren(trNode('h3','bilibili-title',null,'club-name'));
-    fill(bili,groups.bilibili,4,'bilibili');
-    bili.appendChild(publicLink('https://space.bilibili.com/1749988213','',null,'view-more','bilibili-channel'));
-  }
-}
-function loadContent(){
-  fetch('content.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('content');return r.json();}).then(function(data){
-    var artEl=document.getElementById('article-list-dynamic');
-    if(artEl&&Array.isArray(data.articles)){
-      artEl.replaceChildren();
-      var artMore=textNode('details',null,'margin:12px 0');
-      artMore.appendChild(trNode('summary','article-more','cursor:pointer;color:var(--gold);font-size:14px;padding:8px 0'));
-      data.articles.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date));}).forEach(function(a,i){
-        var row=publicLink(a.links&&a.links.wechat,'','padding:12px 0;border-bottom:1px solid rgba(0,0,0,.08);display:flex;align-items:center;gap:16px;color:inherit;text-decoration:none')||textNode('div');
-        var d=a.date||'';
-        var date=textNode('div',d.slice(8,10),'min-width:44px;text-align:center;font-size:22px;font-weight:700;color:var(--gold,#b8963e)');
-        date.appendChild(document.createElement('br'));date.appendChild(textNode('span',d.slice(5,7)+'月','font-size:11px;font-weight:400;color:#514d43'));
-        var body=textNode('div',null,'flex:1;font-size:14px');body.appendChild(textNode('span',a.title||''));
-        row.appendChild(date);addCover(row,a);row.appendChild(body);(i<4?artEl:artMore).appendChild(row);
-      });
-      if(data.articles.length>4)artEl.appendChild(artMore);
-    }
-    renderCatalog(data);
-  }).catch(function(){/* Keep existing static video links if the data file is unavailable. */});
-}
-loadContent();
-</script>
-<script>
-(function(){
-  'use strict';
-  const root=document.getElementById('fieldwork');
-  if(!root)return;
-  const detail=document.getElementById('fw-detail');
-  const map=document.getElementById('fw-map');
-  const controls=Array.from(root.querySelectorAll('button,input,select')).filter(el=>!el.disabled);
-  let started=false,observer=null,mapReady=false,terrainStarted=false,terrainResult='';
-  controls.forEach(el=>{el.disabled=true});
-  detail.textContent='接近本區時將自動載入田野地圖及索引。';
-  function signalTerrain(){
-    if(mapReady&&terrainResult)window.dispatchEvent(new Event('fw-terrain-'+terrainResult));
-  }
-  function loadTerrain(){
-    if(terrainStarted)return;
-    terrainStarted=true;
-    const script=document.createElement('script');
-    script.src='fieldwork-terrain.js?v=1';
-    script.onload=()=>{terrainResult='ready';signalTerrain()};
-    script.onerror=()=>{terrainResult='error';signalTerrain()};
-    document.head.append(script);
-  }
-  function start(){
-    if(started)return;
-    started=true;
-    if(observer)observer.disconnect();
-    map.setAttribute('aria-busy','true');
-    detail.textContent='正在載入田野地圖及地點索引…';
-    const script=document.createElement('script');
-    script.src='fieldwork-map.js?v=7';
-    script.onload=()=>{
-      mapReady=true;
-      controls.forEach(el=>{el.disabled=false});
-      map.removeAttribute('aria-busy');
-      signalTerrain();
-    };
-    script.onerror=()=>{
-      started=false;
-      map.removeAttribute('aria-busy');
-      const retry=document.createElement('button');
-      retry.type='button';
-      retry.textContent='重新載入田野地圖';
-      retry.addEventListener('click',start,{once:true});
-      detail.replaceChildren(document.createTextNode('田野地圖載入失敗。'),retry);
-      script.remove();
-    };
-    document.head.append(script);
-    loadTerrain();
-  }
-  function jump(){if(location.hash==='#fieldwork')start()}
-  window.addEventListener('hashchange',jump);
-  document.querySelectorAll('a[href="#fieldwork"]').forEach(a=>a.addEventListener('click',start));
-  if('IntersectionObserver' in window){
-    observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting))start()},{rootMargin:'750px 0px'});
-    observer.observe(root);
-    jump();
-  }else start();
-})();
-</script>
+<div data-site-footer></div>
 </body>
 </html>
