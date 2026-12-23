@@ -1315,7 +1315,7 @@
     map.setAttribute('aria-busy','true');
     detail.textContent='正在載入田野地圖及地點索引…';
     const script=document.createElement('script');
-    script.src='fieldwork-map.js?v=8';
+    script.src='fieldwork-map.js?v=9';
     script.onload=()=>{
       mapReady=true;
       controls.forEach(el=>{el.disabled=false});

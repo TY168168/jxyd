@@ -17,6 +17,8 @@ const color={'寺院':'#987720','石窟石刻':'#8b4513','博物館':'#47745d','
 const loc=p=>[p.region,p.province===p.region?'':p.province,p.town].filter(Boolean).join('・');
 function button(label,cls,cb){const el=document.createElement('button');el.type='button';el.className=cls;el.textContent=label;el.addEventListener('click',cb);return el}
 const core=p=>p.category==='寺院'||p.category==='石窟石刻';
+const matchesCategory=(p,c)=>c==='all'||(c==='core'?core(p):c==='other'?!core(p)&&p.category!=='博物館':p.category===c);
+function updateRegionCounts(c){for(const b of root.querySelectorAll('[data-fw-region]'))b.querySelector('strong').textContent=String(places.filter(p=>!p.planned&&p.region===b.dataset.fwRegion&&matchesCategory(p,c)).length)}
 let filtered=[], limit=18, center=[116,28], scale=10, width=1,height=1, selected=null, drag=null, initialized=false;
 const factor=Math.cos(30*Math.PI/180), DETAIL_AT=20, MAX_SCALE=30000;
 const detailActive=()=>scale>=DETAIL_AT;
@@ -52,7 +54,7 @@ function paintDetail(tiles,baseLabel){
  }
  if(tileStatus){const msg=ready===tiles.length&&ready?'詳細地圖已載入｜隨縮放更新細節':failed?'部分詳細圖磚無法載入｜'+baseLabel+'，地點標記仍可使用':'正在載入詳細地圖｜'+baseLabel;if(tileStatus.textContent!==msg)tileStatus.textContent=msg;tileStatus.dataset.loaded=String(ready);tileStatus.dataset.total=String(tiles.length)}
 }
-function updateBaseControls(){const detail=detailActive();for(const b of root.querySelectorAll('[data-fw-base]'))b.setAttribute('aria-pressed',String(b.dataset.fwBase===(detail?'detail':baseMode)));if(tileCredit)tileCredit.hidden=!detail;if(!detail){clearTimeout(tileTimer);tileSignature='';tileGeneration++;if(tileStatus){tileStatus.textContent=terrainState==='loading'?'正在載入自託管地貌｜可先使用地點索引':terrainState==='error'?'自託管地貌載入失敗｜簡化底圖及標記仍可使用':'放大時自動切換詳細地圖';tileStatus.dataset.loaded='0';tileStatus.dataset.total='0'}}}
+function updateBaseControls(){const detail=detailActive();for(const b of root.querySelectorAll('[data-fw-base]'))b.setAttribute('aria-pressed',String(b.dataset.fwBase===(detail?'detail':baseMode)));if(tileCredit)tileCredit.hidden=!detail;if(!detail){clearTimeout(tileTimer);tileSignature='';tileGeneration++;if(tileStatus){tileStatus.textContent=terrainState==='loading'?'正在載入自託管地貌｜可先使用地點索引':terrainState==='error'?'自託管地貌載入失敗｜簡化底圖及標記仍可使用':baseMode==='satellite'?'衛星圖僅供全覽，放大後自動切換為街道圖':'放大時自動切換詳細地圖';tileStatus.dataset.loaded='0';tileStatus.dataset.total='0'}}}
 
 // Georeferenced, locally hosted shaded relief. TMS geographic tiles use a 45° square.
 let baseMode='terrain',satImage=null,terrainState='loading',terrainFrame=0;const terrainImages=[];
@@ -199,7 +201,8 @@ function updateList(){
 }
 function refresh(){
  const q=search.value.trim().toLocaleLowerCase(),c=category.value,r=region.value;
- filtered=places.filter(p=>(mode()==='all'||p.planned===(mode()==='planned'))&&(r==='all'||p.region===r)&&(c==='all'||(c==='core'?core(p):c==='other'?!core(p)&&p.category!=='博物館':p.category===c))&&(!q||[p.name,p.region,p.province,p.town,p.category].join(' ').toLocaleLowerCase().includes(q)));
+ filtered=places.filter(p=>(mode()==='all'||p.planned===(mode()==='planned'))&&(r==='all'||p.region===r)&&matchesCategory(p,c)&&(!q||[p.name,p.region,p.province,p.town,p.category].join(' ').toLocaleLowerCase().includes(q)));
+ updateRegionCounts(c);
  limit=18;selected=null;detail.textContent='點選地圖標記或下方地點，查看寺院及所在地。';updateList();if(filtered.length)fit(filtered);else render();
 }
 function resize(){const rect=map.getBoundingClientRect();width=Math.round(rect.width);height=Math.round(rect.height);if(width>1&&height>1){if(!initialized){initialized=true;refresh()}else render()}}
