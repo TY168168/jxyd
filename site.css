@@ -213,6 +213,7 @@ body[data-page="articles"] .view-more:hover{background:var(--ink);color:var(--pa
 #article-list-dynamic a>div:last-child{min-width:0;font-size:15px!important}
 #article-list-dynamic a>div:first-child>span{color:#514d43}
 #linkedin,#official-account{scroll-margin-top:112px}
+#articles,#materials,#resources{scroll-margin-top:112px}
 @media(max-width:768px){
   body[data-page="articles"] .sec-hdr{gap:8px;flex-wrap:wrap;margin-bottom:20px}
   body[data-page="articles"] .sec-title{font-size:20px}
