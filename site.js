@@ -35,7 +35,7 @@
       'bio-video':'自我介绍短视频','bio-overseas':'境外用户｜YouTube 观看','bio-mainland':'境内用户｜百度网盘观看','bio-code':'提取码 tyeg →','bio-frame':'姜登云自我介绍'
     },
     ja: {
-      'site-brand':'金仙羊豆｜仏教を共に学ぶ読書会','nav-home':'ホーム','nav-clubs':'読書会','nav-articles':'記事','nav-publications':'研究業績','nav-videos':'動画','nav-fieldwork':'フィールドマップ','nav-materials':'学習資料','nav-about':'プロフィール','sec-about':'主宰者について','bio-research':'研究分野：漢伝仏教の寺院制度、清規と戒律、仏教思想史および仏典解釈。','about-title':'プロフィール｜金仙羊豆',
+      'site-brand':'金仙羊豆｜仏教を共に学ぶ読書会','nav-home':'ホーム','nav-clubs':'読書会','nav-articles':'記事','nav-publications':'研究成果','nav-videos':'動画','nav-fieldwork':'フィールドマップ','nav-materials':'学習資料','nav-about':'プロフィール','sec-about':'主宰者について','bio-research':'研究分野：漢伝仏教の寺院制度、清規と戒律、仏教思想史および仏典解釈。','about-title':'プロフィール｜金仙羊豆',
       'bio-name':'姜登雲 TY Chiang','bio-role':'仏教学の大学院生・リーダーシップコーチ・組織文化コンサルタント',
       'bio-1':'ヘルメットをかぶる工事現場から禅堂の机へ。私の人生は絶え間ない変容の旅です。',
       'bio-2':'私のキャリアの出発点は「建設」でした。土木工学を学び、若い頃はフィリピン、インドネシア、マレーシアで国際的な建設プロジェクトを指揮しました。その後、ヒルティ（Hilti）に十年以上勤務し、営業の最前線から中華圏の人材開発へと移りました。「建物を造る」よりも「人を育てる」ほうがはるかに難しく、また意義深いと気づいたのです。',
@@ -45,7 +45,7 @@
       'bio-video':'自己紹介の短い動画','bio-overseas':'中国国外の方｜YouTubeで視聴','bio-mainland':'中国国内の方｜百度網盤で視聴','bio-code':'アクセスコード tyeg →','bio-frame':'姜登雲の自己紹介'
     },
     en: {
-      'site-brand':'Jin Xian Yang Dou | Buddhist Study Community','nav-home':'Home','nav-clubs':'Study Groups','nav-articles':'Articles','nav-publications':'Research','nav-videos':'Videos','nav-fieldwork':'Fieldwork Map','nav-materials':'Resources','nav-about':'About','sec-about':'About the Host','bio-research':'Research interests: Chinese Buddhist monastic institutions, monastic regulations and Vinaya, Buddhist intellectual history, and textual interpretation.','about-title':'About | Jin Xian Yang Dou',
+      'site-brand':'Jin Xian Yang Dou | Buddhist Study Community','nav-home':'Home','nav-clubs':'Study Groups','nav-articles':'Articles','nav-publications':'Research','nav-videos':'Videos','nav-fieldwork':'Fieldwork Map','nav-materials':'Resources','nav-about':'About','sec-about':'About the Founder','bio-research':'Research interests: Chinese Buddhist monastic institutions, monastic regulations and Vinaya, Buddhist intellectual history, and textual interpretation.','about-title':'About | Jin Xian Yang Dou',
       'bio-name':'姜登雲 TY Chiang','bio-role':'Doctoral Student in Buddhist Studies · Leadership Coach · Organizational Culture Consultant',
       'bio-1':'From hard hats on construction sites to desks in meditation halls, my life has been a journey of continual transformation.',
       'bio-2':'My career began in “construction.” With a background in civil engineering, I led multinational engineering projects in the Philippines, Indonesia and Malaysia early in my career. I then spent over a decade at Hilti, moving from frontline sales to talent development in Greater China. I discovered that developing people is far more challenging, and more meaningful, than constructing buildings.',
@@ -208,7 +208,7 @@
     footer.append(qrArea,
       node('p','','footer-desc',original['footer-desc']),
       node('p','footer-vid','footer-vid-id',original['footer-vid-id']),
-      node('p','footer-email',null,'📧 111261008@mail.fgu.edu.tw'),
+      node('p','footer-email',null,'111261008@mail.fgu.edu.tw'),
       node('p','footer-clubs','footer-clubs',original['footer-clubs']));
     mount.replaceWith(footer);
   }
@@ -709,7 +709,7 @@
   // Main content uses its own page dictionary; shared chrome keeps its approved vocabulary.
   const videosTranslations = {
     "zh-TW": {
-      "sec-videos": "短視頻",
+      "sec-videos": "影片",
       "vid-series": "系列：漢傳佛教史｜唯識系列｜寺院與石窟｜印度佛教發展史",
       "youtube-highlights": "YouTube｜佛學影片精選",
       "youtube-playlist": "唯識思想｜完整播放清單 →",
@@ -729,7 +729,7 @@
       "videos-page-title": "影片｜金仙羊豆"
     },
     "zh-CN": {
-      "sec-videos": "短视频",
+      "sec-videos": "视频",
       "vid-series": "系列：汉传佛教史｜唯识系列｜寺院与石窟｜印度佛教发展史",
       "youtube-highlights": "YouTube｜佛学视频精选",
       "youtube-playlist": "唯识思想｜完整播放列表 →",
@@ -769,7 +769,7 @@
       "videos-page-title": "動画｜金仙羊豆"
     },
     "en": {
-      "sec-videos": "Short Videos",
+      "sec-videos": "Videos",
       "vid-series": "Series: Chinese Buddhist History｜Yogacara Series｜Temples and Grottoes｜Development of Indian Buddhism",
       "youtube-highlights": "YouTube | Buddhist Video Highlights",
       "youtube-playlist": "Yogācāra Thought | Playlist →",
@@ -894,7 +894,7 @@
       "site-brand": "金仙羊豆｜仏教を共に学ぶ読書会",
       "nav-clubs": "読書会",
       "nav-articles": "記事",
-      "nav-publications": "研究業績",
+      "nav-publications": "研究成果",
       "nav-videos": "動画",
       "nav-fieldwork": "フィールドマップ",
       "nav-materials": "学習資料",
@@ -919,7 +919,7 @@
       "home-articles-desc": "リーダーシップと仏教学の長文記事。",
       "home-articles-link": "記事へ →",
       "home-research-desc": "確認済みの学会発表・出版記録。",
-      "home-research-link": "研究業績へ →",
+      "home-research-link": "研究成果へ →",
       "home-videos-desc": "WeChat動画チャンネル・Bilibili・YouTube の3プラットフォーム。",
       "home-videos-link": "動画へ →",
       "home-fieldwork-desc": "訪れた寺院と石窟を地図で一つずつ確認できます。",
@@ -945,7 +945,7 @@
       "nav-videos": "Videos",
       "nav-fieldwork": "Fieldwork Map",
       "nav-materials": "Resources",
-      "sec-about": "About the Host",
+      "sec-about": "About the Founder",
       "bio-name": "姜登雲 TY Chiang",
       "bio-role": "Doctoral Student in Buddhist Studies · Leadership Coach · Organizational Culture Consultant",
       "club1-name": "History of Indian Buddhism",
@@ -976,7 +976,7 @@
       "home-fieldwork-link": "Go to Fieldwork Map →",
       "home-resources-desc": "Study group handouts and further reading in one place.",
       "home-resources-link": "Go to Resources →",
-      "home-about-link": "About the Host →"
+      "home-about-link": "About the Founder →"
     }
   };
   const fieldworkTranslations = {
@@ -999,7 +999,7 @@
       "fieldwork-page-title": "佛教田野地图｜金仙羊豆"
     },
     "ja": {
-      "nav-fieldwork": "仏教フィールドワーク地図",
+      "nav-fieldwork": "仏教フィールドマップ",
       "fw-intro": "寺院・石窟・博物館・文化遺産の分布をご覧ください。地域選択、拡大縮小、地名検索が可能です。",
       "fw-search": "寺院・地名検索",
       "fw-region": "地域",
