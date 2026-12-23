@@ -1,5 +1,4 @@
-/* Shared language state and navigation for independent pages.
-   The current index.html is intentionally untouched during the pilot. */
+/* Shared language state and navigation for all eight published pages. */
 (() => {
   'use strict';
   if (document.body.dataset.page === 'home') {
@@ -56,8 +55,7 @@
     }
   };
 
-  // Shared header, navigation and breadcrumb. Only this route list changes as
-  // independent pages are completed; the old homepage is untouched.
+  // Shared header, navigation and breadcrumb for all eight published pages.
   const siteRoutes = [
     {page:'home',key:'nav-home',href:'/'},
     {page:'community',key:'nav-clubs',href:'/community.html',section:'clubs'},
@@ -214,8 +212,7 @@
   }
   mountFooter();
 
-  // Existing section translations copied verbatim from index.html; only
-  // unkeyed notes and this page's title are additional translations.
+  // Learning resources page translations, including notes and page title.
   const resourceTranslations = {
     "zh-TW": {
       "sec-materials": "學習材料下載",
@@ -519,8 +516,7 @@
     }
   };
 
-  // Publication section uses the old page's exact labels. The independently
-  // approved shared navigation labels remain separate (including nav-publications).
+  // Research page labels are separate from the shared navigation (including nav-publications).
   const researchTranslations = {
     "zh-TW": {
       "nav-publications": "學術研究成果",
@@ -1058,7 +1054,7 @@
   }
   if (document.body.dataset.page === 'resources') {
     const noteKeys = {"↗ 百度網盤（境內外可用）":"resource-baidu","↗ 百度網盤（境內外可用）・提取碼 1111":"resource-baidu-code","↗ bilibili.com（境內外可用）":"resource-bili-note","精選圖像與影音連結":"resource-art-note","（連結待更新）":"resource-pending"};
-    document.querySelectorAll('#materials .ext-note, #resources .ext-tag, #art-sub .hist-pending span').forEach(el => {
+    document.querySelectorAll('#materials .ext-note, #resources .ext-tag').forEach(el => {
       const key = noteKeys[el.textContent.trim()];
       if (key) targets.push([el,key]);
     });
@@ -1268,6 +1264,13 @@
     const artEl = document.getElementById('article-list-dynamic');
     const videoEl = document.getElementById('video-grid-dynamic');
     if (!artEl && !videoEl) return;
+    let restoreOfficial = !!artEl && location.hash === '#official-account';
+    const officialInput = new AbortController();
+    if (restoreOfficial) {
+      const cancel = () => { restoreOfficial = false; officialInput.abort(); };
+      ['wheel','touchmove','pointerdown'].forEach(type => window.addEventListener(type,cancel,{passive:true,signal:officialInput.signal}));
+      window.addEventListener('keydown',e=>{if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)) cancel();},{signal:officialInput.signal});
+    }
     fetch('content.json',{cache:'no-cache'}).then(function(r){
       if(!r.ok)throw Error('content');return r.json();
     }).then(function(data){
@@ -1275,7 +1278,8 @@
       if (videoEl) renderCatalog(data);
       // Use the active language, including a switch while fetch was pending.
       applyLanguage(document.documentElement.lang);
-    }).catch(function(){/* Keep static sections when the data file is unavailable. */});
+      if (restoreOfficial && location.hash === '#official-account' && Array.isArray(data.articles)) document.getElementById('official-account')?.scrollIntoView({block:'start'});
+    }).catch(function(){/* Keep static sections when the data file is unavailable. */}).finally(()=>officialInput.abort());
   }
 
   applyLanguage(readLanguage());
