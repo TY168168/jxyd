@@ -225,3 +225,44 @@ body[data-page="articles"] .view-more:hover{background:var(--ink);color:var(--pa
   #article-list-dynamic a{gap:8px!important}
 }
 @media(max-width:360px){.catalog-cover{width:84px;height:84px}}
+
+/* Videos: preserve the original three-platform catalog and QR dialog. */
+body[data-page="videos"] .sec-title{font-size:22px;font-weight:600;letter-spacing:.08em}
+body[data-page="videos"] .sec-count{font-size:13px;font-weight:500;color:#765410;letter-spacing:.08em;font-family:var(--sans)}
+#videos,#videos .platform-block{scroll-margin-top:112px}
+#videos .platform-block{margin:32px 0}
+#videos .platform-block+.platform-block{border-top:1px solid rgba(26,18,9,.1);padding-top:28px}
+#videos .platform-block>.club-name{font-size:19px}
+#videos .hist-item{font-size:14px;line-height:1.75;color:#24211b}
+#videos .hist-item.platform-card{margin:6px 0;padding:12px;line-height:1.7;display:flex;align-items:center;gap:16px}
+#videos .platform-copy{min-width:0;overflow-wrap:anywhere}
+#videos .platform-card .platform-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:5px}
+#videos .view-more{display:block;text-align:center;margin-top:16px;padding:12px;border:1px solid rgba(26,18,9,.15);font-size:13px;font-weight:600;letter-spacing:.18em;color:var(--ink-light);text-decoration:none;font-family:var(--sans);transition:all .3s;overflow-wrap:anywhere}
+#videos .view-more:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#video-grid-dynamic>div{color:#24211b;font-weight:400}
+#video-grid-dynamic>div>div:first-child{font-size:15px!important}
+#video-grid-dynamic>div>div:last-of-type{color:#514d43}
+body[data-page="videos"] .wc-popup{display:none;position:fixed;inset:0;background:rgba(26,18,9,.7);z-index:400;align-items:center;justify-content:center}
+body[data-page="videos"] .wc-popup.open{display:flex}
+body[data-page="videos"] .wc-box{background:var(--paper);padding:40px;text-align:center;max-width:320px;width:90%;max-height:100%;overflow:auto}
+body[data-page="videos"] .wc-box h4{font-size:16px;letter-spacing:.1em;margin-bottom:8px;font-weight:500}
+body[data-page="videos"] .wc-box p{font-size:12px;color:#514d43;font-family:var(--sans);margin-bottom:20px;line-height:1.8;white-space:pre-line}
+body[data-page="videos"] .wc-qr{width:180px;height:180px;max-width:100%;object-fit:contain;margin:0 auto 14px;border:3px solid rgba(184,144,42,.2)}
+body[data-page="videos"] .wc-close{padding:10px 24px;background:var(--ink);color:var(--paper);font-size:11px;letter-spacing:.15em;font-family:var(--sans);border:none;cursor:pointer;transition:background .2s}
+body[data-page="videos"] .wc-close:hover{background:var(--gold)}
+@media(max-width:768px){
+  body[data-page="videos"] .sec-hdr{gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  body[data-page="videos"] .sec-title{font-size:20px}
+  body[data-page="videos"] .sec-count{font-size:12px}
+  body.lang-en[data-page="videos"] .sec-title{letter-spacing:.04em}
+  #videos .platform-block{margin:24px 0}
+  #videos .platform-block+.platform-block{padding-top:22px}
+  #videos .platform-block>.club-name{font-size:18px}
+  #videos .platform-card,#videos .platform-block .hist-item{font-size:14px;overflow-wrap:anywhere}
+  #videos .platform-links a,#videos .platform-block .view-more{min-height:44px;display:inline-flex!important;align-items:center;justify-content:center}
+  #videos .platform-block .view-more{display:flex!important;width:100%;padding:10px}
+  #videos .platform-links{row-gap:0!important}
+  #video-grid-dynamic button{min-height:44px}
+  body[data-page="videos"] .wc-box{padding:24px}
+}
+@media(max-width:600px){#videos .hist-item.platform-card{gap:12px;padding:10px}}

@@ -47,7 +47,7 @@
     {page:'community',key:'nav-clubs',href:'/community.html',section:'clubs'},
     {page:'articles',key:'nav-articles',href:'/articles.html',section:'linkedin'},
     {page:'research',key:'nav-publications',href:'/research.html',section:'publications'},
-    {page:'videos',key:'nav-videos',href:'/#videos'},
+    {page:'videos',key:'nav-videos',href:'/videos.html',section:'videos'},
     {page:'fieldwork',key:'nav-fieldwork',href:'/#fieldwork'},
     {page:'resources',key:'nav-materials',href:'/resources.html',section:'materials'},
     {page:'about',key:'nav-about',href:'/about.html',section:'about-me'}
@@ -506,8 +506,98 @@
   };
 
   // Main content uses its own page dictionary; shared chrome keeps its approved vocabulary.
-  const pageTranslations = {resources:resourceTranslations,research:researchTranslations,community:communityTranslations,articles:articlesTranslations};
-  const pageTitleKeys = {about:"about-title",resources:"resources-title",research:"research-page-title",community:"community-page-title",articles:"articles-page-title"};
+  const videosTranslations = {
+    "zh-TW": {
+      "sec-videos": "短視頻",
+      "vid-series": "系列：漢傳佛教史｜唯識系列｜寺院與石窟｜印度佛教發展史",
+      "youtube-highlights": "YouTube｜佛學影片精選",
+      "youtube-playlist": "唯識思想｜完整播放清單 →",
+      "youtube-channel": "前往 TY Chiang 的 YouTube 頻道 →",
+      "wechat-highlights": "微信視頻號精選",
+      "video-note": "視頻號連結只能在微信App內打開。請在手機微信搜尋「金仙羊豆」或掃描下方二維碼，直接在視頻號觀看。",
+      "scan-watch": "掃碼觀看",
+      "bilibili-title": "B站｜佛學影片",
+      "bili-more": "查看其餘 10 部影片",
+      "bilibili-channel": "前往金仙羊豆 B站主頁 →",
+      "catalog-more": "查看更多影片",
+      "platform-channels": "微信視頻號",
+      "platform-wechat": "微信公眾號",
+      "wc-title": "在微信中觀看",
+      "wc-desc": "視頻號只能在微信App內觀看。\n請掃描二維碼關注「金仙羊豆」視頻號，或在微信搜尋「金仙羊豆」。",
+      "wc-close": "關閉",
+      "catalog-title": "B站、YouTube 及視頻號｜已公開影片",
+      "bili-published": "B站｜已公開影片（13 部）",
+      "videos-page-title": "影片｜金仙羊豆"
+    },
+    "zh-CN": {
+      "sec-videos": "短视频",
+      "vid-series": "系列：汉传佛教史｜唯识系列｜寺院与石窟｜印度佛教发展史",
+      "youtube-highlights": "YouTube｜佛学视频精选",
+      "youtube-playlist": "唯识思想｜完整播放列表 →",
+      "youtube-channel": "前往 TY Chiang 的 YouTube 频道 →",
+      "wechat-highlights": "微信视频号精选",
+      "video-note": "视频号链接只能在微信App内打开。请在手机微信搜索「金仙羊豆」或扫描下方二维码，直接在视频号观看。",
+      "scan-watch": "扫码观看",
+      "bilibili-title": "B站｜佛学视频",
+      "bili-more": "查看其余 10 部视频",
+      "bilibili-channel": "前往金仙羊豆 B站主页 →",
+      "catalog-more": "查看更多影片",
+      "platform-channels": "微信视频号",
+      "platform-wechat": "微信公众号",
+      "wc-title": "在微信中观看",
+      "wc-desc": "视频号只能在微信App内观看。\n请扫描二维码关注「金仙羊豆」视频号，或在微信搜索「金仙羊豆」。",
+      "wc-close": "关闭",
+      "catalog-title": "B站、YouTube 及视频号｜已公开影片",
+      "bili-published": "B站｜已公开视频（13 部）",
+      "videos-page-title": "视频｜金仙羊豆"
+    },
+    "ja": {
+      "sec-videos": "動画",
+      "vid-series": "シリーズ：漢伝仏教史｜唯識シリーズ｜寺院と石窟｜インド仏教発展史",
+      "youtube-highlights": "YouTube｜仏教動画特選",
+      "youtube-playlist": "唯識思想｜再生リスト →",
+      "youtube-channel": "TY Chiang の YouTube チャンネルへ →",
+      "wechat-highlights": "WeChat動画チャンネル特選",
+      "video-note": "動画はWeChatアプリ内でのみ視聴可能です。WeChatで「金仙羊豆」を検索するか、QRコードをスキャンしてください。",
+      "scan-watch": "QRコードで視聴",
+      "bilibili-title": "Bilibili｜仏教動画",
+      "bili-more": "残り10本の動画を見る",
+      "bilibili-channel": "金仙羊豆のBilibiliページへ →",
+      "catalog-more": "もっと見る",
+      "platform-channels": "WeChat動画",
+      "platform-wechat": "WeChat公式",
+      "wc-title": "WeChatで視聴",
+      "wc-desc": "動画チャンネルはWeChatアプリ内でのみ視聴可能です。\nQRコードをスキャンして「金仙羊豆」をフォローしてください。",
+      "wc-close": "閉じる",
+      "catalog-title": "Bilibili・YouTube・WeChat｜公開済み動画",
+      "bili-published": "Bilibili｜公開済み動画（13本）",
+      "videos-page-title": "動画｜金仙羊豆"
+    },
+    "en": {
+      "sec-videos": "Short Videos",
+      "vid-series": "Series: Chinese Buddhist History｜Yogacara Series｜Temples and Grottoes｜Development of Indian Buddhism",
+      "youtube-highlights": "YouTube | Buddhist Video Highlights",
+      "youtube-playlist": "Yogācāra Thought | Playlist →",
+      "youtube-channel": "Visit TY Chiang’s YouTube channel →",
+      "wechat-highlights": "WeChat Video Channel Highlights",
+      "video-note": "Video Channel links can only be opened within the WeChat app. Search \"金仙羊豆\" on WeChat or scan the QR code below.",
+      "scan-watch": "Scan to watch",
+      "bilibili-title": "Bilibili | Buddhist Videos",
+      "bili-more": "View 10 more videos",
+      "bilibili-channel": "Visit Jin Xian Yang Dou on Bilibili →",
+      "catalog-more": "More videos",
+      "platform-channels": "WeChat Video Channel",
+      "platform-wechat": "WeChat Official",
+      "wc-title": "Watch on WeChat",
+      "wc-desc": "Video Channel is only accessible within WeChat.\nScan the QR code or search \"金仙羊豆\" on WeChat.",
+      "wc-close": "Close",
+      "catalog-title": "Bilibili, YouTube & WeChat | Published videos",
+      "bili-published": "Bilibili | Published Videos (13)",
+      "videos-page-title": "Videos | Jin Xian Yang Dou"
+    }
+  };
+  const pageTranslations = {resources:resourceTranslations,research:researchTranslations,community:communityTranslations,articles:articlesTranslations,videos:videosTranslations};
+  const pageTitleKeys = {about:"about-title",resources:"resources-title",research:"research-page-title",community:"community-page-title",articles:"articles-page-title",videos:"videos-page-title"};
 
   const supported = lang => Object.prototype.hasOwnProperty.call(translations, lang);
   function readLanguage() {
@@ -656,18 +746,114 @@
     if(data.articles.length>4)artEl.appendChild(artMore);
   }
 
+  // Both static and generated scan buttons use the same dialog controller.
+  const wcPopup = document.getElementById('wcPopup');
+  const wcClose = wcPopup?.querySelector('.wc-close');
+  let wcOpener = null;
+  function showWcPopup(event) {
+    if (!wcPopup || !wcClose) return;
+    wcOpener = event.currentTarget;
+    wcPopup.classList.add('open');
+    wcClose.focus();
+  }
+  function hideWcPopup() {
+    if (!wcPopup?.classList.contains('open')) return;
+    wcPopup.classList.remove('open');
+    wcOpener?.focus();
+    wcOpener = null;
+  }
+  if (wcPopup && wcClose) {
+    document.querySelectorAll('#videos button[data-i18n="scan-watch"]').forEach(btn => btn.addEventListener('click',showWcPopup));
+    wcClose.addEventListener('click',hideWcPopup);
+    wcPopup.addEventListener('click',event => {
+      if (event.target === wcPopup) hideWcPopup();
+    });
+    document.addEventListener('keydown',event => {
+      if (event.key === 'Escape' && wcPopup.classList.contains('open')) {
+        event.preventDefault();
+        hideWcPopup();
+      }
+    });
+  }
+
+  function platformLink(link){
+    var labels={youtube:'YouTube',bilibili:'Bilibili',wechat:'WeChat',channels:'WeChat'};
+    if(!labels[link.platform])return null;
+    return publicLink(link.url,labels[link.platform]+' ↗','display:inline-block;margin:4px 12px 0 0;color:var(--gold);font-size:13px;text-decoration:underline',null,link.platform==='channels'?'platform-channels':link.platform==='wechat'?'platform-wechat':null);
+  }
+  function renderCatalog(data){
+    if(!Array.isArray(data.published))return;
+    var priority=['youtube','channels','bilibili'];
+    var groups={youtube:[],channels:[],bilibili:[]};
+    data.published.forEach(function(item){
+      var links=Array.isArray(item.links)?item.links:[];
+      priority.forEach(function(p){
+        var link=links.find(function(l){return l.platform===p;});
+        if(link)groups[p].push(Object.assign({},item,{date:link.date||item.date,title:link.title||item.title,cover:link.cover||item.cover}));
+      });
+    });
+    // Combine verified channel highlights and catalog records before applying the four-card limit.
+    (Array.isArray(data.videos)?data.videos:[]).forEach(function(item){
+      var url=item.links&&item.links.wechat;
+      var duplicate=groups.channels.find(function(v){
+        return v.id===item.id||(v.date===item.date&&v.title===item.title)||(url&&v.links.some(function(l){return l.platform==='channels'&&l.url===url;}));
+      });
+      if(duplicate){if(!duplicate.cover&&item.cover)duplicate.cover=item.cover;return;}
+      groups.channels.push(Object.assign({},item,{links:url?[{platform:'channels',url:url,date:item.date}]:[]}));
+    });
+    priority.forEach(function(p){groups[p].sort(function(a,b){return String(b.date).localeCompare(String(a.date));});});
+    function fill(el,items,limit,platform){
+      var list=textNode('div');
+      var more=textNode('details',null,'margin:12px 0');
+      more.appendChild(trNode('summary','catalog-more','cursor:pointer;color:var(--gold);font-size:14px;padding:8px 0'));
+      items.forEach(function(item,i){
+        var card=textNode('div',null,null,'hist-item platform-card');
+        addCover(card,item);
+        var copy=textNode('div',null,null,'platform-copy');
+        copy.appendChild(textNode('div',item.date||'','color:var(--sage);font-size:12px'));
+        copy.appendChild(textNode('div',item.title||''));
+        var links=textNode('div',null,null,'platform-links');
+        item.links.slice().sort(function(a,b){return (a.platform===platform?-1:priority.indexOf(a.platform))-(b.platform===platform?-1:priority.indexOf(b.platform));}).forEach(function(link){var a=platformLink(link);if(a)links.appendChild(a);});
+        if(platform==='channels'&&!item.links.some(function(l){return l.platform==='channels'&&publicLink(l.url,'');})){
+          var btn=trNode('button','scan-watch','cursor:pointer;border:0;background:none;padding:0;color:var(--gold);font-size:13px');btn.type='button';btn.addEventListener('click',showWcPopup);links.appendChild(btn);
+        }
+        copy.appendChild(links);card.appendChild(copy);
+        (i<limit?list:more).appendChild(card);
+      });
+      if(items.length>limit)list.appendChild(more);
+      el.appendChild(list);
+    }
+    var yt=document.getElementById('youtube-videos');
+    if(yt){
+      yt.replaceChildren(trNode('h3','youtube-highlights',null,'club-name'));
+      fill(yt,groups.youtube,4,'youtube');
+      yt.appendChild(publicLink('https://www.youtube.com/playlist?list=PLPQEtkFtZTiM','','margin:10px 0;padding:12px','hist-item','youtube-playlist'));
+      yt.appendChild(publicLink('https://www.youtube.com/channel/UCgW1MX14TboPAfY0lKBLNFg','',null,'view-more','youtube-channel'));
+    }
+    var wc=document.getElementById('channel-catalog');
+    if(wc)wc.replaceChildren();
+    var vidEl=document.getElementById('video-grid-dynamic');
+    if(vidEl){vidEl.replaceChildren();fill(vidEl,groups.channels,4,'channels');}
+    var bili=document.getElementById('bilibili-videos');
+    if(bili){
+      bili.replaceChildren(trNode('h3','bilibili-title',null,'club-name'));
+      fill(bili,groups.bilibili,4,'bilibili');
+      bili.appendChild(publicLink('https://space.bilibili.com/1749988213','',null,'view-more','bilibili-channel'));
+    }
+  }
+
   // A single content loader, gated by the page's data mount.
   function loadContent() {
     const artEl = document.getElementById('article-list-dynamic');
-    if (!artEl) return;
+    const videoEl = document.getElementById('video-grid-dynamic');
+    if (!artEl && !videoEl) return;
     fetch('content.json',{cache:'no-cache'}).then(function(r){
       if(!r.ok)throw Error('content');return r.json();
     }).then(function(data){
-      if(Array.isArray(data.articles)) {
-        renderArticles(artEl,data);
-        // Use the active language, including a switch while fetch was pending.
-        applyLanguage(document.documentElement.lang);
-      }
+      if (artEl && Array.isArray(data.articles)) renderArticles(artEl,data);
+      if (videoEl) renderCatalog(data);
+      // Use the active language, including a switch while fetch was pending.
+      applyLanguage(document.documentElement.lang);
     }).catch(function(){/* Keep static sections when the data file is unavailable. */});
   }
 
