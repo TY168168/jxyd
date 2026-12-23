@@ -326,7 +326,7 @@ body[data-page="home"] .home-host-link:hover{background:#e6bd64}
 }
 @media(max-width:600px){
   body[data-page="home"] .header-gallery{display:none}
-  body[data-page="home"] .home-grid{grid-template-columns:minmax(0,1fr)}
+  body[data-page="home"] .home-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
 }
 @media(prefers-reduced-motion:reduce){
   body[data-page="home"] .hc{animation:none}
