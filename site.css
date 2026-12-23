@@ -118,6 +118,13 @@ body[data-page="resources"] .ext-note,body[data-page="resources"] .ext-tag{font-
 .mat-card,.res-card,.res-card-expand,.res-card-hdr,.hist-item{min-width:0;overflow-wrap:anywhere}
 .mat-card>div,.res-card>div,.res-card-hdr>div{min-width:0}
 .res-card-hdr:focus-visible{outline:2px solid var(--gold-light);outline-offset:-2px}
+#art-card .art-heading-content{flex:1}
+#art-sub{display:none;gap:12px}
+#art-sub .art-group{display:grid;gap:4px;min-width:0}
+#art-sub h4{font-size:13px;font-weight:600;line-height:1.5;color:var(--ink-light);margin:0;overflow-wrap:anywhere}
+#art-sub .art-link-name{display:block;font-weight:600}
+#art-sub .art-link-desc{display:block;font-size:12px;line-height:1.6;color:#24211b;overflow-wrap:anywhere}
+
 @media(max-width:768px){
   .mat-grid,.res-grid{grid-template-columns:1fr}
   body[data-page="resources"] .sec-title{font-size:20px}
