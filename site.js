@@ -67,6 +67,7 @@
       }
       return el;
     };
+    const pageContent = mount.querySelector('[data-page-content]');
     const header = make('header','site-header');
     const brand = make('a','site-brand','site-brand');
     brand.href = '/';
@@ -86,10 +87,11 @@
     nav.setAttribute('aria-label','主導覽');
     for (const route of siteRoutes) {
       const active = route.page === page;
-      const item = make(active ? 'button' : 'a',active ? 'active' : '',route.key);
-      if (active) {
+      const inPage = active && route.section;
+      const item = make(inPage ? 'button' : 'a',active ? 'active' : '',route.key);
+      if (active) item.setAttribute('aria-current','page');
+      if (inPage) {
         item.type = 'button';
-        item.setAttribute('aria-current','page');
         item.dataset.currentSection = route.section;
       } else {
         item.href = route.href;
@@ -109,7 +111,10 @@
       crumb.setAttribute('aria-current','page');
       breadcrumb.append(crumb);
     }
-    mount.replaceWith(header,nav,breadcrumb);
+    // A supplied page-content block replaces the compact brand header; the same language controls and nav are reused.
+    const chrome = pageContent ? [langBar,pageContent,nav] : [header,nav];
+    if (current?.section) chrome.push(breadcrumb);
+    mount.replaceWith(...chrome);
   }
   mountChrome();
 
@@ -596,8 +601,198 @@
       "videos-page-title": "Videos | Jin Xian Yang Dou"
     }
   };
-  const pageTranslations = {resources:resourceTranslations,research:researchTranslations,community:communityTranslations,articles:articlesTranslations,videos:videosTranslations};
-  const pageTitleKeys = {about:"about-title",resources:"resources-title",research:"research-page-title",community:"community-page-title",articles:"articles-page-title",videos:"videos-page-title"};
+  const homeTranslations = {
+    "zh-TW": {
+      "eyebrow": "佛學讀書會平台",
+      "tagline": "以文字探問，以讀書會共修",
+      "stat-articles": "原創文章",
+      "stat-videos": "短視頻",
+      "stat-clubs": "讀書會",
+      "stat-followers": "關注者",
+      "site-brand": "金仙羊豆｜佛學讀書會平台",
+      "nav-clubs": "讀書會",
+      "nav-articles": "文章",
+      "nav-publications": "學術研究成果",
+      "nav-videos": "影片",
+      "nav-fieldwork": "佛教田野地圖",
+      "nav-materials": "學習資源",
+      "sec-about": "關於主理人",
+      "bio-name": "姜登雲 TY Chiang",
+      "bio-role": "佛學研究生・領導力教練・組織文化顧問",
+      "club1-name": "印度佛教史讀書會",
+      "club2-name": "維摩詰經解經班",
+      "club3-name": "《大智度論》共讀",
+      "nav-linkedin": "LinkedIn 文章",
+      "wechat-article-title": "微信公眾號｜原創文章",
+      "sec-materials": "學習材料下載",
+      "sec-resources": "推薦學習資源",
+      "home-series-1": "漢傳佛教史",
+      "home-series-2": "唯識系列",
+      "home-series-3": "寺院與石窟",
+      "home-series-4": "印度佛教發展史",
+      "home-start": "從這裡開始",
+      "home-note": "七個欄目，各自一頁",
+      "home-clubs-desc": "三個線上共讀班，進行中。",
+      "home-clubs-link": "進入讀書會 →",
+      "home-articles-desc": "領導力與佛學的長文寫作。",
+      "home-articles-link": "進入文章 →",
+      "home-research-desc": "已核實的公開發表與出版紀錄。",
+      "home-research-link": "進入學術研究成果 →",
+      "home-videos-desc": "微信視頻號、B站、YouTube 三個平台。",
+      "home-videos-link": "進入影片 →",
+      "home-fieldwork-desc": "走訪過的寺院與石窟，在地圖上逐點查看。",
+      "home-fieldwork-1": "佛教寺院",
+      "home-fieldwork-2": "石窟石刻",
+      "home-fieldwork-3": "博物館與文化遺址",
+      "home-fieldwork-link": "進入田野地圖 →",
+      "home-resources-desc": "讀書會講義與延伸閱讀，一處找齊。",
+      "home-resources-link": "進入學習資源 →",
+      "home-about-link": "認識主理人 →"
+    },
+    "zh-CN": {
+      "eyebrow": "佛学读书会平台",
+      "tagline": "以文字探问，以读书会共修",
+      "stat-articles": "原创文章",
+      "stat-videos": "短视频",
+      "stat-clubs": "读书会",
+      "stat-followers": "关注者",
+      "site-brand": "金仙羊豆｜佛学读书会平台",
+      "nav-clubs": "读书会",
+      "nav-articles": "文章",
+      "nav-publications": "学术研究成果",
+      "nav-videos": "视频",
+      "nav-fieldwork": "佛教田野地图",
+      "nav-materials": "学习资源",
+      "sec-about": "关于主理人",
+      "bio-name": "姜登云 TY Chiang",
+      "bio-role": "佛学研究生・领导力教练・组织文化顾问",
+      "club1-name": "印度佛教史读书会",
+      "club2-name": "维摩诘经解经班",
+      "club3-name": "《大智度论》共读",
+      "nav-linkedin": "LinkedIn 文章",
+      "wechat-article-title": "微信公众号｜原创文章",
+      "sec-materials": "学习材料下载",
+      "sec-resources": "推荐学习资源",
+      "home-series-1": "汉传佛教史",
+      "home-series-2": "唯识系列",
+      "home-series-3": "寺院与石窟",
+      "home-series-4": "印度佛教发展史",
+      "home-start": "从这里开始",
+      "home-note": "七个栏目，各自一页",
+      "home-clubs-desc": "三个线上共读班，进行中。",
+      "home-clubs-link": "进入读书会 →",
+      "home-articles-desc": "领导力与佛学的长文写作。",
+      "home-articles-link": "进入文章 →",
+      "home-research-desc": "已核实的公开发表与出版记录。",
+      "home-research-link": "进入学术研究成果 →",
+      "home-videos-desc": "微信视频号、B站、YouTube 三个平台。",
+      "home-videos-link": "进入视频 →",
+      "home-fieldwork-desc": "走访过的寺院与石窟，在地图上逐点查看。",
+      "home-fieldwork-1": "佛教寺院",
+      "home-fieldwork-2": "石窟石刻",
+      "home-fieldwork-3": "博物馆与文化遗址",
+      "home-fieldwork-link": "进入田野地图 →",
+      "home-resources-desc": "读书会讲义与延伸阅读，一处找齐。",
+      "home-resources-link": "进入学习资源 →",
+      "home-about-link": "认识主理人 →"
+    },
+    "ja": {
+      "eyebrow": "仏教読書会プラットフォーム",
+      "tagline": "文字で探究し、読書会で共修する",
+      "stat-articles": "オリジナル記事",
+      "stat-videos": "動画",
+      "stat-clubs": "読書会",
+      "stat-followers": "フォロワー",
+      "site-brand": "金仙羊豆｜仏教を共に学ぶ読書会",
+      "nav-clubs": "読書会",
+      "nav-articles": "記事",
+      "nav-publications": "研究業績",
+      "nav-videos": "動画",
+      "nav-fieldwork": "フィールドマップ",
+      "nav-materials": "学習資料",
+      "sec-about": "主宰者について",
+      "bio-name": "姜登雲 TY Chiang",
+      "bio-role": "仏教学の大学院生・リーダーシップコーチ・組織文化コンサルタント",
+      "club1-name": "インド仏教史読書会",
+      "club2-name": "維摩経 解経クラス",
+      "club3-name": "『大智度論』輪読会",
+      "nav-linkedin": "LinkedIn 記事",
+      "wechat-article-title": "WeChat公式｜オリジナル記事",
+      "sec-materials": "学習資料ダウンロード",
+      "sec-resources": "おすすめ学習リソース",
+      "home-series-1": "漢伝仏教史",
+      "home-series-2": "唯識シリーズ",
+      "home-series-3": "寺院と石窟",
+      "home-series-4": "インド仏教発展史",
+      "home-start": "ここから始める",
+      "home-note": "7つのセクション",
+      "home-clubs-desc": "3つのオンライン読書会を開催中。",
+      "home-clubs-link": "読書会へ →",
+      "home-articles-desc": "リーダーシップと仏教学の長文記事。",
+      "home-articles-link": "記事へ →",
+      "home-research-desc": "確認済みの学会発表・出版記録。",
+      "home-research-link": "研究業績へ →",
+      "home-videos-desc": "WeChat動画チャンネル・Bilibili・YouTube の3プラットフォーム。",
+      "home-videos-link": "動画へ →",
+      "home-fieldwork-desc": "訪れた寺院と石窟を地図で一つずつ確認できます。",
+      "home-fieldwork-1": "仏教寺院",
+      "home-fieldwork-2": "石窟・石刻",
+      "home-fieldwork-3": "博物館・文化遺産",
+      "home-fieldwork-link": "フィールドマップへ →",
+      "home-resources-desc": "読書会の資料と参考リソースをまとめて。",
+      "home-resources-link": "学習資料へ →",
+      "home-about-link": "主宰者について →"
+    },
+    "en": {
+      "eyebrow": "Buddhist Study Community",
+      "tagline": "Explore through words, cultivate through reading",
+      "stat-articles": "Articles",
+      "stat-videos": "Videos",
+      "stat-clubs": "Study Groups",
+      "stat-followers": "Followers",
+      "site-brand": "Jin Xian Yang Dou | Buddhist Study Community",
+      "nav-clubs": "Study Groups",
+      "nav-articles": "Articles",
+      "nav-publications": "Research",
+      "nav-videos": "Videos",
+      "nav-fieldwork": "Fieldwork Map",
+      "nav-materials": "Resources",
+      "sec-about": "About the Host",
+      "bio-name": "姜登雲 TY Chiang",
+      "bio-role": "Doctoral Student in Buddhist Studies · Leadership Coach · Organizational Culture Consultant",
+      "club1-name": "History of Indian Buddhism",
+      "club2-name": "Vimalakirti Sutra Study Class",
+      "club3-name": "Mahāprajñāpāramitāśāstra Reading Group",
+      "nav-linkedin": "LinkedIn Articles",
+      "wechat-article-title": "WeChat Official | Original Articles",
+      "sec-materials": "Study Materials",
+      "sec-resources": "Recommended Resources",
+      "home-series-1": "Chinese Buddhist History",
+      "home-series-2": "Yogacara Series",
+      "home-series-3": "Temples and Grottoes",
+      "home-series-4": "Development of Indian Buddhism",
+      "home-start": "Start Here",
+      "home-note": "Seven sections, one page each",
+      "home-clubs-desc": "Three online study groups, now in session.",
+      "home-clubs-link": "Go to Study Groups →",
+      "home-articles-desc": "Long-form writing on leadership and Buddhist studies.",
+      "home-articles-link": "Go to Articles →",
+      "home-research-desc": "Verified presentations and publications.",
+      "home-research-link": "Go to Research →",
+      "home-videos-desc": "On WeChat Video Channel, Bilibili and YouTube.",
+      "home-videos-link": "Go to Videos →",
+      "home-fieldwork-desc": "Temples and grottoes visited, shown point by point on a map.",
+      "home-fieldwork-1": "Buddhist temples",
+      "home-fieldwork-2": "Grottoes and rock carvings",
+      "home-fieldwork-3": "Museums and heritage sites",
+      "home-fieldwork-link": "Go to Fieldwork Map →",
+      "home-resources-desc": "Study group handouts and further reading in one place.",
+      "home-resources-link": "Go to Resources →",
+      "home-about-link": "About the Host →"
+    }
+  };
+  const pageTranslations = {resources:resourceTranslations,research:researchTranslations,community:communityTranslations,articles:articlesTranslations,videos:videosTranslations,home:homeTranslations};
+  const pageTitleKeys = {about:"about-title",resources:"resources-title",research:"research-page-title",community:"community-page-title",articles:"articles-page-title",videos:"videos-page-title",home:"site-brand"};
 
   const supported = lang => Object.prototype.hasOwnProperty.call(translations, lang);
   function readLanguage() {
@@ -656,7 +851,7 @@
     document.body.classList.toggle('lang-ja',lang === 'ja');
     document.body.classList.toggle('lang-en',lang === 'en');
     targets.forEach(([el,key]) => {
-      const localDictionary = el.closest('main') ? pageDictionary : dictionary;
+      const localDictionary = el.closest('main, [data-page-content]') ? pageDictionary : dictionary;
       el.textContent = localDictionary[key] ?? originals.get(el);
     });
     document.querySelectorAll('[data-i18n-alt]').forEach(el => {
