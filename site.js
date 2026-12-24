@@ -21,10 +21,10 @@
   const STORAGE_KEY = 'jxyd-language';
   const translations = {
     'zh-TW': {
-      'site-brand':'金仙羊豆｜佛學讀書會平台','nav-home':'首頁','nav-clubs':'讀書會','nav-articles':'文章','nav-publications':'學術研究成果','nav-videos':'影片','nav-fieldwork':'佛教田野地圖','nav-materials':'學習資源','nav-about':'關於','sec-about':'關於主理人','bio-research':'研究方向：漢傳佛教寺院制度、清規與戒律，並關注佛教思想史與佛典詮釋。','about-title':'關於｜金仙羊豆'
+      'site-brand':'金仙羊豆','nav-home':'首頁','nav-clubs':'讀書會','nav-articles':'文章','nav-publications':'學術研究成果','nav-videos':'影片','nav-fieldwork':'佛教田野地圖','nav-materials':'學習資源','nav-about':'關於','sec-about':'關於主理人','bio-research':'研究方向：漢傳佛教寺院制度、清規與戒律，並關注佛教思想史與佛典詮釋。','about-title':'金仙羊豆｜關於'
     },
     'zh-CN': {
-      'site-brand':'金仙羊豆｜佛学读书会平台','nav-home':'首页','nav-clubs':'读书会','nav-articles':'文章','nav-publications':'学术研究成果','nav-videos':'视频','nav-fieldwork':'佛教田野地图','nav-materials':'学习资源','nav-about':'关于','sec-about':'关于主理人','bio-research':'研究方向：汉传佛教寺院制度、清规与戒律，并关注佛教思想史与佛典诠释。','about-title':'关于｜金仙羊豆',
+      'site-brand':'金仙羊豆','nav-home':'首页','nav-clubs':'读书会','nav-articles':'文章','nav-publications':'学术研究成果','nav-videos':'视频','nav-fieldwork':'佛教田野地图','nav-materials':'学习资源','nav-about':'关于','sec-about':'关于主理人','bio-research':'研究方向：汉传佛教寺院制度、清规与戒律，并关注佛教思想史与佛典诠释。','about-title':'金仙羊豆｜关于',
       'bio-name':'姜登云 TY Chiang','bio-role':'佛学研究生・领导力教练・组织文化顾问',
       'bio-1':'从安全帽工地到禅堂案桌，我的生命是一场持续的转化旅程。',
       'bio-2':'职业起点是「建设」——土木工程出身，早年在菲律宾、印尼、马来西亚主持跨国工程项目；后加入喜利得（Hilti）逾十年，从销售前线转至大中华区人才发展。我发现，「建设人」远比「建设楼」更具挑战，也更有意义。',
@@ -34,7 +34,7 @@
       'bio-video':'自我介绍短视频','bio-overseas':'境外用户｜YouTube 观看','bio-mainland':'境内用户｜百度网盘观看','bio-code':'提取码 tyeg →','bio-frame':'姜登云自我介绍'
     },
     ja: {
-      'site-brand':'金仙羊豆｜仏教を共に学ぶ読書会','nav-home':'ホーム','nav-clubs':'読書会','nav-articles':'記事','nav-publications':'研究成果','nav-videos':'動画','nav-fieldwork':'フィールドマップ','nav-materials':'学習資料','nav-about':'プロフィール','sec-about':'主宰者について','bio-research':'研究分野：漢伝仏教の寺院制度、清規と戒律、仏教思想史および仏典解釈。','about-title':'プロフィール｜金仙羊豆',
+      'site-brand':'金仙羊豆','nav-home':'ホーム','nav-clubs':'読書会','nav-articles':'記事','nav-publications':'研究成果','nav-videos':'動画','nav-fieldwork':'フィールドマップ','nav-materials':'学習資料','nav-about':'プロフィール','sec-about':'主宰者について','bio-research':'研究分野：漢伝仏教の寺院制度、清規と戒律、仏教思想史および仏典解釈。','about-title':'金仙羊豆｜プロフィール',
       'bio-name':'姜登雲 TY Chiang','bio-role':'仏教学の大学院生・リーダーシップコーチ・組織文化コンサルタント',
       'bio-1':'ヘルメットをかぶる工事現場から禅堂の机へ。私の人生は絶え間ない変容の旅です。',
       'bio-2':'私のキャリアの出発点は「建設」でした。土木工学を学び、若い頃はフィリピン、インドネシア、マレーシアで国際的な建設プロジェクトを指揮しました。その後、ヒルティ（Hilti）に十年以上勤務し、営業の最前線から中華圏の人材開発へと移りました。「建物を造る」よりも「人を育てる」ほうがはるかに難しく、また意義深いと気づいたのです。',
@@ -44,7 +44,7 @@
       'bio-video':'自己紹介の短い動画','bio-overseas':'中国国外の方｜YouTubeで視聴','bio-mainland':'中国国内の方｜百度網盤で視聴','bio-code':'アクセスコード tyeg →','bio-frame':'姜登雲の自己紹介'
     },
     en: {
-      'site-brand':'Jin Xian Yang Dou | Buddhist Study Community','nav-home':'Home','nav-clubs':'Study Groups','nav-articles':'Articles','nav-publications':'Research','nav-videos':'Videos','nav-fieldwork':'Fieldwork Map','nav-materials':'Resources','nav-about':'About','sec-about':'About the Founder','bio-research':'Research interests: Chinese Buddhist monastic institutions, monastic regulations and Vinaya, Buddhist intellectual history, and textual interpretation.','about-title':'About | Jin Xian Yang Dou',
+      'site-brand':'Jin Xian Yang Dou','nav-home':'Home','nav-clubs':'Study Groups','nav-articles':'Articles','nav-publications':'Research','nav-videos':'Videos','nav-fieldwork':'Fieldwork Map','nav-materials':'Resources','nav-about':'About','sec-about':'About the Founder','bio-research':'Research interests: Chinese Buddhist monastic institutions, monastic regulations and Vinaya, Buddhist intellectual history, and textual interpretation.','about-title':'Jin Xian Yang Dou | About',
       'bio-name':'姜登雲 TY Chiang','bio-role':'Doctoral Student in Buddhist Studies · Leadership Coach · Organizational Culture Consultant',
       'bio-1':'From hard hats on construction sites to desks in meditation halls, my life has been a journey of continual transformation.',
       'bio-2':'My career began in “construction.” With a background in civil engineering, I led multinational engineering projects in the Philippines, Indonesia and Malaysia early in my career. I then spent over a decade at Hilti, moving from frontline sales to talent development in Greater China. I discovered that developing people is far more challenging, and more meaningful, than constructing buildings.',
@@ -85,6 +85,7 @@
     const header = make('header','site-header');
     const brand = make('a','site-brand','site-brand');
     brand.href = '/';
+    if (page !== 'home' && current) brand.textContent = dictionary['site-brand'] + '｜' + dictionary[current.key];
     const langBar = make('div','lang-bar');
     langBar.setAttribute('aria-label','Language');
     for (const [lang,label] of [['zh-TW','繁體'],['zh-CN','简体'],['ja','日本語'],['en','EN']]) {
@@ -287,7 +288,7 @@
       "resource-bili-note": "↗ bilibili.com（境內外可用）",
       "resource-art-note": "精選圖像與影音連結",
       "resource-pending": "（連結待更新）",
-      "resources-title": "學習資源｜金仙羊豆"
+      "resources-title": "金仙羊豆｜學習資源"
     },
     "zh-CN": {
       "sec-materials": "学习材料下载",
@@ -362,7 +363,7 @@
       "resource-bili-note": "↗ bilibili.com（境内外可用）",
       "resource-art-note": "精选图像与影音链接",
       "resource-pending": "（链接待更新）",
-      "resources-title": "学习资源｜金仙羊豆"
+      "resources-title": "金仙羊豆｜学习资源"
     },
     "ja": {
       "sec-materials": "学習資料ダウンロード",
@@ -437,7 +438,7 @@
       "resource-bili-note": "↗ bilibili.com（中国国内外で利用可）",
       "resource-art-note": "厳選画像・映像リンク",
       "resource-pending": "（リンク更新待ち）",
-      "resources-title": "学習資料｜金仙羊豆"
+      "resources-title": "金仙羊豆｜学習資料"
     },
     "en": {
       "sec-materials": "Study Materials",
@@ -512,7 +513,7 @@
       "resource-bili-note": "↗ bilibili.com (available inside and outside mainland China)",
       "resource-art-note": "Curated image and audiovisual links",
       "resource-pending": "(Link pending update)",
-      "resources-title": "Resources | Jin Xian Yang Dou"
+      "resources-title": "Jin Xian Yang Dou | Resources"
     }
   };
 
@@ -528,7 +529,7 @@
       "pub-type2": "共同編寫著作",
       "pub-source2": "出版社資訊 ↗",
       "pub-disclaimer": "目前僅列可查證的公開發表與出版紀錄；未經確認的全文、未發表稿件不公開。",
-      "research-page-title": "學術研究成果｜金仙羊豆"
+      "research-page-title": "金仙羊豆｜學術研究成果"
     },
     "zh-CN": {
       "nav-publications": "学术研究成果",
@@ -540,7 +541,7 @@
       "pub-type2": "共同编写著作",
       "pub-source2": "出版社信息 ↗",
       "pub-disclaimer": "目前仅列可查证的公开发表与出版记录；未经确认的全文、未发表稿件不公开。",
-      "research-page-title": "学术研究成果｜金仙羊豆"
+      "research-page-title": "金仙羊豆｜学术研究成果"
     },
     "en": {
       "nav-publications": "Academic Research",
@@ -552,7 +553,7 @@
       "pub-type2": "Co-authored compilation",
       "pub-source2": "Publisher information ↗",
       "pub-disclaimer": "Only verifiable public publication and presentation records are listed. Unapproved full texts and unpublished drafts are not displayed.",
-      "research-page-title": "Academic Research | Jin Xian Yang Dou"
+      "research-page-title": "Jin Xian Yang Dou | Academic Research"
     },
     "ja": {
       "nav-publications": "学術研究成果",
@@ -564,7 +565,7 @@
       "pub-type2": "共同編纂",
       "pub-source2": "出版社情報 ↗",
       "pub-disclaimer": "公開記録のみ掲載。未確認の全文・未発表原稿は公開しません。",
-      "research-page-title": "学術研究成果｜金仙羊豆"
+      "research-page-title": "金仙羊豆｜研究成果"
     }
   };
 
@@ -587,7 +588,7 @@
       "club3-source": "CBETA 原典（T1509）",
       "signup": "報名方式：微信視頻號「金仙羊豆」留言即可",
       "signup-qr-note": "掃碼關注視頻號 · 留言報名",
-      "community-page-title": "讀書會｜金仙羊豆"
+      "community-page-title": "金仙羊豆｜讀書會"
     },
     "zh-CN": {
       "sec-clubs": "读书会",
@@ -607,7 +608,7 @@
       "club3-source": "CBETA 原典（T1509）",
       "signup": "报名方式：微信视频号「金仙羊豆」留言即可",
       "signup-qr-note": "扫码关注视频号 · 留言报名",
-      "community-page-title": "读书会｜金仙羊豆"
+      "community-page-title": "金仙羊豆｜读书会"
     },
     "ja": {
       "sec-clubs": "読書会",
@@ -627,7 +628,7 @@
       "club3-source": "CBETA 原典（T1509）",
       "signup": "参加申込：WeChat動画チャンネル「金仙羊豆」へメッセージ",
       "signup-qr-note": "QRコードで動画チャンネルをフォローし、メッセージで申込",
-      "community-page-title": "読書会｜金仙羊豆"
+      "community-page-title": "金仙羊豆｜読書会"
     },
     "en": {
       "sec-clubs": "Study Groups",
@@ -647,7 +648,7 @@
       "club3-source": "CBETA source text (T1509)",
       "signup": "To join: leave a message on the WeChat Video Channel \"金仙羊豆\"",
       "signup-qr-note": "Scan to follow the Video Channel, then message to register",
-      "community-page-title": "Study Groups | Jin Xian Yang Dou"
+      "community-page-title": "Jin Xian Yang Dou | Study Groups"
     }
   };
 
@@ -662,7 +663,7 @@
       "wechat-article-title": "微信公眾號｜原創文章",
       "view-all-articles": "掃碼關注微信公眾號，閱讀更多文章 →",
       "article-more": "查看更多文章",
-      "articles-page-title": "文章｜金仙羊豆"
+      "articles-page-title": "金仙羊豆｜文章"
     },
     "zh-CN": {
       "nav-linkedin": "LinkedIn 文章",
@@ -674,7 +675,7 @@
       "wechat-article-title": "微信公众号｜原创文章",
       "view-all-articles": "扫码关注微信公众号，阅读更多文章 →",
       "article-more": "查看更多文章",
-      "articles-page-title": "文章｜金仙羊豆"
+      "articles-page-title": "金仙羊豆｜文章"
     },
     "ja": {
       "nav-linkedin": "LinkedIn 記事",
@@ -686,7 +687,7 @@
       "wechat-article-title": "WeChat公式｜オリジナル記事",
       "view-all-articles": "WeChat公式アカウントをフォローして記事を読む →",
       "article-more": "他の記事を見る",
-      "articles-page-title": "記事｜金仙羊豆"
+      "articles-page-title": "金仙羊豆｜記事"
     },
     "en": {
       "nav-linkedin": "LinkedIn Articles",
@@ -698,7 +699,7 @@
       "wechat-article-title": "WeChat Official | Original Articles",
       "view-all-articles": "Scan to follow our WeChat official account and read more →",
       "article-more": "More articles",
-      "articles-page-title": "Articles | Jin Xian Yang Dou"
+      "articles-page-title": "Jin Xian Yang Dou | Articles"
     }
   };
 
@@ -722,7 +723,7 @@
       "wc-title": "在微信中觀看",
       "wc-desc": "視頻號只能在微信App內觀看。\n請掃描二維碼關注「金仙羊豆」視頻號，或在微信搜尋「金仙羊豆」。",
       "wc-close": "關閉",
-      "videos-page-title": "影片｜金仙羊豆"
+      "videos-page-title": "金仙羊豆｜影片"
     },
     "zh-CN": {
       "sec-videos": "视频",
@@ -742,7 +743,7 @@
       "wc-title": "在微信中观看",
       "wc-desc": "视频号只能在微信App内观看。\n请扫描二维码关注「金仙羊豆」视频号，或在微信搜索「金仙羊豆」。",
       "wc-close": "关闭",
-      "videos-page-title": "视频｜金仙羊豆"
+      "videos-page-title": "金仙羊豆｜视频"
     },
     "ja": {
       "sec-videos": "動画",
@@ -762,7 +763,7 @@
       "wc-title": "WeChatで視聴",
       "wc-desc": "動画チャンネルはWeChatアプリ内でのみ視聴可能です。\nQRコードをスキャンして「金仙羊豆」をフォローしてください。",
       "wc-close": "閉じる",
-      "videos-page-title": "動画｜金仙羊豆"
+      "videos-page-title": "金仙羊豆｜動画"
     },
     "en": {
       "sec-videos": "Videos",
@@ -782,18 +783,17 @@
       "wc-title": "Watch on WeChat",
       "wc-desc": "Video Channel is only accessible within WeChat.\nScan the QR code or search \"金仙羊豆\" on WeChat.",
       "wc-close": "Close",
-      "videos-page-title": "Videos | Jin Xian Yang Dou"
+      "videos-page-title": "Jin Xian Yang Dou | Videos"
     }
   };
   const homeTranslations = {
     "zh-TW": {
-      "eyebrow": "佛學讀書會平台",
       "tagline": "以文字探問，以讀書會共修",
       "stat-articles": "原創文章",
       "stat-videos": "短視頻",
       "stat-clubs": "讀書會",
       "stat-followers": "關注者",
-      "site-brand": "金仙羊豆｜佛學讀書會平台",
+      "site-brand": "金仙羊豆",
       "nav-clubs": "讀書會",
       "nav-articles": "文章",
       "nav-publications": "學術研究成果",
@@ -834,13 +834,12 @@
       "home-about-link": "認識主理人 →"
     },
     "zh-CN": {
-      "eyebrow": "佛学读书会平台",
       "tagline": "以文字探问，以读书会共修",
       "stat-articles": "原创文章",
       "stat-videos": "短视频",
       "stat-clubs": "读书会",
       "stat-followers": "关注者",
-      "site-brand": "金仙羊豆｜佛学读书会平台",
+      "site-brand": "金仙羊豆",
       "nav-clubs": "读书会",
       "nav-articles": "文章",
       "nav-publications": "学术研究成果",
@@ -881,13 +880,12 @@
       "home-about-link": "认识主理人 →"
     },
     "ja": {
-      "eyebrow": "仏教読書会プラットフォーム",
       "tagline": "文字で探究し、読書会で共修する",
       "stat-articles": "オリジナル記事",
       "stat-videos": "動画",
       "stat-clubs": "読書会",
       "stat-followers": "フォロワー",
-      "site-brand": "金仙羊豆｜仏教を共に学ぶ読書会",
+      "site-brand": "金仙羊豆",
       "nav-clubs": "読書会",
       "nav-articles": "記事",
       "nav-publications": "研究成果",
@@ -928,13 +926,12 @@
       "home-about-link": "主宰者について →"
     },
     "en": {
-      "eyebrow": "Buddhist Study Community",
       "tagline": "Explore through words, cultivate through reading",
       "stat-articles": "Articles",
       "stat-videos": "Videos",
       "stat-clubs": "Study Groups",
       "stat-followers": "Followers",
-      "site-brand": "Jin Xian Yang Dou | Buddhist Study Community",
+      "site-brand": "Jin Xian Yang Dou",
       "nav-clubs": "Study Groups",
       "nav-articles": "Articles",
       "nav-publications": "Research",
@@ -1031,7 +1028,7 @@
       "fw-aria-minus": "縮小",
       "fw-aria-reset": "重設視野",
       "fw-placeholder-search": "例：京都、五臺山、靈隱寺",
-      "fieldwork-page-title": "佛教田野地圖｜金仙羊豆"
+      "fieldwork-page-title": "金仙羊豆｜佛教田野地圖"
     },
     "zh-CN": {
       "nav-fieldwork": "佛教田野地图",
@@ -1088,7 +1085,7 @@
       "fw-aria-minus": "缩小",
       "fw-aria-reset": "重置视野",
       "fw-placeholder-search": "例：京都、五臺山、靈隱寺",
-      "fieldwork-page-title": "佛教田野地图｜金仙羊豆"
+      "fieldwork-page-title": "金仙羊豆｜佛教田野地图"
     },
     "ja": {
       "nav-fieldwork": "仏教フィールドマップ",
@@ -1145,7 +1142,7 @@
       "fw-aria-minus": "縮小",
       "fw-aria-reset": "表示をリセット",
       "fw-placeholder-search": "例：京都、五臺山、靈隱寺",
-      "fieldwork-page-title": "フィールドマップ｜金仙羊豆"
+      "fieldwork-page-title": "金仙羊豆｜フィールドマップ"
     },
     "en": {
       "nav-fieldwork": "Fieldwork Map",
@@ -1202,7 +1199,7 @@
       "fw-aria-minus": "Zoom out",
       "fw-aria-reset": "Reset view",
       "fw-placeholder-search": "e.g. 京都, 五臺山, 靈隱寺",
-      "fieldwork-page-title": "Fieldwork Map | Jin Xian Yang Dou"
+      "fieldwork-page-title": "Jin Xian Yang Dou | Fieldwork Map"
     }
   };
   const pageTranslations = {resources:resourceTranslations,research:researchTranslations,community:communityTranslations,articles:articlesTranslations,videos:videosTranslations,home:homeTranslations,fieldwork:fieldworkTranslations};
@@ -1279,7 +1276,11 @@
     }
     if (frame) frame.title = dictionary['bio-frame'] ?? frameTitle;
     const title = pageDictionary[pageTitleKeys[page]];
-    if (title) document.title = title;
+    if (title) {
+      document.title = title;
+      const brand = document.querySelector('.site-brand');
+      if (brand && page !== 'home') brand.textContent = title;
+    }
     buttons.forEach(btn => {
       const active = btn.dataset.lang === lang;
       btn.classList.toggle('active',active);
