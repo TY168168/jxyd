@@ -54,9 +54,11 @@ body.lang-en .site-footer .f-name{letter-spacing:.1em}
   .site-nav a,.site-nav button{font-size:14px;letter-spacing:0;padding-inline:2px}
 }
 @media(max-width:1024px){
+  body.lang-en .site-nav [data-i18n="nav-publications"]{white-space:normal;line-height:1.05;font-size:14px;padding:8px 2px}
   body.lang-ja .site-nav [data-i18n="nav-fieldwork"]{font-size:11px;letter-spacing:0;padding-inline:2px}
 }
 @media(max-width:768px){
+  body.lang-en .site-nav [data-i18n="nav-publications"]{padding-block:6px}
   body.lang-en .site-nav [data-i18n="nav-fieldwork"]{font-size:12px;letter-spacing:0}
 }
 @media(max-width:1000px){

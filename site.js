@@ -44,7 +44,7 @@
       'bio-video':'自己紹介の短い動画','bio-overseas':'中国国外の方｜YouTubeで視聴','bio-mainland':'中国国内の方｜百度網盤で視聴','bio-code':'アクセスコード tyeg →','bio-frame':'姜登雲の自己紹介'
     },
     en: {
-      'site-brand':'Jin Xian Yang Dou','nav-home':'Home','nav-clubs':'Study Groups','nav-articles':'Articles','nav-publications':'Research','nav-videos':'Videos','nav-fieldwork':'Fieldwork Map','nav-materials':'Resources','nav-about':'About','sec-about':'About the Founder','bio-research':'Research interests: Chinese Buddhist monastic institutions, monastic regulations and Vinaya, Buddhist intellectual history, and textual interpretation.','about-title':'Jin Xian Yang Dou | About',
+      'site-brand':'Jin Xian Yang Dou','nav-home':'Home','nav-clubs':'Study Groups','nav-articles':'Articles','nav-publications':'Academic Research','nav-videos':'Videos','nav-fieldwork':'Fieldwork Map','nav-materials':'Resources','nav-about':'About','sec-about':'About the Founder','bio-research':'Research interests: Chinese Buddhist monastic institutions, monastic regulations and Vinaya, Buddhist intellectual history, and textual interpretation.','about-title':'Jin Xian Yang Dou | About',
       'bio-name':'姜登雲 TY Chiang','bio-role':'Doctoral Student in Buddhist Studies · Leadership Coach · Organizational Culture Consultant',
       'bio-1':'From hard hats on construction sites to desks in meditation halls, my life has been a journey of continual transformation.',
       'bio-2':'My career began in “construction.” With a background in civil engineering, I led multinational engineering projects in the Philippines, Indonesia and Malaysia early in my career. I then spent over a decade at Hilti, moving from frontline sales to talent development in Greater China. I discovered that developing people is far more challenging, and more meaningful, than constructing buildings.',
@@ -934,7 +934,7 @@
       "site-brand": "Jin Xian Yang Dou",
       "nav-clubs": "Study Groups",
       "nav-articles": "Articles",
-      "nav-publications": "Research",
+      "nav-publications": "Academic Research",
       "nav-videos": "Videos",
       "nav-fieldwork": "Fieldwork Map",
       "nav-materials": "Resources",
