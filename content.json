@@ -30,6 +30,15 @@
   ],
   "videos": [
     {
+      "id": "wc-20261223-kenninji",
+      "title": "佛教田野｜京都建仁寺",
+      "date": "2026-12-23",
+      "links": {
+        "wechat": ""
+      },
+      "cover": "wc-20261223-kenninji.jpg"
+    },
+    {
       "id": "wc-20261222-tiantai",
       "title": "漢傳佛教史 D35｜天台開宗：一起坐禪的人從四十個變成兩百個，得法的從二十個變成不到十個",
       "date": "2026-12-22",
@@ -112,6 +121,97 @@
     }
   ],
   "published": [
+    {
+      "id": "yt-BpIaiYR9p30",
+      "title": "唯識無境：不是否定世界，而是否定被錯認的境｜30天讀懂唯識 D05",
+      "date": "2026-12-24",
+      "links": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=BpIaiYR9p30",
+          "date": "2026-12-24",
+          "cover": "cover-BpIaiYR9p30.jpg"
+        }
+      ]
+    },
+    {
+      "id": "bili-BV19EUqzvEBV",
+      "title": "早期佛教如何看待咒术？从禁止邪命到护咒与密教的发展",
+      "date": "2026-12-24",
+      "links": [
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV19EUqzvEBV/",
+          "date": "2026-12-24",
+          "cover": "cover-BV19EUqzvEBV.jpg"
+        }
+      ]
+    },
+    {
+      "id": "yt-6hCLKk5z23k",
+      "title": "十八層地獄：佛經裡其實沒有？從八熱八寒到民間再造的千年演變｜印度佛教史",
+      "date": "2026-12-23",
+      "links": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=6hCLKk5z23k",
+          "date": "2026-12-23",
+          "cover": "cover-6hCLKk5z23k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "yt-KMqJ1ZkzUU0",
+      "title": "所取與能取：我們如何把經驗分成「我」和「對象」｜30天讀懂唯識 D04",
+      "date": "2026-12-23",
+      "links": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=KMqJ1ZkzUU0",
+          "date": "2026-12-23",
+          "cover": "cover-KMqJ1ZkzUU0.jpg"
+        }
+      ]
+    },
+    {
+      "id": "bili-BV1aWUqzwE9Q",
+      "title": "108种烦恼的「体检报告」：阿毘达磨论师如何用矩阵解构人类心灵",
+      "date": "2026-12-23",
+      "links": [
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV1aWUqzwE9Q/",
+          "date": "2026-12-23",
+          "cover": "cover-BV1aWUqzwE9Q.jpg"
+        }
+      ]
+    },
+    {
+      "id": "yt-YHbR7GO8eN8",
+      "title": "劫：一個「劫」有多久？佛教宇宙觀裡「成住壞空」的時間架構｜印度佛教史",
+      "date": "2026-12-22",
+      "links": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=YHbR7GO8eN8",
+          "date": "2026-12-22",
+          "cover": "cover-YHbR7GO8eN8.jpg"
+        }
+      ]
+    },
+    {
+      "id": "bili-BV1EkUYzYEkg",
+      "title": "佛性与自性：从龙树中观、如来藏到禅宗的概念之争",
+      "date": "2026-12-22",
+      "links": [
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV1EkUYzYEkg/",
+          "date": "2026-12-22",
+          "cover": "cover-BV1EkUYzYEkg.jpg"
+        }
+      ]
+    },
     {
       "id": "bili-BV1JkUYzYE2Q",
       "title": "十二支缘起如何解释生命的形成？从早期佛教到阿毘达磨的胎生学",

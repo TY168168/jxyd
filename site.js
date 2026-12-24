@@ -710,12 +710,15 @@
       "vid-series": "系列：漢傳佛教史｜唯識系列｜寺院與石窟｜印度佛教發展史",
       "youtube-highlights": "YouTube｜佛學影片精選",
       "youtube-playlist": "唯識思想｜完整播放清單 →",
+      "youtube-playlist-indian": "印度佛教史｜完整播放清單 →",
+      "youtube-playlist-chinese": "漢傳佛教史｜完整播放清單 →",
+      "youtube-playlist-temples": "寺院與石窟／石刻｜完整播放清單 →",
       "youtube-channel": "前往 TY Chiang 的 YouTube 頻道 →",
       "wechat-highlights": "微信視頻號精選",
       "video-note": "視頻號連結只能在微信App內打開。請在手機微信搜尋「金仙羊豆」或掃描下方二維碼，直接在視頻號觀看。",
       "scan-watch": "掃碼觀看",
       "bilibili-title": "B站｜佛學影片",
-      "bili-more": "查看其餘 10 部影片",
+      "bili-more": "查看其餘 13 部影片",
       "bilibili-channel": "前往金仙羊豆 B站主頁 →",
       "catalog-more": "查看更多影片",
       "platform-channels": "微信視頻號",
@@ -730,12 +733,15 @@
       "vid-series": "系列：汉传佛教史｜唯识系列｜寺院与石窟｜印度佛教发展史",
       "youtube-highlights": "YouTube｜佛学视频精选",
       "youtube-playlist": "唯识思想｜完整播放列表 →",
+      "youtube-playlist-indian": "印度佛教史｜完整播放列表 →",
+      "youtube-playlist-chinese": "汉传佛教史｜完整播放列表 →",
+      "youtube-playlist-temples": "寺院与石窟／石刻｜完整播放列表 →",
       "youtube-channel": "前往 TY Chiang 的 YouTube 频道 →",
       "wechat-highlights": "微信视频号精选",
       "video-note": "视频号链接只能在微信App内打开。请在手机微信搜索「金仙羊豆」或扫描下方二维码，直接在视频号观看。",
       "scan-watch": "扫码观看",
       "bilibili-title": "B站｜佛学视频",
-      "bili-more": "查看其余 10 部视频",
+      "bili-more": "查看其余 13 部视频",
       "bilibili-channel": "前往金仙羊豆 B站主页 →",
       "catalog-more": "查看更多影片",
       "platform-channels": "微信视频号",
@@ -750,12 +756,15 @@
       "vid-series": "シリーズ：漢伝仏教史｜唯識シリーズ｜寺院と石窟｜インド仏教発展史",
       "youtube-highlights": "YouTube｜仏教動画特選",
       "youtube-playlist": "唯識思想｜再生リスト →",
+      "youtube-playlist-indian": "インド仏教史｜再生リスト →",
+      "youtube-playlist-chinese": "漢伝仏教史｜再生リスト →",
+      "youtube-playlist-temples": "寺院と石窟・石刻｜再生リスト →",
       "youtube-channel": "TY Chiang の YouTube チャンネルへ →",
       "wechat-highlights": "WeChat動画チャンネル特選",
       "video-note": "動画はWeChatアプリ内でのみ視聴可能です。WeChatで「金仙羊豆」を検索するか、QRコードをスキャンしてください。",
       "scan-watch": "QRコードで視聴",
       "bilibili-title": "Bilibili｜仏教動画",
-      "bili-more": "残り10本の動画を見る",
+      "bili-more": "残り13本の動画を見る",
       "bilibili-channel": "金仙羊豆のBilibiliページへ →",
       "catalog-more": "もっと見る",
       "platform-channels": "WeChat動画",
@@ -770,12 +779,15 @@
       "vid-series": "Series: Chinese Buddhist History｜Yogacara Series｜Temples and Grottoes｜Development of Indian Buddhism",
       "youtube-highlights": "YouTube | Buddhist Video Highlights",
       "youtube-playlist": "Yogācāra Thought | Playlist →",
+      "youtube-playlist-indian": "History of Indian Buddhism | Playlist →",
+      "youtube-playlist-chinese": "Chinese Buddhist History | Playlist →",
+      "youtube-playlist-temples": "Temples, Grottoes and Stone Carvings | Playlist →",
       "youtube-channel": "Visit TY Chiang’s YouTube channel →",
       "wechat-highlights": "WeChat Video Channel Highlights",
       "video-note": "Video Channel links can only be opened within the WeChat app. Search \"金仙羊豆\" on WeChat or scan the QR code below.",
       "scan-watch": "Scan to watch",
       "bilibili-title": "Bilibili | Buddhist Videos",
-      "bili-more": "View 10 more videos",
+      "bili-more": "View 13 more videos",
       "bilibili-channel": "Visit Jin Xian Yang Dou on Bilibili →",
       "catalog-more": "More videos",
       "platform-channels": "WeChat Video Channel",
@@ -1342,6 +1354,8 @@
     img.className='catalog-cover';img.alt='';img.loading='lazy';
     var coverVersions={"cover-2Y4jDSjTYo0.jpg":"4c6367e6","cover-TLkvuOOsgR0.jpg":"3bc992cc","cover-UB4I6h38SBw.jpg":"0aac50c5","wc-20261202-dilun.jpg":"7a1e1619","wc-20261207-nanyi.jpg":"dd2d56fc","wc-20261212-suiwen.jpg":"f98d0dd1","wc-20261217-jinwang.jpg":"585c014f","wc-20261222-tiantai.jpg":"bde525d2"};
     var coverPath=thumbs[item.cover]||item.cover;
+    var videoCoverDimensions={"cover-BpIaiYR9p30.jpg":[342,193],"cover-6hCLKk5z23k.jpg":[342,193],"cover-KMqJ1ZkzUU0.jpg":[342,193],"cover-YHbR7GO8eN8.jpg":[342,193],"cover-BV19EUqzvEBV.jpg":[205,115],"cover-BV1aWUqzwE9Q.jpg":[205,115],"cover-BV1EkUYzYEkg.jpg":[205,115],"wc-20261223-kenninji.jpg":[106,123]};
+    if(videoCoverDimensions[coverPath]){img.width=videoCoverDimensions[coverPath][0];img.height=videoCoverDimensions[coverPath][1];}
     img.src=coverPath+(coverVersions[coverPath]?'?v='+coverVersions[coverPath]:'');
     el.appendChild(img);
   }
@@ -1421,7 +1435,7 @@
     function fill(el,items,limit,platform){
       var list=textNode('div');
       var more=textNode('details',null,'margin:12px 0');
-      more.appendChild(trNode('summary','catalog-more','cursor:pointer;color:var(--gold);font-size:14px;padding:8px 0'));
+      more.appendChild(trNode('summary',platform==='bilibili'?'bili-more':'catalog-more','cursor:pointer;color:var(--gold);font-size:14px;padding:8px 0'));
       items.forEach(function(item,i){
         var card=textNode('div',null,null,'hist-item platform-card');
         addCover(card,item);
@@ -1444,6 +1458,9 @@
       yt.replaceChildren(trNode('h3','youtube-highlights',null,'club-name'));
       fill(yt,groups.youtube,4,'youtube');
       yt.appendChild(publicLink('https://www.youtube.com/playlist?list=PLPQEtkFtZTiM','','margin:10px 0;padding:12px','hist-item','youtube-playlist'));
+      yt.appendChild(publicLink('https://www.youtube.com/playlist?list=PLSZLzGnKCoqs','','margin:10px 0;padding:12px','hist-item','youtube-playlist-indian'));
+      yt.appendChild(publicLink('https://www.youtube.com/playlist?list=PLOGJQ5q-fk0o','','margin:10px 0;padding:12px','hist-item','youtube-playlist-chinese'));
+      yt.appendChild(publicLink('https://www.youtube.com/playlist?list=PLOyHU3bEL2NI','','margin:10px 0;padding:12px','hist-item','youtube-playlist-temples'));
       yt.appendChild(publicLink('https://www.youtube.com/channel/UCgW1MX14TboPAfY0lKBLNFg','',null,'view-more','youtube-channel'));
     }
     var wc=document.getElementById('channel-catalog');
