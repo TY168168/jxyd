@@ -348,6 +348,7 @@ body[data-page="fieldwork"] .fw-intro,body[data-page="fieldwork"] .fw-note{font-
 body[data-page="fieldwork"] .fw-regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
 body[data-page="fieldwork"] .fw-regions button{border:1px solid rgba(26,18,9,.12);background:var(--paper-warm);color:var(--ink-light);padding:14px 4px;cursor:pointer;font:inherit;line-height:1.45;min-width:0}
 body[data-page="fieldwork"] .fw-regions button strong{display:block;color:var(--gold);font-size:25px;font-weight:500}
+body[data-page="fieldwork"] .fw-regions.fw-planned-mode button strong{opacity:.45}
 body[data-page="fieldwork"] .fw-regions button:hover,body[data-page="fieldwork"] .fw-regions button:focus-visible{border-color:var(--gold);background:#f4ecd8}
 body[data-page="fieldwork"] .fw-controls{display:grid;grid-template-columns:1fr minmax(124px,.35fr) minmax(144px,.45fr);gap:10px;margin-bottom:10px}
 body[data-page="fieldwork"] .fw-controls label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--ink-light);min-width:0}

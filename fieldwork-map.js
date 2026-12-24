@@ -11,6 +11,65 @@ if(!root)return;
 const map=$('fw-map'), canvas=$('fw-canvas'), ctx=canvas.getContext('2d'), pins=$('fw-pins'), search=$('fw-search'), category=$('fw-category'), region=$('fw-region'), list=$('fw-list'), detail=$('fw-detail'), count=$('fw-count'), more=$('fw-more');
 const status=$('fw-status'), planButton=$('fw-plan-button');
 const places=FW_PLACES.map((p,i)=>({id:i,name:p[0],lat:p[1],lon:p[2],region:p[3],province:p[4],town:p[5],category:p[6],planned:false})).concat(FW_PLAN.map((p,i)=>({id:FW_PLACES.length+i,name:p[0],lat:p[1],lon:p[2],region:p[3],province:p[4],town:p[5],category:p[6],source:p[7],planned:true})));
+const strings={
+ "terrainLoading":["正在載入自託管地貌｜可先使用地點索引","正在加载地貌底图｜可先使用地点索引","地形図を読み込み中｜地点一覧は先にご利用いただけます","Loading terrain… The site index is ready to use"],
+ "terrainError":["自託管地貌載入失敗｜簡化底圖及標記仍可使用","地貌底图加载失败｜简化底图及标记仍可使用","地形図を読み込めませんでした｜簡易地図とマーカーはご利用いただけます","Terrain failed to load. The simplified map and markers still work"],
+ "overview":["放大時自動切換詳細地圖","放大时自动切换详细地图","拡大すると詳細地図に切り替わります","Zoom in to switch to the detailed map"],
+ "satellite":["衛星圖僅供全覽，放大後自動切換為街道圖","卫星图仅供全览，放大后自动切换为街道图","衛星画像は全体表示のみです。拡大すると道路地図に切り替わります","Satellite imagery is overview only; zooming in switches to the street map"],
+ "loaded":["詳細地圖已載入｜隨縮放更新細節","详细地图已加载｜随缩放更新细节","詳細地図を表示中｜拡大縮小に合わせて更新されます","Detailed map loaded. Detail updates as you zoom"],
+ "tileError":["部分詳細圖磚無法載入｜{base}，地點標記仍可使用","部分详细地图无法加载｜{base}，地点标记仍可使用","詳細地図の一部を読み込めません｜{base}。マーカーはご利用いただけます","Some detailed map tiles could not load. {base}; markers still work"],
+ "tileLoading":["正在載入詳細地圖｜{base}","正在加载详细地图｜{base}","詳細地図を読み込み中｜{base}","Loading detailed map… {base}"],
+ "terrainFallback":["以自託管地貌備援","暂以地貌底图显示","地形図で代替表示中","Showing terrain as fallback"],
+ "simpleFallback":["以簡化底圖備援","暂以简化底图显示","簡易地図で代替表示中","Showing simplified map as fallback"],
+ "pinPlanAria":["（計畫中）","（计划中）","（計画中）"," (planned)"],
+ "pinPlanTitle":["｜計畫中","｜计划中","｜計画中","｜planned"],
+ "cluster":["{n} 處田野地點","{n} 处田野地点","調査地点 {n} か所","{n} fieldwork sites"],
+ "clusterPlan":["{n} 組計畫地點","{n} 组计划地点","計画地点 {n} 件","{n} planned sites"],
+ "planDate":["｜2027 年 4–5 月暫定","｜2027 年 4–5 月暂定","｜2027年4〜5月予定","｜April–May 2027, tentative"],
+ "unverified":["・座標待核","・坐标待核","・座標確認中"," · coordinates to be verified"],
+ "selected":["已選地點","已选地点","選択した地点","Selected site"],
+ "area":["此範圍 {n} 處地點","此范围 {n} 处地点","この範囲の地点 {n} か所","{n} sites in this area"],
+ "sourceApprox":["公開位置參考（約略）","公开位置参考（大致）","公開情報による位置（おおよそ）","Public location reference (approximate)"],
+ "sourceUnverified":["公開遺址資料・座標待核","公开遗址资料・坐标待核","公開遺跡資料・座標確認中","Public site record · coordinates to be verified"],
+ "prompt":["點選地圖標記或下方地點，查看寺院及所在地。","点击地图标记或下方地点，查看寺院及所在地。","地図のマーカーまたは下の地点を選ぶと、寺院と所在地を確認できます。","Select a map marker or a site below to see the temple and its location."],
+ "xinjiang":["新疆佛教田野計畫（2027 年春季・4–5 月暫定）","新疆佛教田野计划（2027 年春季・4–5 月暂定）","新疆仏教フィールド調査計画（2027年春・4〜5月予定）","Xinjiang Buddhist Fieldwork Plan (Spring 2027 · April–May, tentative)"],
+ "otherArea":["其他地區","其他地区","その他の地域","Other areas"],
+ "noMatch":["沒有符合條件的地點，請調整地區、分類或搜尋文字。","没有符合条件的地点，请调整地区、分类或搜索文字。","条件に合う地点がありません。地域・分類・検索語を変更してください。","No sites match. Try a different region, category or search term."],
+ "countVisited":["顯示 {v} / {total} 處","显示 {v} / {total} 处","{v} / {total} か所を表示","Showing {v} of {total} sites"],
+ "countPlanned":["計畫 {pl} / {total} 組（{m} 組有座標）","计划 {pl} / {total} 组（{m} 组有坐标）","計画 {pl} / {total} 件（{m} 件は座標あり）","Planned {pl} of {total} ({m} with coordinates)"],
+ "countAll":["已到訪 {v} 處・計畫 {pl} 組","已到访 {v} 处・计划 {pl} 组","訪問済み {v} か所・計画 {pl} 件","{v} visited · {pl} planned"],
+ "countUnmapped":["（{u} 組座標待核）","（{u} 组坐标待核）","（{u} 件は座標確認中）"," ({u} with coordinates to be verified)"],
+ "km":["{n} 公里","{n} 公里","{n} km","{n} km"],
+ "m":["{n} 公尺","{n} 米","{n} m","{n} m"],
+ "colon":["：","：","：",": "],
+ "separator":["、","、","、",", "],
+ "visitedUnit":["{n} 處","{n} 处","{n} か所","{n} sites"],
+ "visitedOne":["1 處","1 处","1 か所","1 site"],
+ "planUnit":["{n} 組","{n} 组","{n} 件","{n} planned"]
+};
+const geoStrings={
+ "中國大陸":["中國大陸","中国大陆","中国大陸","Mainland China"],
+ "日本":["日本","日本","日本","Japan"],
+ "台灣":["台灣","台湾","台湾","Taiwan"],
+ "泰國":["泰國","泰国","タイ","Thailand"],
+ "蒙古":["蒙古","蒙古","モンゴル","Mongolia"],
+ "朝鮮半島":["朝鮮半島","朝鲜半岛","朝鮮半島","Korean Peninsula"],
+ "越南":["越南","越南","ベトナム","Vietnam"],
+ "印度":["印度","印度","インド","India"],
+ "緬甸":["緬甸","缅甸","ミャンマー","Myanmar"],
+ "菲律賓":["菲律賓","菲律宾","フィリピン","Philippines"],
+ "青藏高原":["青藏高原","青藏高原","チベット高原","Tibetan Plateau"],
+ "塔里木盆地":["塔里木盆地","塔里木盆地","タリム盆地","Tarim Basin"],
+ "日本海":["日本海","日本海","日本海","Sea of Japan"],
+ "東海":["東海","东海","東シナ海","East China Sea"],
+ "南海":["南海","南海","南シナ海","South China Sea"],
+ "太平洋":["太平洋","太平洋","太平洋","Pacific Ocean"],
+ "孟加拉灣":["孟加拉灣","孟加拉湾","ベンガル湾","Bay of Bengal"]
+};
+const langIndex=()=>Math.max(0,['zh-TW','zh-CN','ja','en'].indexOf(document.documentElement.lang));
+const tr=(key,values={})=>strings[key][langIndex()].replace(/\{(\w+)\}/g,(_,k)=>String(values[k]));
+const geoName=name=>geoStrings[name]?.[langIndex()]??name;
+const unit=(n,planned)=>tr(planned?'planUnit':n===1?'visitedOne':'visitedUnit',{n});
 const hasPoint=p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon);
 const mode=()=>status?status.value:'visited';
 const color={'寺院':'#987720','石窟石刻':'#8b4513','博物館':'#47745d','造像':'#6b7c5a','其他':'#778180','國/省地方文保':'#778180','圖書館':'#778180','宮殿':'#778180'};
@@ -18,8 +77,8 @@ const loc=p=>[p.region,p.province===p.region?'':p.province,p.town].filter(Boolea
 function button(label,cls,cb){const el=document.createElement('button');el.type='button';el.className=cls;el.textContent=label;el.addEventListener('click',cb);return el}
 const core=p=>p.category==='寺院'||p.category==='石窟石刻';
 const matchesCategory=(p,c)=>c==='all'||(c==='core'?core(p):c==='other'?!core(p)&&p.category!=='博物館':p.category===c);
-function updateRegionCounts(c){for(const b of root.querySelectorAll('[data-fw-region]'))b.querySelector('strong').textContent=String(places.filter(p=>!p.planned&&p.region===b.dataset.fwRegion&&matchesCategory(p,c)).length)}
-let filtered=[], limit=18, center=[116,28], scale=10, width=1,height=1, selected=null, drag=null, initialized=false;
+function updateRegionCounts(c){root.querySelector('.fw-regions').classList.toggle('fw-planned-mode',mode()==='planned');for(const b of root.querySelectorAll('[data-fw-region]'))b.querySelector('strong').textContent=String(places.filter(p=>!p.planned&&p.region===b.dataset.fwRegion&&matchesCategory(p,c)).length)}
+let filtered=[], limit=18, center=[116,28], scale=10, width=1,height=1, selected=null, detailRows=null, drag=null, initialized=false;
 const factor=Math.cos(30*Math.PI/180), DETAIL_AT=20, MAX_SCALE=30000;
 const detailActive=()=>scale>=DETAIL_AT;
 const tileCache=new Map();let tileTimer=0, tileFrame=0, tileSignature='', tileGeneration=0;
@@ -52,9 +111,9 @@ function paintDetail(tiles,baseLabel){
  const size=entry.img.naturalWidth,rows=entry.img.naturalHeight,segments=16;
  for(let i=0;i<segments;i++){const y0=project(0,tileLat(t.y+i/segments,t.n))[1],y1=project(0,tileLat(t.y+(i+1)/segments,t.n))[1];ctx.drawImage(entry.img,0,rows*i/segments,size,rows/segments,x0,y0,x1-x0+.35,y1-y0+.35)}
  }
- if(tileStatus){const msg=ready===tiles.length&&ready?'詳細地圖已載入｜隨縮放更新細節':failed?'部分詳細圖磚無法載入｜'+baseLabel+'，地點標記仍可使用':'正在載入詳細地圖｜'+baseLabel;if(tileStatus.textContent!==msg)tileStatus.textContent=msg;tileStatus.dataset.loaded=String(ready);tileStatus.dataset.total=String(tiles.length)}
+ if(tileStatus){const msg=ready===tiles.length&&ready?tr('loaded'):failed?tr('tileError',{base:baseLabel}):tr('tileLoading',{base:baseLabel});if(tileStatus.textContent!==msg)tileStatus.textContent=msg;tileStatus.dataset.loaded=String(ready);tileStatus.dataset.total=String(tiles.length)}
 }
-function updateBaseControls(){const detail=detailActive();for(const b of root.querySelectorAll('[data-fw-base]'))b.setAttribute('aria-pressed',String(b.dataset.fwBase===(detail?'detail':baseMode)));if(tileCredit)tileCredit.hidden=!detail;if(!detail){clearTimeout(tileTimer);tileSignature='';tileGeneration++;if(tileStatus){tileStatus.textContent=terrainState==='loading'?'正在載入自託管地貌｜可先使用地點索引':terrainState==='error'?'自託管地貌載入失敗｜簡化底圖及標記仍可使用':baseMode==='satellite'?'衛星圖僅供全覽，放大後自動切換為街道圖':'放大時自動切換詳細地圖';tileStatus.dataset.loaded='0';tileStatus.dataset.total='0'}}}
+function updateBaseControls(){const detail=detailActive();for(const b of root.querySelectorAll('[data-fw-base]'))b.setAttribute('aria-pressed',String(b.dataset.fwBase===(detail?'detail':baseMode)));if(tileCredit)tileCredit.hidden=!detail;if(!detail){clearTimeout(tileTimer);tileSignature='';tileGeneration++;if(tileStatus){tileStatus.textContent=terrainState==='loading'?tr('terrainLoading'):terrainState==='error'?tr('terrainError'):baseMode==='satellite'?tr('satellite'):tr('overview');tileStatus.dataset.loaded='0';tileStatus.dataset.total='0'}}}
 
 // Georeferenced, locally hosted shaded relief. TMS geographic tiles use a 45° square.
 let baseMode='terrain',satImage=null,terrainState='loading',terrainFrame=0;const terrainImages=[];
@@ -96,7 +155,7 @@ function drawLabels(){
   if(used.some(b=>!(bb.x2<b.x||bb.x>b.x2||bb.y2<b.y||bb.y>b.y2)))return;
   used.push(bb);ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=3.2;ctx.strokeStyle='rgba(255,252,239,.93)';ctx.strokeText(name,x,y);ctx.fillStyle=type===3?'#254e70':type===2?'#605641':'#273a35';ctx.fillText(name,x,y)
  }
- if(scale<=65)for(const [n,x,y,t] of geoLabels)label(n,x,y,t,t===1?(width<480?12:16):12);
+ if(scale<=65)for(const [n,x,y,t] of geoLabels)label(geoName(n),x,y,t,t===1?(width<480?12:16):12);
  if(scale>=25){
   const group=new Map();
   for(const p of places){if(!hasPoint(p))continue;let n=scale>=110?(p.town||p.province):p.province;let k=p.region+'|'+n;if(!group.has(k))group.set(k,{n,lat:0,lon:0,c:0});let g=group.get(k);g.lat+=p.lat;g.lon+=p.lon;g.c++}
@@ -106,7 +165,7 @@ function drawLabels(){
 }
 function updateScale(){
  const el=$('fw-scale');if(!el)return;
- const kmPerPx=111.32*Math.cos(center[1]*Math.PI/180)/(factor*scale);const target=90*kmPerPx;const p=Math.pow(10,Math.floor(Math.log10(target)));const km=[1,2,5,10].map(x=>x*p).filter(x=>x<=target).pop()||p;el.textContent=(km>=1?km+' 公里':Math.round(km*1000)+' 公尺');el.style.width=Math.max(34,km/kmPerPx)+'px'
+ const kmPerPx=111.32*Math.cos(center[1]*Math.PI/180)/(factor*scale);const target=90*kmPerPx;const p=Math.pow(10,Math.floor(Math.log10(target)));const km=[1,2,5,10].map(x=>x*p).filter(x=>x<=target).pop()||p;el.textContent=(km>=1?tr('km',{n:km}):tr('m',{n:Math.round(km*1000)}));el.style.width=Math.max(34,km/kmPerPx)+'px'
 }
 for(const el of root.querySelectorAll('[data-fw-base]'))el.addEventListener('click',()=>{if(el.dataset.fwBase==='detail'){scale=Math.max(scale,DETAIL_AT*1.6)}else{baseMode=el.dataset.fwBase;scale=Math.min(scale,DETAIL_AT*.8)}render()});
 function project(lon,lat){return [(lon-center[0])*factor*scale+width/2,(center[1]-lat)*scale+height/2]}
@@ -139,7 +198,7 @@ if(!allDetailed){
  if(typeof FW_BOUNDS!=='undefined'&&scale<=100)drawLines(FW_BOUNDS,'rgba(242,233,207,.72)',1,true);
 }
 if(detailActive()){
- const baseLabel=basePainted?'以自託管地貌備援':'以簡化底圖備援';
+ const baseLabel=basePainted?tr('terrainFallback'):tr('simpleFallback');
  paintDetail(detailTiles,baseLabel);
  if(!detailTiles.some(t=>tileCache.get(t.key)?.state==='ready'))drawLabels();
 }else drawLabels();
@@ -161,17 +220,19 @@ updateBaseControls();updateScale();
    if(spread>.0001&&scale<MAX_SCALE){const old=scale;fit(g.rows);if(scale<=old){scale=Math.min(MAX_SCALE,old*1.6);render()}}
   });
   b.style.left=g.x+'px';b.style.top=g.y+'px';b.style.background=p.planned?'#426d91':n===1?color[p.category]||'#778180':'#6e5925';
-  b.setAttribute('aria-label',n===1?p.name+' '+loc(p)+(p.planned?'（計畫中）':''):n+(p.planned?' 組計畫地點：':' 處田野地點：')+g.rows.map(q=>q.name).slice(0,5).join('、'));b.title=n===1?p.name+'｜'+loc(p)+(p.planned?'｜計畫中':''):n+(p.planned?' 組計畫地點':' 處田野地點');
+  const clusterTitle=tr(p.planned?'clusterPlan':'cluster',{n});
+  b.setAttribute('aria-label',n===1?p.name+' '+loc(p)+(p.planned?tr('pinPlanAria'):''):clusterTitle+tr('colon')+g.rows.map(q=>q.name).slice(0,5).join(tr('separator')));b.title=n===1?p.name+'｜'+loc(p)+(p.planned?tr('pinPlanTitle'):''):clusterTitle;
   if(n===1&&selected===p.id)b.classList.add('fw-selected');
   if(n===1&&(scale>=125||filtered.length<=12)){const t=document.createElement('span');t.className='fw-pin-label';t.textContent=p.name;b.append(t)}
   pins.append(b);
  }
 }
-function row(p,cb){const b=button('','fw-result',cb);const a=document.createElement('strong'),sub=document.createElement('span');a.textContent=p.name;sub.textContent=loc(p)+'｜'+p.category+(p.planned?'｜2027 年 4–5 月暫定'+(!hasPoint(p)?'・座標待核':''):'');if(p.planned)b.classList.add('fw-plan-result');b.append(a,sub);return b}
+function row(p,cb){const b=button('','fw-result',cb);const a=document.createElement('strong'),sub=document.createElement('span');a.textContent=p.name;sub.textContent=loc(p)+'｜'+p.category+(p.planned?tr('planDate')+(!hasPoint(p)?tr('unverified'):''):'');if(p.planned)b.classList.add('fw-plan-result');b.append(a,sub);return b}
 function showDetail(rows){
+ detailRows=rows;
  detail.replaceChildren();
- const title=document.createElement('strong');title.textContent=rows.length===1?'已選地點':'此範圍 '+rows.length+' 處地點';detail.append(title);
- for(const p of rows){const b=row(p,()=>focusSite(p));detail.append(b);if(p.planned&&p.source){const a=document.createElement('a');a.textContent=hasPoint(p)?'公開位置參考（約略）':'公開遺址資料・座標待核';a.href=p.source;a.target='_blank';a.rel='noopener noreferrer';a.className='fw-plan-source';detail.append(a)}}
+ const title=document.createElement('strong');title.textContent=rows.length===1?tr('selected'):tr('area',{n:rows.length});detail.append(title);
+ for(const p of rows){const b=row(p,()=>focusSite(p));detail.append(b);if(p.planned&&p.source){const a=document.createElement('a');a.textContent=hasPoint(p)?tr('sourceApprox'):tr('sourceUnverified');a.href=p.source;a.target='_blank';a.rel='noopener noreferrer';a.className='fw-plan-source';detail.append(a)}}
 }
 function focusSite(p){selected=p.id;if(hasPoint(p)){center=[p.lon,p.lat];scale=Math.max(scale,180);}showDetail([p]);render();map.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function updateList(){
@@ -184,26 +245,26 @@ function updateList(){
  for(const [idx,key] of keys.entries()){
   const items=regionGroups.get(key),d=document.createElement('details');d.className='fw-index-region';d.open=autoOpen;
   let summary=document.createElement('summary'),name=document.createElement('strong'),number=document.createElement('span');
-  name.textContent=key;number.textContent=items.length+(items[0].planned?' 組':' 處');summary.append(name,number);d.append(summary);
+  name.textContent=items[0].planned?tr('xinjiang'):geoName(key);number.textContent=unit(items.length,items[0].planned);summary.append(name,number);d.append(summary);
   let inside=document.createElement('div');inside.className='fw-index-inside';
   const subs=new Map();
   for(const p of items){let sub=(p.region==='中國大陸'&&!p.planned?p.province:p.town)||p.province||'其他地區';if(!subs.has(sub))subs.set(sub,[]);subs.get(sub).push(p)}
   for(const [sub,rows] of [...subs.entries()].sort((a,b)=>sorting(a[0],b[0]))){
     const group=document.createElement('details');group.className='fw-index-sub';group.open=autoOpen||items.length<=30;
-    const title=document.createElement('summary'),text=document.createElement('span'),num=document.createElement('span');text.textContent=sub;num.textContent=rows.length+(rows[0].planned?' 組':' 處');title.append(text,num);group.append(title);
+    const title=document.createElement('summary'),text=document.createElement('span'),num=document.createElement('span');text.textContent=sub==='其他地區'?tr('otherArea'):sub;num.textContent=unit(rows.length,rows[0].planned);title.append(text,num);group.append(title);
     const cards=document.createElement('div');cards.className='fw-index-cards';for(const p of rows.slice().sort((a,b)=>sorting(a.town||'',b.town||'')||sorting(a.name,b.name)))cards.append(row(p,()=>focusSite(p)));group.append(cards);inside.append(group);
   }
   d.append(inside);list.append(d)
  }
- if(!filtered.length){const msg=document.createElement('p');msg.textContent='沒有符合條件的地點，請調整地區、分類或搜尋文字。';list.append(msg)}
- const v=filtered.filter(p=>!p.planned).length,pl=filtered.filter(p=>p.planned).length,unmapped=filtered.filter(p=>p.planned&&!hasPoint(p)).length;count.textContent=(mode()==='planned'?'計畫 '+pl+' / '+FW_PLAN.length+' 組（'+(pl-unmapped)+' 組有座標）':mode()==='all'?'已到訪 '+v+' 處・計畫 '+pl+' 組'+(unmapped?'（'+unmapped+' 組座標待核）':''):'顯示 '+v+' / '+FW_PLACES.length+' 處');
+ if(!filtered.length){const msg=document.createElement('p');msg.textContent=tr('noMatch');list.append(msg)}
+ const v=filtered.filter(p=>!p.planned).length,pl=filtered.filter(p=>p.planned).length,unmapped=filtered.filter(p=>p.planned&&!hasPoint(p)).length;count.textContent=(mode()==='planned'?tr('countPlanned',{pl,total:FW_PLAN.length,m:pl-unmapped}):mode()==='all'?tr('countAll',{v,pl})+(unmapped?tr('countUnmapped',{u:unmapped}):''):tr('countVisited',{v,total:FW_PLACES.length}));
  more.hidden=true;
 }
 function refresh(){
  const q=search.value.trim().toLocaleLowerCase(),c=category.value,r=region.value;
  filtered=places.filter(p=>(mode()==='all'||p.planned===(mode()==='planned'))&&(r==='all'||p.region===r)&&matchesCategory(p,c)&&(!q||[p.name,p.region,p.province,p.town,p.category].join(' ').toLocaleLowerCase().includes(q)));
  updateRegionCounts(c);
- limit=18;selected=null;detail.textContent='點選地圖標記或下方地點，查看寺院及所在地。';updateList();if(filtered.length)fit(filtered);else render();
+ limit=18;selected=null;detailRows=null;detail.textContent=tr('prompt');updateList();if(filtered.length)fit(filtered);else render();
 }
 function resize(){const rect=map.getBoundingClientRect();width=Math.round(rect.width);height=Math.round(rect.height);if(width>1&&height>1){if(!initialized){initialized=true;refresh()}else render()}}
 function zoom(mult){
@@ -224,4 +285,15 @@ map.addEventListener('pointermove',e=>{if(!drag)return;center=[drag.center[0]-(e
 map.addEventListener('pointerup',()=>{drag=null});map.addEventListener('pointercancel',()=>{drag=null});
 map.addEventListener('keydown',e=>{if(e.target!==map)return;let handled=true;if(e.key==='+'||e.key==='=')zoom(1.55);else if(e.key==='-')zoom(1/1.55);else if(e.key==='ArrowLeft')center[0]-=width/scale*.1;else if(e.key==='ArrowRight')center[0]+=width/scale*.1;else if(e.key==='ArrowUp')center[1]+=height/scale*.1;else if(e.key==='ArrowDown')center[1]-=height/scale*.1;else handled=false;if(handled){e.preventDefault();bound();render()}});
 new ResizeObserver(resize).observe(map);resize();
+let currentLang=langIndex();
+new MutationObserver(()=>{
+ if(langIndex()===currentLang)return;
+ currentLang=langIndex();
+ if(!initialized)return;
+ const open=[...list.querySelectorAll('details')].map(el=>el.open);
+ updateList();
+ list.querySelectorAll('details').forEach((el,i)=>{el.open=open[i]??el.open});
+ if(detailRows)showDetail(detailRows);else detail.textContent=tr('prompt');
+ render();
+}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();

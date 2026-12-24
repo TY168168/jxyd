@@ -1018,6 +1018,19 @@
       "fw-index-help": "依中國大陸、台灣、日本、泰國及新疆田野計畫分組，展開地區後可按省市瀏覽個別寺院與遺址。",
       "fw-more": "顯示更多",
       "fw-note": "資料：TY 田野考察紀錄（截至 2026 年 11 月，339 筆到訪紀錄整合為 329 處地點）；新疆研究地點另列為 2027 年春季（4–5 月暫定）計畫，不列入考察成果；座標來源包括公開地理資料及文化遺產資料，為約略位置，不作導航用途。",
+      "fw-load-wait": "接近本區時將自動載入田野地圖及索引。",
+      "fw-load-active": "正在載入田野地圖及地點索引…",
+      "fw-load-fail": "田野地圖載入失敗。",
+      "fw-load-retry": "重新載入田野地圖",
+      "fw-load-overview": "放大時自動切換詳細地圖",
+      "fw-aria-region": "按地區瀏覽",
+      "fw-aria-base": "底圖類型",
+      "fw-aria-map": "佛教田野互動地圖，可使用方向鍵、加號及減號操作",
+      "fw-aria-north": "指北方向",
+      "fw-aria-plus": "放大",
+      "fw-aria-minus": "縮小",
+      "fw-aria-reset": "重設視野",
+      "fw-placeholder-search": "例：京都、五臺山、靈隱寺",
       "fieldwork-page-title": "佛教田野地圖｜金仙羊豆"
     },
     "zh-CN": {
@@ -1062,6 +1075,19 @@
       "fw-index-help": "依中国大陆、台湾、日本、泰国及新疆田野计划分组，展开地区后可按省市浏览各寺院与遗址。",
       "fw-more": "显示更多",
       "fw-note": "资料：TY 田野考察记录（截至 2026 年 11 月，339 笔到访记录整合为 329 处地点）；新疆研究地点另列为 2027 年春季（4–5 月暂定）计划，不列入考察成果；坐标来源包括公开地理资料及文化遗产资料，为大致位置，不作导航用途。",
+      "fw-load-wait": "接近本区时将自动加载田野地图及索引。",
+      "fw-load-active": "正在加载田野地图及地点索引…",
+      "fw-load-fail": "田野地图加载失败。",
+      "fw-load-retry": "重新加载田野地图",
+      "fw-load-overview": "放大时自动切换详细地图",
+      "fw-aria-region": "按地区浏览",
+      "fw-aria-base": "底图类型",
+      "fw-aria-map": "佛教田野互动地图，可使用方向键、加号及减号操作",
+      "fw-aria-north": "指北方向",
+      "fw-aria-plus": "放大",
+      "fw-aria-minus": "缩小",
+      "fw-aria-reset": "重置视野",
+      "fw-placeholder-search": "例：京都、五臺山、靈隱寺",
       "fieldwork-page-title": "佛教田野地图｜金仙羊豆"
     },
     "ja": {
@@ -1106,6 +1132,19 @@
       "fw-index-help": "中国大陸・台湾・日本・タイ・新疆調査計画ごとにまとめています。地域を開くと、省・市別に寺院や遺跡を確認できます。",
       "fw-more": "もっと見る",
       "fw-note": "データ：TY のフィールド調査記録（2026年11月現在、339件の訪問記録を329か所に整理）。新疆の調査予定地は2027年春（4〜5月予定）の計画として別に掲げ、調査実績には含みません。座標は公開の地理情報および文化遺産資料に基づくおおよその位置で、ナビゲーション用ではありません。",
+      "fw-load-wait": "この付近までスクロールすると、地図と一覧を自動で読み込みます。",
+      "fw-load-active": "地図と地点一覧を読み込み中…",
+      "fw-load-fail": "地図を読み込めませんでした。",
+      "fw-load-retry": "地図を再読み込み",
+      "fw-load-overview": "拡大すると詳細地図に切り替わります",
+      "fw-aria-region": "地域別に見る",
+      "fw-aria-base": "地図の種類",
+      "fw-aria-map": "仏教フィールド調査のインタラクティブ地図。矢印キーと＋／−キーで操作できます",
+      "fw-aria-north": "北の方角",
+      "fw-aria-plus": "拡大",
+      "fw-aria-minus": "縮小",
+      "fw-aria-reset": "表示をリセット",
+      "fw-placeholder-search": "例：京都、五臺山、靈隱寺",
       "fieldwork-page-title": "フィールドマップ｜金仙羊豆"
     },
     "en": {
@@ -1124,7 +1163,7 @@
       "fw-plan-title": "Xinjiang Buddhist Fieldwork Plan · Spring 2027 (April–May, tentative)",
       "fw-plan-desc": "Not yet visited. 23 planned research sites (22 shown at approximate locations; 1 with coordinates to be verified). Not counted among visited sites.",
       "fw-plan-button": "View the Xinjiang plan →",
-      "fw-c-core": "Temples and grottoes",
+      "fw-c-core": "Temples & grottoes",
       "fw-c-all": "All sites",
       "fw-c-temple": "Temples",
       "fw-c-grotto": "Grottoes and rock carvings",
@@ -1150,6 +1189,19 @@
       "fw-index-help": "Grouped by Mainland China, Taiwan, Japan, Thailand and the Xinjiang fieldwork plan. Open a region to browse individual temples and sites by province or city.",
       "fw-more": "Show more",
       "fw-note": "Data: TY's fieldwork records (as of November 2026; 339 visit records consolidated into 329 sites). The Xinjiang research sites are listed separately as a plan for spring 2027 (April–May, tentative) and are not counted as completed fieldwork. Coordinates draw on public geographic and cultural-heritage sources, are approximate, and are not intended for navigation.",
+      "fw-load-wait": "The map and index load automatically as you scroll here.",
+      "fw-load-active": "Loading the map and site index…",
+      "fw-load-fail": "The map failed to load.",
+      "fw-load-retry": "Reload the map",
+      "fw-load-overview": "Zoom in to switch to the detailed map",
+      "fw-aria-region": "Browse by region",
+      "fw-aria-base": "Base map type",
+      "fw-aria-map": "Interactive Buddhist fieldwork map. Use the arrow keys and the plus and minus keys to navigate",
+      "fw-aria-north": "North",
+      "fw-aria-plus": "Zoom in",
+      "fw-aria-minus": "Zoom out",
+      "fw-aria-reset": "Reset view",
+      "fw-placeholder-search": "e.g. 京都, 五臺山, 靈隱寺",
       "fieldwork-page-title": "Fieldwork Map | Jin Xian Yang Dou"
     }
   };
@@ -1219,6 +1271,12 @@
     document.querySelectorAll('[data-i18n-alt]').forEach(el => {
       el.alt = dictionary[el.dataset.i18nAlt];
     });
+    for (const attr of ['aria-label','placeholder']) {
+      document.querySelectorAll('[data-i18n-'+attr+']').forEach(el => {
+        const key=el.getAttribute('data-i18n-'+attr);
+        if (pageDictionary[key] != null) el.setAttribute(attr,pageDictionary[key]);
+      });
+    }
     if (frame) frame.title = dictionary['bio-frame'] ?? frameTitle;
     const title = pageDictionary[pageTitleKeys[page]];
     if (title) document.title = title;
@@ -1435,7 +1493,17 @@
   const controls=Array.from(root.querySelectorAll('button,input,select')).filter(el=>!el.disabled);
   let started=false,observer=null,mapReady=false,terrainStarted=false,terrainResult='';
   controls.forEach(el=>{el.disabled=true});
-  detail.textContent='接近本區時將自動載入田野地圖及索引。';
+  const tileStatus=document.getElementById('fw-tile-status');
+  const tr=key=>(fieldworkTranslations[document.documentElement.lang]||fieldworkTranslations['zh-TW'])[key];
+  let loadMessage='fw-load-wait',failureText=null,retryButton=null;
+  function translateLoader(){
+    if(mapReady)return;
+    if(loadMessage==='fw-load-fail'){failureText.nodeValue=tr(loadMessage);retryButton.textContent=tr('fw-load-retry')}
+    else detail.textContent=tr(loadMessage);
+    tileStatus.textContent=tr('fw-load-overview');
+  }
+  translateLoader();
+  new MutationObserver(translateLoader).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   function signalTerrain(){
     if(mapReady&&terrainResult)window.dispatchEvent(new Event('fw-terrain-'+terrainResult));
   }
@@ -1453,9 +1521,9 @@
     started=true;
     if(observer)observer.disconnect();
     map.setAttribute('aria-busy','true');
-    detail.textContent='正在載入田野地圖及地點索引…';
+    loadMessage='fw-load-active';translateLoader();
     const script=document.createElement('script');
-    script.src='fieldwork-map.js?v=9';
+    script.src='fieldwork-map.js?v=10';
     script.onload=()=>{
       mapReady=true;
       controls.forEach(el=>{el.disabled=false});
@@ -1467,9 +1535,10 @@
       map.removeAttribute('aria-busy');
       const retry=document.createElement('button');
       retry.type='button';
-      retry.textContent='重新載入田野地圖';
+      retry.textContent=tr('fw-load-retry');
       retry.addEventListener('click',start,{once:true});
-      detail.replaceChildren(document.createTextNode('田野地圖載入失敗。'),retry);
+      loadMessage='fw-load-fail';failureText=document.createTextNode(tr(loadMessage));retryButton=retry;
+      detail.replaceChildren(failureText,retry);
       script.remove();
     };
     document.head.append(script);
