@@ -39,6 +39,15 @@
       "cover": "wc-20270101-jizang.jpg"
     },
     {
+      "id": "wc-20261228-dulesi",
+      "title": "佛教田野｜薊州獨樂寺",
+      "date": "2026-12-28",
+      "links": {
+        "wechat": ""
+      },
+      "cover": "wc-20261228-dulesi.jpg"
+    },
+    {
       "id": "wc-20261227-wushi",
       "title": "漢傳佛教史 D36｜五時八教：這四個字用了一千多年，排出這套次序的人自己沒有用過",
       "date": "2026-12-27",
@@ -140,6 +149,19 @@
   ],
   "published": [
     {
+      "id": "bili-BV1DyUizZETv",
+      "title": "汉传佛教史 D03｜安世高与小乘禅数之学：中国最早的系统译经",
+      "date": "2027-01-01",
+      "links": [
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV1DyUizZETv/",
+          "date": "2027-01-01",
+          "cover": "cover-BV1DyUizZETv.jpg"
+        }
+      ]
+    },
+    {
       "id": "yt-PoY8bKYjyIU",
       "title": "末那識：那個一直抓著「我」的識｜30天讀懂唯識 D13",
       "date": "2027-01-01",
@@ -149,6 +171,32 @@
           "url": "https://www.youtube.com/watch?v=PoY8bKYjyIU",
           "date": "2027-01-01",
           "cover": "cover-PoY8bKYjyIU.jpg"
+        }
+      ]
+    },
+    {
+      "id": "bili-BV1DyUizZE2Q",
+      "title": "汉传佛教史 D02｜佛教传入中国，为什么要从汉明帝的一个梦讲起？",
+      "date": "2026-12-31",
+      "links": [
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV1DyUizZE2Q/",
+          "date": "2026-12-31",
+          "cover": "cover-BV1DyUizZE2Q.jpg"
+        }
+      ]
+    },
+    {
+      "id": "yt-_x4RFE1HI3w",
+      "title": "馬年與佛教：中國第一座佛寺，為什麼叫「白馬寺」？｜寺院與石窟／石刻",
+      "date": "2026-12-31",
+      "links": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=_x4RFE1HI3w",
+          "date": "2026-12-31",
+          "cover": "cover-_x4RFE1HI3w.jpg"
         }
       ]
     },
@@ -166,6 +214,19 @@
       ]
     },
     {
+      "id": "bili-BV1D2Uiz4EvY",
+      "title": "汉传佛教史 D01｜佛教刚来中国时，居然被当成神仙来拜？ 格义",
+      "date": "2026-12-30",
+      "links": [
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV1D2Uiz4EvY/",
+          "date": "2026-12-30",
+          "cover": "cover-BV1D2Uiz4EvY.jpg"
+        }
+      ]
+    },
+    {
       "id": "yt-vHBj7YwbepY",
       "title": "異熟識：為什麼生命相續需要一個承載結構？｜30天讀懂唯識 D11",
       "date": "2026-12-30",
@@ -175,6 +236,19 @@
           "url": "https://www.youtube.com/watch?v=vHBj7YwbepY",
           "date": "2026-12-30",
           "cover": "cover-vHBj7YwbepY.jpg"
+        }
+      ]
+    },
+    {
+      "id": "bili-BV12DUiz9Ef5",
+      "title": "白马寺为何以白马命名？从印度佛陀出家传说到中国佛教的文化象征",
+      "date": "2026-12-29",
+      "links": [
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV12DUiz9Ef5/",
+          "date": "2026-12-29",
+          "cover": "cover-BV12DUiz9Ef5.jpg"
         }
       ]
     },
@@ -192,6 +266,19 @@
       ]
     },
     {
+      "id": "bili-BV1UmUizdEBq",
+      "title": "密教发展与印度佛教的终局：从大乘到纯正密教及中后期密教｜第五章终章",
+      "date": "2026-12-28",
+      "links": [
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV1UmUizdEBq/",
+          "date": "2026-12-28",
+          "cover": "cover-BV1UmUizdEBq.jpg"
+        }
+      ]
+    },
+    {
       "id": "yt-7-SdIIYD-nQ",
       "title": "熏習：行為如何留下傾向｜30天讀懂唯識 D09",
       "date": "2026-12-28",
@@ -201,6 +288,19 @@
           "url": "https://www.youtube.com/watch?v=7-SdIIYD-nQ",
           "date": "2026-12-28",
           "cover": "cover-7-SdIIYD-nQ.jpg"
+        }
+      ]
+    },
+    {
+      "id": "bili-BV1USUizsEpV",
+      "title": "佛教为何在印度本土消失？密教化的千年终局｜平川彰《印度佛教史》",
+      "date": "2026-12-27",
+      "links": [
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV1USUizsEpV/",
+          "date": "2026-12-27",
+          "cover": "cover-BV1USUizsEpV.jpg"
         }
       ]
     },
@@ -218,6 +318,19 @@
       ]
     },
     {
+      "id": "bili-BV1YHUqzYEBG",
+      "title": "大乘五大部：从般若、华严、宝积、大集到涅槃的经典体系",
+      "date": "2026-12-26",
+      "links": [
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV1YHUqzYEBG/",
+          "date": "2026-12-26",
+          "cover": "cover-BV1YHUqzYEBG.jpg"
+        }
+      ]
+    },
+    {
       "id": "yt-Cd6-Pf-bxQY",
       "title": "阿賴耶識：為什麼它不是靈魂？｜30天讀懂唯識 D07",
       "date": "2026-12-26",
@@ -227,6 +340,19 @@
           "url": "https://www.youtube.com/watch?v=Cd6-Pf-bxQY",
           "date": "2026-12-26",
           "cover": "cover-Cd6-Pf-bxQY.jpg"
+        }
+      ]
+    },
+    {
+      "id": "bili-BV1YWUqzwExq",
+      "title": "五个王朝，五张截然不同的脸：印度佛教如何走向终局？",
+      "date": "2026-12-25",
+      "links": [
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV1YWUqzwExq/",
+          "date": "2026-12-25",
+          "cover": "cover-BV1YWUqzwExq.jpg"
         }
       ]
     },
