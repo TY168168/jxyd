@@ -30,6 +30,24 @@
   ],
   "videos": [
     {
+      "id": "wc-20270101-jizang",
+      "title": "漢傳佛教史 D37｜吉藏三論：同一場辯論，同一位作者，寫了兩個結局",
+      "date": "2027-01-01",
+      "links": {
+        "wechat": ""
+      },
+      "cover": "wc-20270101-jizang.jpg"
+    },
+    {
+      "id": "wc-20261227-wushi",
+      "title": "漢傳佛教史 D36｜五時八教：這四個字用了一千多年，排出這套次序的人自己沒有用過",
+      "date": "2026-12-27",
+      "links": {
+        "wechat": ""
+      },
+      "cover": "wc-20261227-wushi.jpg"
+    },
+    {
       "id": "wc-20261223-kenninji",
       "title": "佛教田野｜京都建仁寺",
       "date": "2026-12-23",
@@ -121,6 +139,45 @@
     }
   ],
   "published": [
+    {
+      "id": "yt-PoY8bKYjyIU",
+      "title": "末那識：那個一直抓著「我」的識｜30天讀懂唯識 D13",
+      "date": "2027-01-01",
+      "links": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=PoY8bKYjyIU",
+          "date": "2027-01-01",
+          "cover": "cover-PoY8bKYjyIU.jpg"
+        }
+      ]
+    },
+    {
+      "id": "yt-newuMNr7ZrA",
+      "title": "阿賴耶識是不是佛教版潛意識？｜30天讀懂唯識 D12",
+      "date": "2026-12-31",
+      "links": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=newuMNr7ZrA",
+          "date": "2026-12-31",
+          "cover": "cover-newuMNr7ZrA.jpg"
+        }
+      ]
+    },
+    {
+      "id": "yt-vHBj7YwbepY",
+      "title": "異熟識：為什麼生命相續需要一個承載結構？｜30天讀懂唯識 D11",
+      "date": "2026-12-30",
+      "links": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=vHBj7YwbepY",
+          "date": "2026-12-30",
+          "cover": "cover-vHBj7YwbepY.jpg"
+        }
+      ]
+    },
     {
       "id": "yt-_ozb2LuiFvI",
       "title": "現行：種子如何成為當下經驗｜30天讀懂唯識 D10",
